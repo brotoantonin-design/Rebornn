@@ -1,6 +1,8 @@
 // Evo : fonction Supabase "food-scan"
 // Reçoit la photo d'un plat, la fait analyser par Gemini et renvoie
 // le nom du plat, les aliments détectés et les kcal / macros estimés.
+// Avec mode "prog" : lit un programme d'entraînement en photo et renvoie
+// les séances avec leurs exercices rapprochés de la bibliothèque Evo.
 // La clé Gemini reste cachée ici (secret GEMINI_API_KEY), jamais dans index.html.
 
 const KEY = Deno.env.get("GEMINI_API_KEY");
@@ -56,6 +58,39 @@ const SCHEMA = {
   required: ["food", "name", "items", "kcal", "prot", "gluc", "lip"],
 };
 
+// Mode "prog" : lire un programme d'entraînement pris en photo (feuille, carnet, écran…).
+const SCHEMA_PROG = {
+  type: "OBJECT",
+  properties: {
+    prog: { type: "BOOLEAN" },
+    progs: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          name: { type: "STRING" },
+          ex: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: { src: { type: "STRING" }, ex: { type: "STRING" } },
+              required: ["src", "ex"],
+            },
+          },
+        },
+        required: ["name", "ex"],
+      },
+    },
+  },
+  required: ["prog", "progs"],
+};
+const promptProg = (names: string[]) =>
+  "Tu es coach de musculation. La photo montre un programme d'entraînement : feuille, carnet manuscrit, tableau blanc, capture d'écran ou affiche. " +
+  "Lis chaque séance dans l'ordre (par exemple Jour 1, Push, Haut du corps). Pour chaque séance : name = nom court en français (30 caractères maximum). " +
+  "Pour chaque exercice de la séance, dans l'ordre : src = le nom tel qu'il est écrit, ex = le nom EXACT de l'exercice le plus proche dans la liste ci-dessous " +
+  "(même mouvement et même matériel si possible), ou une chaîne vide si aucun ne correspond vraiment. Ignore les séries, répétitions, charges et temps de repos. " +
+  "Si la photo ne montre pas de programme d'entraînement, mets prog à false et progs à []. Liste : " + names.join(" | ");
+
 const PROMPT =
   "Tu es nutritionniste. Analyse la photo de ce repas. " +
   "Identifie chaque aliment visible et estime sa quantité en grammes d'après la taille de l'assiette et des couverts. " +
@@ -69,7 +104,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Méthode non autorisée" }, 405);
   if (!KEY) return json({ error: "Le service photo n'est pas encore configuré." }, 500);
 
-  let body: { image?: string; mime?: string };
+  let body: { image?: string; mime?: string; mode?: string; names?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -81,9 +116,15 @@ Deno.serve(async (req) => {
     return json({ error: "Photo invalide ou trop lourde." }, 400);
   }
 
+  const prog = body.mode === "prog";
+  const names = Array.isArray(body.names)
+    ? body.names.filter((n): n is string => typeof n === "string" && n.length > 0 && n.length <= 60).slice(0, 400)
+    : [];
+  if (prog && !names.length) return json({ error: "Liste d'exercices manquante." }, 400);
+
   const payload = JSON.stringify({
-    contents: [{ parts: [{ inline_data: { mime_type: mime, data: img } }, { text: PROMPT }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA, temperature: 0.2 },
+    contents: [{ parts: [{ inline_data: { mime_type: mime, data: img } }, { text: prog ? promptProg(names) : PROMPT }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: prog ? SCHEMA_PROG : SCHEMA, temperature: 0.2 },
   });
   // Gemini est parfois surchargé (503) : on réessaie, puis on passe sur un modèle de secours.
   const models = [MODEL, MODEL, FALLBACK];
