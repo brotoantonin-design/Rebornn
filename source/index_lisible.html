@@ -6127,11 +6127,11 @@ function igIOS() {
   return [{
     t: "Ouvre Evo dans Safari",
     d: "Le lien de l’appli doit être ouvert dans <b>Safari</b>, le navigateur d’Apple (icône boussole bleue). Les autres navigateurs marchent aussi, mais Safari est le plus simple.",
-    s: igPhone(page + url + `<g transform="translate(205,161)">${igHi(-22, -15, 44, 30, 15)}<rect x="-22" y="-15" width="44" height="30" rx="15" fill="#1C192B"/><circle cx="-8" cy="0" r="2.4" fill="#fff"/><circle cx="0" cy="0" r="2.4" fill="#fff"/><circle cx="8" cy="0" r="2.4" fill="#fff"/></g>`)
+    s: igPhone(page + url + `<g transform="translate(205,161)">${igHi(-22, -15, 44, 30, 15)}<rect x="-22" y="-15" width="44" height="30" rx="15" fill="#1C192B"/><path d="M-8 -5.5h16M-8 0h16M-8 5.5h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>`)
   }, {
-    t: "Touche le bouton « ••• » en bas à droite",
-    d: "Il se trouve à côté de la barre d’adresse. Sur un iPhone plus ancien, tu vois directement le bouton <b>Partager</b> (un carré avec une flèche vers le haut) : touche-le et passe à l’étape 4.",
-    s: igPhone(page + url + `<g transform="translate(205,161)">${igHi(-22, -15, 44, 30, 15)}<rect x="-22" y="-15" width="44" height="30" rx="15" fill="#1C192B"/><circle cx="-8" cy="0" r="2.4" fill="#fff"/><circle cx="0" cy="0" r="2.4" fill="#fff"/><circle cx="8" cy="0" r="2.4" fill="#fff"/></g>` + igFinger(212, 168))
+    t: "Touche le bouton « ☰ » en bas à droite",
+    d: "C’est le bouton avec <b>trois traits horizontaux</b>, à côté de la barre d’adresse. Sur un iPhone plus ancien, tu vois directement le bouton <b>Partager</b> (un carré avec une flèche vers le haut) : touche-le et passe à l’étape 4.",
+    s: igPhone(page + url + `<g transform="translate(205,161)">${igHi(-22, -15, 44, 30, 15)}<rect x="-22" y="-15" width="44" height="30" rx="15" fill="#1C192B"/><path d="M-8 -5.5h16M-8 0h16M-8 5.5h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>` + igFinger(212, 168))
   }, {
     t: "Choisis « Partager »",
     d: "Un petit menu s’ouvre. Touche <b>Partager</b>.",
