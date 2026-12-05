@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Evo : construit index.html (minifié) à partir de src_index.html (lisible)."""
 import re,subprocess,sys
 E='/opt/npm-tools/node_modules/.bin/esbuild'
-src=sys.argv[1] if len(sys.argv)>1 else 'src_index.html'; dst=sys.argv[2] if len(sys.argv)>2 else 'index.html'
+src=sys.argv[1]; dst=sys.argv[2]
 s=open(src).read()
+import time
+s=s.replace('"__BUILD__"','"'+time.strftime('%Y%m%d-%H%M%S')+'"',1)
 def run(code,loader):
     r=subprocess.run([E,'--loader='+loader,'--minify','--charset=utf8','--target=es2019','--log-level=error'],input=code,capture_output=True,text=True)
     if r.returncode: sys.exit(r.stderr)
