@@ -6,6 +6,18 @@
 const KEY = Deno.env.get("GEMINI_API_KEY");
 const MODEL = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
 const FALLBACK = "gemini-3.1-flash-lite";
+// Journal des analyses (compteur « photos restantes » de l'espace admin).
+// Clés fournies automatiquement par Supabase dans chaque fonction, jamais visibles côté appli.
+const SB_URL = Deno.env.get("SUPABASE_URL");
+const SB_SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+function logScan(status: number, model: string) {
+  if (!SB_URL || !SB_SRV) return Promise.resolve();
+  return fetch(`${SB_URL}/rest/v1/scan_log`, {
+    method: "POST",
+    headers: { apikey: SB_SRV, Authorization: `Bearer ${SB_SRV}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ status, model }),
+  }).catch(() => {});
+}
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -75,6 +87,7 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
       body: payload,
     });
+    await logScan(r.status, models[i]);
     if (![500, 503, 404].includes(r.status) || i === models.length - 1) break;
     console.warn("Gemini", models[i], r.status, "nouvel essai");
     await new Promise((ok) => setTimeout(ok, 1500));
