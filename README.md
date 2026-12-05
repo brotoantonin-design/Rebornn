@@ -15,18 +15,21 @@ Espace d'administration (privé) : https://brotoantonin-design.github.io/Rebornn
 | `admin.html` | **Evo Admin** : tableau de bord, gestion des comptes et lecture des avis. Accessible seulement aux comptes admin. |
 | `supabase/evo_supabase.sql` | Script de la base de données en ligne (comptes, sauvegarde, amis, classement). Se relance sans danger. |
 | `supabase/evo_admin.sql` | Script de l'espace admin et de la table des avis (`feedback`). Se relance sans danger. |
-| `supabase/food-scan.ts` | Copie de la fonction Supabase `food-scan` (analyse photo des repas avec Gemini). La version en service est celle déployée dans Supabase. |
+| `supabase/evo_usage.sql` | Compteurs de l'espace admin : photos Gemini restantes et temps avant la pause Supabase. Se relance sans danger. |
+| `supabase/food-scan.ts` | Copie de la fonction Supabase `food-scan` (analyse photo des repas avec Gemini, et journal des analyses pour le compteur de l'admin). La version en service est celle déployée dans Supabase. |
 | `QR_Evo_appli.png` | QR code qui ouvre l'appli, à partager. |
 | `source/index_lisible.html` | La même appli en version lisible (non compressée), pour la modifier. |
-| `source/build.py` | Script qui fabrique `index.html` (compressé) à partir de la version lisible. |
+| `source/admin_lisible.html` | La même page admin en version lisible, pour la modifier. |
+| `source/build.py` | Script qui fabrique `index.html` et `admin.html` (compressés) à partir des versions lisibles. |
 | `README.md` | Ce fichier. |
 
 Les anciens fichiers `muscles.json`, `muscles.bin` et `ecorche.glb` (ancien modèle 3D) ne sont plus utilisés : tu peux les supprimer du dépôt s'ils y sont.
 
 ## Modifier l'appli
 
-On part de `source/index_lisible.html`, puis on relance :
+On part de `source/index_lisible.html` (ou `source/admin_lisible.html`), puis on relance :
 `python3 source/build.py source/index_lisible.html index.html`
+`python3 source/build.py source/admin_lisible.html admin.html`
 Le script compresse le code et inscrit automatiquement un numéro de version (date et heure) : c'est lui qui déclenche le bandeau « Nouvelle version d'Evo » chez les utilisateurs.
 
 ## Mettre à jour l'appli
@@ -54,7 +57,7 @@ Les données des utilisateurs sont stockées dans leur téléphone, pas dans le 
 4. Ouvre `…/Rebornn/admin.html` et connecte-toi avec ce compte.
 
 Ce que permet l'espace admin :
-- **Tableau de bord** : inscrits, actifs, séances, amitiés, note moyenne, courbes des 30 derniers jours, top XP.
+- **Tableau de bord** : inscrits, actifs, séances, amitiés, note moyenne, courbes des 30 derniers jours, top XP, et deux compteurs (lancer `supabase/evo_usage.sql` une fois) : photos Gemini restantes aujourd'hui et temps restant avant la mise en pause du projet Supabase gratuit.
 - **Utilisateurs** : recherche par pseudo ou email, tri, fiche détaillée (stats, profil sportif, amis, avis), renommer un pseudo, retirer une amitié, télécharger la sauvegarde d'un compte, supprimer un compte.
 - **Avis** : avis notés, bugs et idées envoyés depuis l'appli, à marquer lus ou traités, avec note interne, export CSV.
 
