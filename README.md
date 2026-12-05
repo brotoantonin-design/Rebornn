@@ -11,6 +11,7 @@ Espace d'administration (privé) : https://brotoantonin-design.github.io/Rebornn
 |---|---|
 | `index.html` | L'appli complète (code, images, carte des muscles). C'est le fichier principal. |
 | `sw.js` | Mode hors connexion : permet à l'appli de s'ouvrir sans réseau et prévient quand une nouvelle version est en ligne. Doit rester à côté de `index.html`. |
+| `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Fiche d'installation de l'appli (nom, icône, plein écran) : permet sur Android d'installer Evo comme une vraie appli. À garder à côté de `index.html`. |
 | `admin.html` | **Evo Admin** : tableau de bord, gestion des comptes et lecture des avis. Accessible seulement aux comptes admin. |
 | `supabase/evo_supabase.sql` | Script de la base de données en ligne (comptes, sauvegarde, amis, classement). Se relance sans danger. |
 | `supabase/evo_admin.sql` | Script de l'espace admin et de la table des avis (`feedback`). Se relance sans danger. |
