@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Evo Admin</title>
+<meta name="theme-color" content="#0B0A13">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'%3E%3Crect width='130' height='130' rx='30' fill='%2312172f'/%3E%3Ccircle cx='65' cy='73' r='38' fill='%231d2450'/%3E%3Cpath d='M65 40c8 14 21 22 21 38 0 12-10 19-21 19s-21-7-21-19c0-7 4-11 9-15 0 9 5 13 9 11-4-11-3-25 3-34z' fill='%23e4dcff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--out:#06050B;--bg:#0B0A13;--card:#13111D;--card2:#1C192B;--line:#2B2640;--ac:#7B5CFF;--ac2:#A08BFF;--ac3:#8E73FF;--acd:#5A3BE0;--acdd:#241a5c;--acr:123,92,255;--tx:#fff;--mu:#9AA0AE;--ok:#3ecf8e;--warn:#ffb547;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--out);color:var(--tx);font:500 15px/1.45 Urbanist,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+h1,h2,h3{font-weight:800;letter-spacing:-.3px;margin:0}
+.mu{color:var(--mu)}
+.hide{display:none!important}
+
+/* Boutons et champs, repris de l'appli */
+.b{height:46px;padding:0 22px;border-radius:23px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.p{background:var(--ac);box-shadow:0 4px 18px rgba(var(--acr),.33)}
+.p:hover:not(:disabled){background:var(--ac3)}
+.g{background:var(--card2)}
+.g:hover:not(:disabled){background:#252139}
+.danger{background:rgba(255,107,107,.12);color:var(--bad);border:1px solid rgba(255,107,107,.35)}
+.sm{height:34px;padding:0 14px;font-size:13px;border-radius:17px}
+.in{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-size:15px}
+.in:focus{outline:2px solid var(--ac);outline-offset:1px}
+textarea.in{height:auto;min-height:72px;padding:12px 14px;resize:vertical;line-height:1.4}
+select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.chip{flex:none;height:34px;padding:0 15px;border-radius:17px;border:1.5px solid var(--line);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ac);border-color:var(--ac)}
+.chip .n{background:rgba(255,255,255,.18);border-radius:9px;padding:0 6px;font-size:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border-radius:20px;padding:18px}
+.err{color:var(--bad);font-size:13px;margin:10px 0 0}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:700;background:var(--card2);color:var(--mu)}
+.badge.ac{background:rgba(var(--acr),.18);color:var(--ac2)}
+.badge.ok{background:rgba(62,207,142,.14);color:var(--ok)}
+.badge.warn{background:rgba(255,181,71,.14);color:var(--warn)}
+.badge.bad{background:rgba(255,107,107,.14);color:var(--bad)}
+.sp{width:36px;height:36px;border-radius:50%;border:4px dotted var(--ac2);animation:r 1.2s linear infinite;margin:40px auto}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+
+/* Connexion */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 18%,rgba(var(--acr),.35) 0,var(--acdd) 28%,var(--out) 65%)}
+.login .card{width:100%;max-width:400px;padding:30px 26px;text-align:center;border:1px solid var(--line)}
+.login .lg{width:96px;height:96px;margin:0 auto 14px;display:block}
+.login h1{font-size:28px}
+.login .sub{margin:4px 0 22px;font-size:14px}
+.login form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.login .b{width:100%;margin-top:6px;height:52px;border-radius:26px}
+.lock{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px}
+
+/* Coque */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--bg);border-right:1px solid var(--line);padding:22px 14px;align-self:start;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:18px;font-weight:800;display:block;line-height:1.1}
+.brand small{color:var(--ac2);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:14px;color:var(--mu);font-weight:600;text-align:left;width:100%}
+.nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav:hover{background:var(--card);color:var(--tx)}
+.nav.on{background:rgba(var(--acr),.14);color:var(--ac2)}
+.nav .n{margin-left:auto;background:var(--ac);color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 7px}
+.me{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;font-size:13px}
+.me b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me .b{width:100%;margin-top:10px}
+.main{background:var(--bg);padding:28px 32px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h2{font-size:30px}
+.top p{margin:2px 0 0}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Tableau de bord */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:20px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi .l{color:var(--mu);font-size:13px;font-weight:600}
+.kpi .v{font-size:34px;font-weight:800;line-height:1.15;margin-top:4px}
+.kpi .s{font-size:12.5px;color:var(--mu)}
+.kpi.hl{background:linear-gradient(150deg,var(--ac3),var(--acd))}
+.kpi.hl .l,.kpi.hl .s{color:rgba(255,255,255,.8)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card h3{font-size:17px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px}
+.chart i{flex:1;background:linear-gradient(var(--ac2),var(--ac));border-radius:4px 4px 2px 2px;min-height:3px;position:relative}
+.chart i.z{background:var(--card2)}
+.chart i:hover{filter:brightness(1.25)}
+.chart i:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:4px 8px;border-radius:8px;font-size:12px;font-style:normal;white-space:nowrap;z-index:2}
+.axis{display:flex;justify-content:space-between;color:var(--mu);font-size:11.5px;margin-top:6px}
+.rate{display:grid;grid-template-columns:34px 1fr 30px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.rate .bar{height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.rate .bar i{display:block;height:100%;background:var(--ac);border-radius:5px}
+.big{font-size:40px;font-weight:800;line-height:1}
+.stars{color:#FFC94D;letter-spacing:1px}
+.stars .off{color:var(--line)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.lst li:first-child{border-top:0}
+.rk{width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.rk.t0{background:#FFC94D;color:#3a2a00}.rk.t1{background:#cfd3dc;color:#22252c}.rk.t2{background:#d9905a;color:#2c1606}
+
+/* Utilisateurs */
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,var(--ac),var(--ac2));font-weight:800;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.lg{width:72px;height:72px;font-size:28px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden}
+.tbl th{text-align:left;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;padding:14px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+.tbl tr:first-child td{border-top:0}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover td{background:rgba(var(--acr),.06)}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.who b{display:block}
+.who small{color:var(--mu);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.num{font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:40px 20px;color:var(--mu)}
+.srch{position:relative;min-width:260px}
+.srch svg{position:absolute;left:14px;top:14px;width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2}
+.srch .in{padding-left:42px;height:44px}
+.tools select.in{height:44px;width:auto}
+
+/* Panneau latéral (fiche) */
+.ov{position:fixed;inset:0;background:rgba(6,5,11,.7);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:21;transform:translateX(100%);transition:transform .25s cubic-bezier(.3,.8,.4,1);overflow-y:auto;padding:22px 22px 40px}
+.drw.on{transform:none}
+.drw .x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--card2);font-size:20px}
+.dh{display:flex;align-items:center;gap:16px;margin:8px 0 18px}
+.dh h3{font-size:24px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sg div{background:var(--card);border-radius:16px;padding:12px}
+.sg b{display:block;font-size:22px;font-weight:800}
+.sg span{color:var(--mu);font-size:12px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kv:first-of-type{border-top:0}
+.kv span{color:var(--mu)}
+.kv b{text-align:right;word-break:break-word}
+.sl{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin:22px 0 8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Avis */
+.fbl{display:flex;flex-direction:column;gap:12px}
+.fb{background:var(--card);border-radius:20px;padding:16px 18px;border:1.5px solid transparent}
+.fb.new{border-color:rgba(var(--acr),.55)}
+.fb .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fb .hd .d{margin-left:auto;color:var(--mu);font-size:12.5px}
+.fb .msg{white-space:pre-wrap;word-break:break-word;font-size:15px;margin:4px 0 10px}
+.fb .meta{font-size:12.5px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fb .meta button{color:var(--ac2);font-weight:700;padding:0}
+.fb .note{margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.fb .note textarea{min-height:44px;height:44px;font-size:13.5px}
+.fb .acts{margin-top:12px}
+
+/* Fenêtre de confirmation et toasts */
+.mdl{position:fixed;inset:0;display:grid;place-items:center;z-index:40;background:rgba(6,5,11,.75);padding:20px}
+.mdl .card{width:100%;max-width:420px;border:1px solid var(--line)}
+.mdl h3{font-size:20px;margin-bottom:6px}
+.mdl p{margin:0 0 14px;font-size:14px}
+.mdl .acts{justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:50;opacity:0;transition:.2s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{border-color:rgba(255,107,107,.5);color:var(--bad)}
+
+/* Mobile */
+.tabs{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:20px 16px 110px}
+  .top h2{font-size:26px}
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi .v{font-size:28px}
+  .srch{min-width:0;flex:1 1 100%}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl{background:none}
+  .tbl tr{background:var(--card);border-radius:18px;margin-bottom:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+  .tbl td{border:0!important;padding:0}
+  .tbl td.c-who{grid-column:1/-1;margin-bottom:6px}
+  .tbl td.opt{display:none}
+  .tbl td[data-l]::before{content:attr(data-l) " ";color:var(--mu);font-size:12px}
+  .mtop{display:flex!important}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));z-index:10}
+  .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mu);font-weight:600;font-size:11.5px;padding:4px 0;position:relative}
+  .tabs button.on{color:var(--ac2)}
+  .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabs .n{position:absolute;top:0;left:calc(50% + 6px);background:var(--ac);color:#fff;border-radius:9px;font-size:10px;font-weight:800;padding:0 5px}
+}
+.mtop{display:none;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mtop .brand{padding:0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" aria-modal="true" role="dialog" aria-label="Fiche utilisateur"></aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+// Clé publique (la même que dans l'appli). Les droits admin sont vérifiés par la base, jamais ici.
+const SB_URL = "https://qxwraieqxequuqhujqdi.supabase.co", SB_KEY = "sb_publishable_zr_xVAfZRzGPGHWY-dydDA_xJMvZwr4";
+
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 130 130"><rect width="130" height="130" rx="30" fill="#12172f"/><g transform="translate(65,75)"><circle cx="0" cy="-2" r="38" fill="#1d2450"/><g transform="scale(1.13)"><g id="hw"><path d="M-14,-6 C-30,-12 -42,-30 -46,-54 C-38,-42 -28,-36 -18,-26 Z" fill="#b7a2ff"/><path d="M-12,2 C-26,1 -40,-10 -50,-34 C-40,-26 -28,-22 -18,-14 Z" fill="#8b6bff"/><path d="M-12,10 C-28,10 -42,2 -52,-16 C-40,-12 -30,-8 -16,-1 Z" fill="#6f52e6"/><path d="M-12,18 C-26,20 -38,15 -46,5 C-36,6 -26,7 -16,9 Z" fill="#5238b8"/></g><g transform="scale(-1,1)"><use href="#hw"/></g></g><g transform="translate(0,-3) scale(0.8,0.87)"><path d="M0,-37 C10,-20 26,-10 26,10 C26,25 14,34 0,34 C-14,34 -26,25 -26,10 C-26,2 -21,-4 -15,-9 C-15,2 -9,7 -4,5 C-9,-8 -7,-25 0,-37 Z" fill="#e4dcff"/><path d="M0,-6 C6,2 13,8 13,17 C13,24 7,29 0,29 C-7,29 -13,24 -13,17 C-13,11 -8,8 -4,10 C-2,4 -3,-1 0,-6 Z" fill="#8b6bff"/></g></g></svg>';
+const IC = {
+  dash: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
+  users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.6 0 4.5 1.5 4.5 4.5"/></svg>',
+  fb: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  out: '<svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>',
+  ref: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+const KIND = { avis: ["Avis", "ac"], bug: ["Bug", "bad"], idee: ["Idée", "warn"] };
+const STAT = { nouveau: ["Nouveau", "ac"], lu: ["Lu", ""], traite: ["Traité", "ok"] };
+const PHRX = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmtN = (n) => (n == null ? "—" : Number(n).toLocaleString("fr-FR"));
+const fmtD = (d) => (d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "—");
+const fmtDT = (d) => (d ? new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—");
+function ago(d) {
+  if (!d) return "jamais";
+  const s = (Date.now() - new Date(d)) / 1e3;
+  if (s < 60) return "à l’instant";
+  if (s < 3600) return "il y a " + Math.round(s / 60) + " min";
+  if (s < 86400) return "il y a " + Math.round(s / 3600) + " h";
+  if (s < 86400 * 30) return "il y a " + Math.round(s / 86400) + " j";
+  return fmtD(d);
+}
+const stars = (r) => (r ? `<span class="stars" aria-label="${r} sur 5">${"★".repeat(r)}<span class="off">${"★".repeat(5 - r)}</span></span>` : "");
+const avatar = (pseudo, ph, cls) => `<span class="av${cls ? " " + cls : ""}">${ph && PHRX.test(ph) && ph.length < 6e4 ? `<img src="${ph}" alt="">` : esc((pseudo || "?")[0].toUpperCase())}</span>`;
+
+// ---------- Session et appels Supabase ----------
+let SES = (() => { try { return JSON.parse(sessionStorage.getItem("evo_admin")) || null; } catch { return null; } })();
+const saveSes = () => { try { SES ? sessionStorage.setItem("evo_admin", JSON.stringify(SES)) : sessionStorage.removeItem("evo_admin"); } catch {} };
+function setSes(j) { SES = { at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1e3, em: j.user && j.user.email, uid: j.user && j.user.id }; saveSes(); }
+async function refresh() {
+  const r = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: SES.rt }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) { SES = null; saveSes(); render(); throw { message: "Session expirée, reconnecte-toi." }; }
+  setSes(j);
+}
+async function sb(path, o = {}) {
+  if (SES && Date.now() > SES.exp - 6e4) await refresh();
+  const h = { apikey: SB_KEY, "Content-Type": "application/json" };
+  if (SES) h.Authorization = "Bearer " + SES.at;
+  Object.assign(h, o.h || {});
+  const r = await fetch(SB_URL + path, { method: o.m || "GET", headers: h, body: o.b != null ? JSON.stringify(o.b) : undefined });
+  if (r.status == 401 && SES && !o._re) { await refresh(); return sb(path, Object.assign({}, o, { _re: 1 })); }
+  const tx = await r.text();
+  let j = null;
+  try { j = tx ? JSON.parse(tx) : null; } catch { j = tx; }
+  if (!r.ok) throw j || { message: "Erreur " + r.status };
+  return j;
+}
+const rpc = (fn, b) => sb("/rest/v1/rpc/" + fn, { m: "POST", b: b || {} });
+function errMsg(e) {
+  const m = String((e && (e.message || e.msg || e.error_description || e.error)) || e || "");
+  if (/invalid login|invalid_grant|invalid credentials/i.test(m)) return "Email ou mot de passe incorrect.";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "Pas de connexion à Supabase (réseau, ou projet en pause).";
+  if (/evo_admin|evo_is_admin|feedback/i.test(m) && /not find|does not exist|schema cache/i.test(m)) return "La base n’est pas prête : lance le script evo_admin.sql dans Supabase.";
+  if (/profiles_pseudo_unique|duplicate key/i.test(m)) return "Ce pseudo est déjà pris.";
+  if (/check constraint/i.test(m)) return "Valeur refusée (pseudo : 3 à 20 caractères, lettres, chiffres, _ . -).";
+  return m || "Erreur inconnue.";
+}
+
+// ---------- État ----------
+const ST = { view: "dash", isAdmin: null, stats: null, users: null, fb: null, q: "", sort: "recent", uf: "all", fs: "nouveau", fk: "all", busy: 0, err: "", loginErr: "", detail: null };
+function toast(t, bad) {
+  const n = $("#toast");
+  n.textContent = t; n.className = "toast on" + (bad ? " bad" : "");
+  clearTimeout(toast._t); toast._t = setTimeout(() => (n.className = "toast" + (bad ? " bad" : "")), 2800);
+}
+function ask(title, text, okLabel, opts = {}) {
+  return new Promise((res) => {
+    const m = document.createElement("div");
+    m.className = "mdl";
+    m.innerHTML = `<div class="card" role="alertdialog" aria-modal="true" aria-labelledby="mdt"><h3 id="mdt">${esc(title)}</h3><p class="mu">${text}</p>${opts.input != null ? `<input class="in" id="mdi" value="${esc(opts.input)}" placeholder="${esc(opts.ph || "")}" autocomplete="off" spellcheck="false">` : ""}<div class="acts"><button class="b g" data-r="0">Annuler</button><button class="b ${opts.danger ? "danger" : "p"}" data-r="1">${esc(okLabel)}</button></div></div>`;
+    document.body.appendChild(m);
+    const i = m.querySelector("#mdi"), ok = m.querySelector('[data-r="1"]');
+    const chk = () => { if (opts.must != null) ok.disabled = (i ? i.value.trim() : "") !== opts.must; };
+    chk();
+    (i || ok).focus();
+    const done = (v) => { m.remove(); document.removeEventListener("keydown", key); res(v); };
+    const key = (e) => { if (e.key == "Escape") done(null); if (e.key == "Enter" && !ok.disabled) done(i ? i.value.trim() : true); };
+    document.addEventListener("keydown", key);
+    if (i) i.addEventListener("input", chk);
+    m.addEventListener("click", (e) => { const r = e.target.closest("[data-r]"); if (r) done(r.dataset.r == "1" ? (i ? i.value.trim() : true) : null); else if (e.target == m) done(null); });
+  });
+}
+
+// ---------- Chargements ----------
+async function boot() {
+  if (!SES) return render();
+  ST.isAdmin = null; render();
+  try { ST.isAdmin = await rpc("evo_is_admin"); }
+  catch (e) { ST.isAdmin = false; ST.err = errMsg(e); }
+  render();
+  if (ST.isAdmin) loadAll();
+}
+async function loadAll() {
+  ST.busy = 1; render();
+  const [s, u, f] = await Promise.allSettled([rpc("evo_admin_stats"), rpc("evo_admin_users"), sb("/rest/v1/feedback?select=*&order=created_at.desc&limit=1000")]);
+  ST.busy = 0;
+  if (s.status == "fulfilled") ST.stats = s.value;
+  if (u.status == "fulfilled") ST.users = u.value;
+  if (f.status == "fulfilled") ST.fb = f.value;
+  const bad = [s, u, f].find((x) => x.status == "rejected");
+  ST.err = bad ? errMsg(bad.reason) : "";
+  render();
+}
+async function login(em, pw) {
+  ST.loginErr = ""; ST.busy = 1; render();
+  try {
+    const j = await sb("/auth/v1/token?grant_type=password", { m: "POST", b: { email: em, password: pw } });
+    setSes(j); ST.busy = 0; boot();
+  } catch (e) { ST.busy = 0; ST.loginErr = errMsg(e); render(); }
+}
+async function logout() {
+  try { await sb("/auth/v1/logout", { m: "POST" }); } catch {}
+  SES = null; saveSes();
+  Object.assign(ST, { isAdmin: null, stats: null, users: null, fb: null, detail: null, err: "" });
+  closeDrw(); render();
+}
+
+// ---------- Rendu ----------
+function render() {
+  const root = $("#root");
+  if (!SES) {
+    root.innerHTML = `<div class="login"><div class="card"><span class="lg">${LOGO}</span><h1>Evo Admin</h1><p class="sub mu">Espace privé de gestion de l’appli.</p>
+    <form id="lf" autocomplete="on"><input class="in" id="le" type="email" placeholder="Email" autocomplete="username" required inputmode="email" autocapitalize="off" spellcheck="false"><input class="in" id="lp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="b p" type="submit"${ST.busy ? " disabled" : ""}>${ST.busy ? "Connexion…" : "Se connecter"}</button>${ST.loginErr ? `<p class="err" role="alert">${esc(ST.loginErr)}</p>` : ""}</form>
+    <span class="lock mu">${IC.lock} Réservé aux comptes administrateurs</span></div></div>`;
+    $("#lf").onsubmit = (e) => { e.preventDefault(); login($("#le").value.trim().toLowerCase(), $("#lp").value); };
+    setTimeout(() => $("#le") && $("#le").focus(), 0);
+    return;
+  }
+  if (ST.isAdmin === null) { root.innerHTML = '<div class="login"><div class="sp" aria-label="Chargement"></div></div>'; return; }
+  if (!ST.isAdmin) {
+    root.innerHTML = `<div class="login"><div class="card"><span class="lg">${LOGO}</span><h1>Accès refusé</h1><p class="sub mu">Le compte <b style="color:var(--tx)">${esc(SES.em)}</b> n’est pas administrateur.</p>
+    ${ST.err ? `<p class="err">${esc(ST.err)}</p>` : `<p class="mu" style="font-size:13px;text-align:left">Pour te nommer admin : Supabase › SQL Editor, colle la dernière ligne de <b>evo_admin.sql</b> avec ton email, puis Run.</p>`}
+    <button class="b g" style="width:100%;margin-top:16px" id="bo">Changer de compte</button></div></div>`;
+    $("#bo").onclick = logout;
+    return;
+  }
+  const nNew = ST.fb ? ST.fb.filter((f) => f.status == "nouveau").length : 0;
+  const NAV = [["dash", "Tableau de bord", IC.dash], ["users", "Utilisateurs", IC.users], ["fb", "Avis", IC.fb]];
+  const navB = (cls) => NAV.map(([k, l, ic]) => `<button class="${cls}${ST.view == k ? " on" : ""}" data-nav="${k}" aria-current="${ST.view == k ? "page" : "false"}">${ic}<span>${l}</span>${k == "fb" && nNew ? `<span class="n">${nNew}</span>` : ""}</button>`).join("");
+  root.innerHTML = `<div class="shell"><nav class="side" aria-label="Menu"><div class="brand">${LOGO}<div><b>Evo</b><small>Admin</small></div></div>${navB("nav")}
+  <div class="me"><span class="mu">Connecté</span><b>${esc(SES.em)}</b><button class="b g sm" id="bo">${IC.out.replace("<svg", '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"')} Déconnexion</button></div></nav>
+  <main class="main"><div class="mtop"><div class="brand">${LOGO}<div><b>Evo</b><small>Admin</small></div></div><button class="b g sm" id="bo2">Déconnexion</button></div>${ST.err ? `<div class="card" style="border:1px solid rgba(255,107,107,.4);margin-bottom:14px"><span class="err" style="margin:0">${esc(ST.err)}</span></div>` : ""}<div id="view"></div></main></div>
+  <nav class="tabs" aria-label="Menu">${navB("")}</nav>`;
+  $("#bo").onclick = logout; $("#bo2").onclick = logout;
+  renderView();
+}
+function renderView() {
+  const v = $("#view");
+  if (!v) return;
+  v.innerHTML = ST.view == "dash" ? viewDash() : ST.view == "users" ? viewUsers() : viewFb();
+  const q = $("#q");
+  if (q) q.oninput = () => { ST.q = q.value; const p = q.selectionStart; renderView(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); };
+}
+const head = (t, sub, extra) => `<div class="top"><div><h2>${t}</h2><p class="mu">${sub}</p></div><div class="tools">${extra || ""}<button class="b g sm" data-act="reload"${ST.busy ? " disabled" : ""} aria-label="Actualiser">${IC.ref} ${ST.busy ? "…" : "Actualiser"}</button></div></div>`;
+
+function bars(arr, label) {
+  if (!arr || !arr.length) return '<p class="mu">Pas de données.</p>';
+  const mx = Math.max(1, ...arr.map((x) => x.n));
+  const d = (s) => new Date(s + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  return `<div class="chart" role="img" aria-label="${esc(label)} sur 30 jours">${arr.map((x) => `<i class="${x.n ? "" : "z"}" style="height:${Math.max(2, (x.n / mx) * 100)}%" data-t="${d(x.d)} · ${x.n}"></i>`).join("")}</div><div class="axis"><span>${d(arr[0].d)}</span><span>${d(arr[Math.floor(arr.length / 2)].d)}</span><span>Aujourd’hui</span></div>`;
+}
+function viewDash() {
+  const s = ST.stats;
+  if (!s) return head("Tableau de bord", "Vue d’ensemble d’Evo") + (ST.busy ? '<div class="sp"></div>' : '<p class="mu">Aucune donnée.</p>');
+  const sum = (a) => (a || []).reduce((t, x) => t + x.n, 0);
+  const rt = s.fb_ratings || {}, rtot = Object.values(rt).reduce((a, b) => a + b, 0);
+  const lastFb = (ST.fb || []).slice(0, 4);
+  return head("Tableau de bord", "Vue d’ensemble d’Evo · " + new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })) +
+  `<div class="kpis">
+    <div class="kpi hl"><div class="l">Inscrits</div><div class="v num">${fmtN(s.users)}</div><div class="s">+${fmtN(s.new_7d)} cette semaine</div></div>
+    <div class="kpi"><div class="l">Actifs 7 jours</div><div class="v num">${fmtN(s.active_7d)}</div><div class="s">${fmtN(s.active_30d)} sur 30 jours</div></div>
+    <div class="kpi"><div class="l">Séances enregistrées</div><div class="v num">${fmtN(s.sessions)}</div><div class="s">${fmtN(s.sessions_7d)} cette semaine</div></div>
+    <div class="kpi"><div class="l">Amitiés</div><div class="v num">${fmtN(s.friendships)}</div><div class="s">${fmtN(s.profiles)} profils publics</div></div>
+    <div class="kpi"><div class="l">Avis à lire</div><div class="v num">${fmtN(s.fb_new)}</div><div class="s">${fmtN(s.fb_total)} reçus au total</div></div>
+    <div class="kpi"><div class="l">Note moyenne</div><div class="v num">${s.fb_avg != null ? String(s.fb_avg).replace(".", ",") : "—"}<span style="font-size:18px;color:var(--mu)"> /5</span></div><div class="s">${fmtN(rtot)} notes</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="hd"><h3>Inscriptions</h3><span class="mu">${fmtN(sum(s.signups_30d))} sur 30 jours</span></div>${bars(s.signups_30d, "Inscriptions")}</div>
+    <div class="card"><div class="hd"><h3>Séances</h3><span class="mu">${fmtN(sum(s.sessions_30d))} sur 30 jours</span></div>${bars(s.sessions_30d, "Séances")}</div>
+    <div class="card"><div class="hd"><h3>Notes des utilisateurs</h3><button class="b g sm" data-nav="fb">Voir les avis</button></div>
+      <div style="display:flex;gap:22px;align-items:center"><div style="text-align:center;min-width:90px"><div class="big">${s.fb_avg != null ? String(s.fb_avg).replace(".", ",") : "—"}</div>${stars(Math.round(s.fb_avg || 0))}</div>
+      <div style="flex:1">${[5, 4, 3, 2, 1].map((n) => `<div class="rate"><span>${n} ★</span><span class="bar"><i style="width:${rtot ? ((rt[n] || 0) / rtot) * 100 : 0}%"></i></span><span class="mu num">${rt[n] || 0}</span></div>`).join("")}</div></div></div>
+    <div class="card"><div class="hd"><h3>Top XP</h3><button class="b g sm" data-nav="users">Tous les comptes</button></div>
+      <ol class="lst">${(s.top_level || []).map((p, i) => `<li><span class="rk${i < 3 ? " t" + i : ""}">${i + 1}</span><b style="flex:1">${esc(p.pseudo)}</b><span class="mu">Niv. ${p.level}</span><b class="num">${fmtN(p.xp)} XP</b></li>`).join("") || '<li class="mu">Aucun profil.</li>'}</ol></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="hd"><h3>Derniers avis</h3><button class="b g sm" data-nav="fb">Tout voir</button></div>
+    ${lastFb.length ? `<ul class="lst">${lastFb.map((f) => `<li style="align-items:flex-start"><span class="badge ${KIND[f.kind][1]}">${KIND[f.kind][0]}</span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.message)}</div><small class="mu">${esc(f.pseudo || "Anonyme")} · ${ago(f.created_at)}</small></div>${stars(f.rating)}</li>`).join("")}</ul>` : '<p class="mu" style="margin:0">Aucun avis pour l’instant.</p>'}</div>`;
+}
+
+function usersFiltered() {
+  const q = ST.q.trim().toLowerCase(), wk = Date.now() - 7 * 864e5;
+  let L = (ST.users || []).filter((u) => !q || (u.pseudo || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q));
+  if (ST.uf == "active") L = L.filter((u) => u.updated_at && new Date(u.updated_at) > wk);
+  if (ST.uf == "noprof") L = L.filter((u) => !u.pseudo);
+  if (ST.uf == "admin") L = L.filter((u) => u.is_admin);
+  const t = (d) => (d ? new Date(d).getTime() : 0);
+  const S = { recent: (a, b) => t(b.created_at) - t(a.created_at), xp: (a, b) => b.xp - a.xp, act: (a, b) => t(b.updated_at) - t(a.updated_at), ses: (a, b) => b.sessions - a.sessions, az: (a, b) => (a.pseudo || "~").localeCompare(b.pseudo || "~") }[ST.sort];
+  return L.sort(S);
+}
+function viewUsers() {
+  const all = ST.users || [], L = usersFiltered();
+  const tools = `<label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in" id="q" placeholder="Pseudo ou email" value="${esc(ST.q)}" aria-label="Rechercher" autocomplete="off" spellcheck="false"></label>
+  <select class="in" data-set="uf" aria-label="Filtrer">${[["all", "Tous"], ["active", "Actifs 7 j"], ["noprof", "Sans pseudo"], ["admin", "Admins"]].map(([k, l]) => `<option value="${k}"${ST.uf == k ? " selected" : ""}>${l}</option>`).join("")}</select>
+  <select class="in" data-set="sort" aria-label="Trier">${[["recent", "Plus récents"], ["act", "Dernière activité"], ["xp", "XP"], ["ses", "Séances"], ["az", "Pseudo A→Z"]].map(([k, l]) => `<option value="${k}"${ST.sort == k ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+  return head("Utilisateurs", `${fmtN(all.length)} comptes${L.length != all.length ? " · " + fmtN(L.length) + " affichés" : ""}`, tools) +
+  (!ST.users ? (ST.busy ? '<div class="sp"></div>' : "") : !L.length ? '<div class="card empty">Aucun compte ne correspond.</div>' :
+  `<table class="tbl"><thead><tr><th>Utilisateur</th><th>Niveau</th><th>XP</th><th>Séances</th><th class="opt">Série</th><th class="opt">Amis</th><th>Dernière activité</th><th class="opt">Inscrit</th></tr></thead><tbody>
+  ${L.map((u) => `<tr data-user="${u.id}" tabindex="0"><td class="c-who"><div class="who">${avatar(u.pseudo || u.email)}<div style="min-width:0"><b>${u.pseudo ? esc(u.pseudo) : '<span class="mu">Sans pseudo</span>'} ${u.is_admin ? '<span class="badge ac">Admin</span>' : ""}</b><small>${esc(u.email)}</small></div></div></td>
+  <td data-l="Niv." class="num">${u.level}</td><td data-l="XP" class="num">${fmtN(u.xp)}</td><td data-l="Séances" class="num">${fmtN(u.sessions)}</td><td class="opt num">${u.streak ? "🔥 " + u.streak : "—"}</td><td class="opt num">${u.friends}</td><td data-l="Actif">${ago(u.updated_at || u.last_sign_in_at)}</td><td class="opt mu">${fmtD(u.created_at)}</td></tr>`).join("")}
+  </tbody></table>`);
+}
+
+function fbFiltered() {
+  return (ST.fb || []).filter((f) => (ST.fs == "all" || f.status == ST.fs) && (ST.fk == "all" || f.kind == ST.fk));
+}
+function viewFb() {
+  const all = ST.fb || [], L = fbFiltered();
+  const cnt = (k, v) => all.filter((f) => f[k] == v).length;
+  const tools = `<button class="b g sm" data-act="csv"${all.length ? "" : " disabled"}>Exporter CSV</button>`;
+  return head("Avis des utilisateurs", `${fmtN(all.length)} reçus · ${fmtN(cnt("status", "nouveau"))} à lire`, tools) +
+  `<div class="chips" style="margin-bottom:10px">${[["nouveau", "Nouveaux"], ["lu", "Lus"], ["traite", "Traités"], ["all", "Tous"]].map(([k, l]) => `<button class="chip${ST.fs == k ? " on" : ""}" data-fs="${k}">${l}<span class="n">${k == "all" ? all.length : cnt("status", k)}</span></button>`).join("")}</div>
+  <div class="chips" style="margin-bottom:18px">${[["all", "Tout"], ["avis", "Avis"], ["bug", "Bugs"], ["idee", "Idées"]].map(([k, l]) => `<button class="chip${ST.fk == k ? " on" : ""}" data-fk="${k}">${l}</button>`).join("")}</div>
+  ${!ST.fb ? (ST.busy ? '<div class="sp"></div>' : "") : !L.length ? `<div class="card empty">${all.length ? "Rien dans ce filtre." : "Aucun avis pour l’instant. Ils arriveront depuis le bouton « Donner mon avis » de l’appli."}</div>` :
+  `<div class="fbl">${L.map(fbCard).join("")}</div>`}`;
+}
+function fbCard(f) {
+  const u = f.user_id && (ST.users || []).find((x) => x.id == f.user_id);
+  return `<article class="fb${f.status == "nouveau" ? " new" : ""}" data-fb="${f.id}"><div class="hd"><span class="badge ${KIND[f.kind][1]}">${KIND[f.kind][0]}</span><span class="badge ${STAT[f.status][1]}">${STAT[f.status][0]}</span>${stars(f.rating)}<span class="d" title="${esc(fmtDT(f.created_at))}">${ago(f.created_at)}</span></div>
+  <p class="msg">${esc(f.message)}</p>
+  <div class="meta">${u ? `<button data-user="${u.id}">${esc(u.pseudo || u.email)} ›</button>` : `<span>${esc(f.pseudo || "Anonyme")}${f.user_id ? " (compte supprimé)" : " · sans compte"}</span>`}${f.device ? `<span title="${esc(f.device)}">📱 ${esc(devShort(f.device))}</span>` : ""}</div>
+  <div class="note"><textarea class="in" data-note="${f.id}" placeholder="Note interne (visible seulement ici)" maxlength="2000" aria-label="Note interne">${esc(f.admin_note || "")}</textarea></div>
+  <div class="acts">${f.status != "lu" ? `<button class="b g sm" data-st="lu">Marquer lu</button>` : ""}${f.status != "traite" ? `<button class="b p sm" data-st="traite">Traité ✓</button>` : ""}${f.status != "nouveau" ? `<button class="b g sm" data-st="nouveau">Remettre en nouveau</button>` : ""}<button class="b danger sm" data-act="fbdel" style="margin-left:auto">Supprimer</button></div></article>`;
+}
+function devShort(d) {
+  const m = d.match(/iPhone|iPad|Android [\d.]+|Windows|Mac OS X|Linux/);
+  const b = d.match(/CriOS|FxiOS|Edg|Chrome|Firefox|Safari/);
+  return [m && m[0].replace("Mac OS X", "Mac"), b && b[0].replace("CriOS", "Chrome").replace("FxiOS", "Firefox").replace("Edg", "Edge")].filter(Boolean).join(" · ") || "Appareil";
+}
+
+// ---------- Fiche utilisateur ----------
+function closeDrw() { $("#drw").classList.remove("on"); $("#ov").classList.remove("on"); ST.detail = null; }
+async function openUser(id) {
+  ST.detail = { id, d: null };
+  $("#drw").innerHTML = '<button class="x" data-act="close" aria-label="Fermer">×</button><div class="sp"></div>';
+  $("#drw").classList.add("on"); $("#ov").classList.add("on");
+  try { ST.detail.d = await rpc("evo_admin_user", { uid: id }); paintUser(); }
+  catch (e) { $("#drw").innerHTML = `<button class="x" data-act="close" aria-label="Fermer">×</button><p class="err">${esc(errMsg(e))}</p>`; }
+}
+function paintUser() {
+  const d = ST.detail && ST.detail.d;
+  if (!d) return;
+  const p = d.profile || {}, st = d.stats || {}, b = d.body || {};
+  const fr = d.friends || [], acc = fr.filter((f) => f.status == "accepted"), pen = fr.filter((f) => f.status != "accepted");
+  const frRow = (f) => `<li>${avatar(f.pseudo)}<div style="flex:1;min-width:0"><b>${esc(f.pseudo || "Sans pseudo")}</b><small class="mu" style="display:block">${f.status == "accepted" ? "Amis depuis le " + fmtD(f.since) : f.out ? "Demande envoyée" : "Demande reçue"}${f.level ? " · Niv. " + f.level : ""}</small></div><button class="b g sm" data-act="unfriend" data-v="${f.id}">Retirer</button></li>`;
+  $("#drw").innerHTML = `<button class="x" data-act="close" aria-label="Fermer">×</button>
+  <div class="dh">${avatar(p.pseudo || d.email, d.photo, "lg")}<div style="min-width:0"><h3>${p.pseudo ? esc(p.pseudo) : '<span class="mu">Sans pseudo</span>'}</h3><div class="mu" style="word-break:break-all">${esc(d.email)}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${d.is_admin ? '<span class="badge ac">Admin</span>' : ""}${p.title ? `<span class="badge">${esc(p.title)}</span>` : ""}${p.updated_at && Date.now() - new Date(p.updated_at) < 7 * 864e5 ? '<span class="badge ok">Actif</span>' : '<span class="badge">Inactif</span>'}</div></div></div>
+  <div class="sg"><div><b>${p.level || 1}</b><span>Niveau</span></div><div><b>${fmtN(p.xp || 0)}</b><span>XP</span></div><div><b>${fmtN(d.hist_count != null ? d.hist_count : p.sessions || 0)}</b><span>Séances</span></div><div><b>${p.week_sessions || 0}</b><span>Cette semaine</span></div><div><b>${p.streak || 0}</b><span>Série</span></div><div><b>${p.records || 0}</b><span>Records</span></div></div>
+  <p class="sl">Compte</p><div class="card" style="padding:4px 16px">
+    <div class="kv"><span>Inscrit le</span><b>${fmtDT(d.created_at)}</b></div>
+    <div class="kv"><span>Dernière connexion</span><b>${fmtDT(d.last_sign_in_at)}</b></div>
+    <div class="kv"><span>Dernière synchro</span><b>${fmtDT(p.updated_at)}</b></div>
+    <div class="kv"><span>Dernière séance</span><b>${d.last_session ? fmtDT(Number(d.last_session)) : "—"}</b></div>
+    <div class="kv"><span>Sauvegarde en ligne</span><b>${d.save_at ? fmtDT(d.save_at) + " · " + d.save_kb + " Ko" : "Aucune"}</b></div>
+    <div class="kv"><span>Volume 7 jours</span><b>${st.v7 != null ? fmtN(st.v7) + " kg" : "—"}</b></div>
+    <div class="kv"><span>Identifiant</span><b style="font-size:12px;font-family:ui-monospace,monospace">${esc(d.id)}</b></div></div>
+  ${d.body ? `<p class="sl">Profil sportif</p><div class="card" style="padding:4px 16px">
+    <div class="kv"><span>Prénom</span><b>${esc(b.nm || "—")}</b></div>
+    <div class="kv"><span>Genre · âge</span><b>${b.g == "M" ? "Homme" : b.g == "F" ? "Femme" : "—"}${b.age ? " · " + esc(b.age) + " ans" : ""}</b></div>
+    <div class="kv"><span>Poids · taille</span><b>${b.weight ? esc(b.weight) + " kg" : "—"}${b.height ? " · " + esc(b.height) + " cm" : ""}</b></div>
+    <div class="kv"><span>Niveau déclaré</span><b>${esc(b.lvl || "—")}</b></div>
+    <div class="kv"><span>Objectifs</span><b>${Array.isArray(b.goals) && b.goals.length ? b.goals.map(esc).join(", ") : "—"}</b></div></div>` : ""}
+  <p class="sl">Amis (${acc.length})${pen.length ? " · " + pen.length + " en attente" : ""}</p>
+  ${fr.length ? `<ul class="lst card" style="padding:4px 16px">${acc.concat(pen).map(frRow).join("")}</ul>` : '<p class="mu" style="margin:0">Aucun ami.</p>'}
+  ${(d.feedback || []).length ? `<p class="sl">Ses avis (${d.feedback.length})</p><ul class="lst card" style="padding:4px 16px">${d.feedback.map((f) => `<li style="align-items:flex-start"><span class="badge ${KIND[f.kind][1]}">${KIND[f.kind][0]}</span><div style="flex:1;min-width:0;white-space:pre-wrap;word-break:break-word">${esc(f.message)}<small class="mu" style="display:block">${fmtD(f.created_at)} · ${STAT[f.status][0]}</small></div>${stars(f.rating)}</li>`).join("")}</ul>` : ""}
+  <p class="sl">Actions</p><div class="acts">
+    ${p.pseudo ? '<button class="b g" data-act="rename">Renommer</button>' : ""}
+    <button class="b g" data-act="export"${d.save_at ? "" : " disabled"}>Exporter sa sauvegarde</button>
+    <button class="b danger" data-act="deluser"${d.is_admin || d.id == SES.uid ? " disabled title=\"Impossible pour un compte admin\"" : ""}>Supprimer le compte</button></div>`;
+}
+async function userAction(a, v) {
+  const d = ST.detail && ST.detail.d;
+  if (!d) return;
+  const p = d.profile || {};
+  try {
+    if (a == "rename") {
+      const n = await ask("Renommer " + p.pseudo, "Nouveau pseudo (3 à 20 caractères : lettres, chiffres, _ . -). L’utilisateur le verra à sa prochaine ouverture.", "Renommer", { input: p.pseudo, ph: "Pseudo" });
+      if (!n || n == p.pseudo) return;
+      if (!/^[A-Za-z0-9_.-]{3,20}$/.test(n)) return toast("Pseudo invalide.", 1);
+      await sb("/rest/v1/profiles?id=eq." + d.id, { m: "PATCH", h: { Prefer: "return=minimal" }, b: { pseudo: n } });
+      toast("Pseudo changé en " + n);
+    } else if (a == "export") {
+      const r = await sb("/rest/v1/saves?select=data,updated_at&user_id=eq." + d.id);
+      if (!r || !r[0]) return toast("Aucune sauvegarde.", 1);
+      const bl = new Blob([JSON.stringify(r[0].data, null, 2)], { type: "application/json" }), u = URL.createObjectURL(bl), l = document.createElement("a");
+      l.href = u; l.download = "evo_" + (p.pseudo || d.id.slice(0, 8)) + "_" + new Date().toISOString().slice(0, 10) + ".json"; l.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+      toast("Sauvegarde téléchargée. Elle s’importe dans l’appli (Profil › Importer).");
+      return;
+    } else if (a == "unfriend") {
+      const o = (d.friends || []).find((f) => f.id == v);
+      if (!(await ask("Retirer ce lien ?", `Le lien entre <b>${esc(p.pseudo || d.email)}</b> et <b>${esc((o && o.pseudo) || "ce compte")}</b> sera supprimé.`, "Retirer", { danger: 1 }))) return;
+      await sb(`/rest/v1/friendships?or=(and(requester.eq.${d.id},addressee.eq.${v}),and(requester.eq.${v},addressee.eq.${d.id}))`, { m: "DELETE", h: { Prefer: "return=minimal" } });
+      toast("Lien retiré.");
+    } else if (a == "deluser") {
+      const key = p.pseudo || d.email;
+      if (!(await ask("Supprimer définitivement ?", `Le compte, son profil, sa sauvegarde en ligne et ses amitiés seront effacés. C’est irréversible.<br><br>Tape <b>${esc(key)}</b> pour confirmer.`, "Supprimer", { danger: 1, input: "", ph: key, must: key }))) return;
+      await rpc("evo_admin_delete_user", { uid: d.id });
+      closeDrw(); toast("Compte supprimé."); loadAll();
+      return;
+    }
+    await openUser(d.id);
+    loadAll();
+  } catch (e) { toast(errMsg(e), 1); }
+}
+
+// ---------- Avis ----------
+async function fbUpdate(id, patch) {
+  const f = (ST.fb || []).find((x) => x.id == id);
+  if (!f) return;
+  const old = Object.assign({}, f);
+  Object.assign(f, patch); renderView(); updBadge();
+  try { await sb("/rest/v1/feedback?id=eq." + id, { m: "PATCH", h: { Prefer: "return=minimal" }, b: patch }); }
+  catch (e) { Object.assign(f, old); renderView(); updBadge(); toast(errMsg(e), 1); }
+}
+function updBadge() {
+  const n = (ST.fb || []).filter((f) => f.status == "nouveau").length;
+  document.querySelectorAll('[data-nav="fb"]').forEach((b) => { let s = b.querySelector(".n"); if (!n) { s && s.remove(); return; } if (!s) { s = document.createElement("span"); s.className = "n"; b.appendChild(s); } s.textContent = n; });
+  if (ST.stats) ST.stats.fb_new = n;
+}
+function exportCsv() {
+  const q = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  const rows = [["date", "type", "note", "statut", "pseudo", "message", "note_interne", "appareil"]].concat((ST.fb || []).map((f) => [f.created_at, KIND[f.kind][0], f.rating || "", STAT[f.status][0], f.pseudo || "", f.message, f.admin_note || "", f.device || ""]));
+  const bl = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(bl), l = document.createElement("a");
+  l.href = u; l.download = "evo_avis_" + new Date().toISOString().slice(0, 10) + ".csv"; l.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+
+// ---------- Événements ----------
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-nav],[data-act],[data-user],[data-fs],[data-fk],[data-st]");
+  if (!t) { if (e.target.id == "ov") closeDrw(); return; }
+  const ds = t.dataset;
+  if (ds.nav) { ST.view = ds.nav; closeDrw(); render(); scrollTo(0, 0); return; }
+  if (ds.fs) { ST.fs = ds.fs; renderView(); return; }
+  if (ds.fk) { ST.fk = ds.fk; renderView(); return; }
+  if (ds.user && !ds.act) { openUser(ds.user); return; }
+  const card = t.closest("[data-fb]");
+  if (ds.st && card) { fbUpdate(+card.dataset.fb, { status: ds.st }); return; }
+  const a = ds.act;
+  if (a == "reload") return loadAll();
+  if (a == "close") return closeDrw();
+  if (a == "csv") return exportCsv();
+  if (a == "fbdel" && card) {
+    if (!(await ask("Supprimer cet avis ?", "Il disparaîtra définitivement.", "Supprimer", { danger: 1 }))) return;
+    try { await sb("/rest/v1/feedback?id=eq." + card.dataset.fb, { m: "DELETE", h: { Prefer: "return=minimal" } }); ST.fb = ST.fb.filter((f) => f.id != card.dataset.fb); renderView(); updBadge(); toast("Avis supprimé."); }
+    catch (er) { toast(errMsg(er), 1); }
+    return;
+  }
+  if (["rename", "export", "unfriend", "deluser"].includes(a)) return userAction(a, ds.v);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key == "Escape" && ST.detail && !document.querySelector(".mdl")) closeDrw();
+  if (e.key == "Enter" && e.target.matches("tr[data-user]")) openUser(e.target.dataset.user);
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.set) { ST[t.dataset.set] = t.value; renderView(); }
+  if (t.dataset.note) {
+    const f = (ST.fb || []).find((x) => x.id == t.dataset.note), v = t.value.trim() || null;
+    if (f && v != (f.admin_note || null)) { fbUpdate(f.id, { admin_note: v }); toast("Note enregistrée."); }
+  }
+});
+boot();
+</script>
+</body></html>
