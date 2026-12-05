@@ -13,6 +13,7 @@ create table if not exists public.scan_log (
 create index if not exists scan_log_created_idx on public.scan_log (created_at desc);
 alter table public.scan_log enable row level security;
 revoke all on public.scan_log from anon, authenticated;
+grant insert, select on public.scan_log to service_role; -- la fonction food-scan écrit ici
 
 -- 2) Dernière visite de l'espace admin (compte aussi comme activité de la base)
 create table if not exists public.admin_ping (

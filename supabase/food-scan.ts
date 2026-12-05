@@ -9,14 +9,21 @@ const FALLBACK = "gemini-3.1-flash-lite";
 // Journal des analyses (compteur « photos restantes » de l'espace admin).
 // Clés fournies automatiquement par Supabase dans chaque fonction, jamais visibles côté appli.
 const SB_URL = Deno.env.get("SUPABASE_URL");
-const SB_SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+const SB_SRV = (() => {
+  try {
+    const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    return o.default || Object.values(o)[0];
+  } catch {
+    return undefined;
+  }
+})() || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 function logScan(status: number, model: string) {
   if (!SB_URL || !SB_SRV) return Promise.resolve();
   return fetch(`${SB_URL}/rest/v1/scan_log`, {
     method: "POST",
-    headers: { apikey: SB_SRV, Authorization: `Bearer ${SB_SRV}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    headers: { apikey: SB_SRV as string, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({ status, model }),
-  }).catch(() => {});
+  }).then((r) => { if (!r.ok) console.error("scan_log", r.status); }).catch((e) => console.error("scan_log", e));
 }
 
 const CORS = {
