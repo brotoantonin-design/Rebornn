@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Evo : construit index.html (minifié) à partir de index_lisible.html (lisible).
 Usage : python3 source/build.py source/index_lisible.html index.html
+        python3 source/build.py source/admin_lisible.html admin.html
 Inscrit aussi le numéro de version (date et heure) à la place de "__BUILD__" :
 c'est lui qui déclenche le bandeau « Nouvelle version d'Evo » chez les utilisateurs."""
 import re,subprocess,sys,shutil,datetime
@@ -9,7 +10,7 @@ src=sys.argv[1] if len(sys.argv)>1 else 'source/index_lisible.html'; dst=sys.arg
 s=open(src,encoding='utf-8').read()
 ver=datetime.datetime.now().strftime('%Y%m%d-%H%M')
 s,n=re.subn(r'(const\s+EVO_V\s*=\s*)"__BUILD__"',lambda m:m.group(1)+'"'+ver+'"',s,count=1)
-if not n: sys.exit('EVO_V = "__BUILD__" introuvable dans '+src)
+if not n: ver="(pas de version)"
 def run(code,loader):
     r=subprocess.run([E,'--loader='+loader,'--minify','--charset=utf8','--target=es2019','--log-level=error'],input=code,capture_output=True,text=True)
     if r.returncode: sys.exit(r.stderr)
