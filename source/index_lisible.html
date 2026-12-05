@@ -3693,6 +3693,53 @@ async function fsRun(f) {
     m && m.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 }
+let _ps = { st: "" };
+const psNorm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(), psMatch = (e) => {
+  const N = [...new Set(EX.map((x) => x[0]))];
+  if (e.ex && N.includes(e.ex)) return e.ex;
+  const q = psNorm(e.ex || e.src);
+  if (!q) return "";
+  const f = N.find((n) => psNorm(n) == q) || N.find((n) => psNorm(n).includes(q) || q.includes(psNorm(n)));
+  return f || "";
+}, psName = (n) => {
+  n = (n || "Programme").trim().slice(0, 30) || "Programme";
+  let k = n, i = 2;
+  for (; WK[k]; ) k = (n.slice(0, 27) + " " + i++).trim();
+  return k;
+}, psH = () => {
+  if (_ps.st == "busy") return '<p class="mu fsm" role="status">Gemini lit ton programme… quelques secondes.</p>';
+  if (_ps.st == "err") return `<p class="fsm fse" role="alert">${esc(_ps.msg)}</p>`;
+  if (_ps.st != "ok") return "";
+  return `<div class="card pscd"><div class="row"><h3>Séances trouvées sur la photo</h3><button class="chip rg" data-a="psx">Fermer</button></div><p class="mu" style="margin:4px 0 10px;font-size:13px">Vérifie chaque séance avant de l’enregistrer : la lecture par IA peut se tromper.</p>${_ps.L.map((p, i) => `<div class="li"><div><b>${esc(p.name)}</b><br><span class="mu">${p.sel.length} exercice${p.sel.length > 1 ? "s" : ""} reconnu${p.sel.length > 1 ? "s" : ""}${p.miss.length ? ` · ${p.miss.length} à choisir` : ""}</span></div>${p.done ? '<span class="mu" style="font-weight:700;color:var(--ac2)">✓ Créé</span>' : `<button class="sm" data-a="psuse" data-v="${i}">Vérifier</button>`}</div>`).join("")}</div>`;
+};
+function psOpen(i) {
+  const p = _ps.L && _ps.L[i];
+  p && (S.bd = { name: psName(p.name), sel: [...p.sel], f: "Tous", err: "", edit: null, ps: i, miss: [...p.miss] }, nav("builder"));
+}
+async function psRun(f) {
+  _ps = { st: "busy" }, render();
+  try {
+    const img = await fsImg(f), r = await fetch(SB_URL + FS_FN, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ image: img, mime: "image/jpeg", mode: "prog", names: [...new Set(EX.map((x) => x[0]))] }) });
+    let d = null;
+    try {
+      d = await r.json();
+    } catch {
+    }
+    if (!r.ok || !d || d.error) throw d && d.error || "Analyse impossible pour le moment (" + r.status + ").";
+    const L = (d.progs || []).map((p) => {
+      const sel = [], miss = [];
+      return (p.ex || []).forEach((e) => {
+        const m = psMatch(e);
+        m ? sel.includes(m) || sel.push(m) : e.src && miss.push(String(e.src).slice(0, 40));
+      }), { name: p.name, sel, miss };
+    }).filter((p) => p.sel.length || p.miss.length);
+    if (d.prog === !1 || !L.length) throw "Je ne trouve pas de programme sur cette photo. Prends la feuille ou l’écran bien à plat, en entier et net.";
+    _ps = { st: "ok", L };
+  } catch (e) {
+    _ps = { st: "err", msg: typeof e == "string" ? e : "Connexion impossible. Vérifie ta connexion internet et réessaie." };
+  }
+  _ps.st == "ok" && _ps.L.length == 1 ? psOpen(0) : render();
+}
 const nk = () => S.nday || (S.nday = dkey()), eaten = () => {
   const l = S.meals[nk()] || [], sm = (f) => l.reduce((a, m) => a + (m[f] || 0), 0);
   return { l, k: sm("k"), p: sm("p"), g: sm("g"), l2: sm("l"), f: sm("f"), w: (S.water || {})[nk()] || 0 };
@@ -3715,7 +3762,7 @@ function home() {
   if (S.tab == "prog" && (h = '<h2>Programme</h2><p class="mu">Choisis une séance à lancer. Double-clique sur un titre pour le renommer.</p>' + Object.keys(WK).map((w) => {
     const cu = S.custom[w] && !DEF.includes(w);
     return `<div class="card"><div class="row"><div${S.rn == w ? ' style="flex:1;min-width:0"' : ""}>${S.rn == w ? `<input class="rn" value="${esc(w)}" maxlength="30" aria-label="Nouveau nom du programme" data-rn="1">${S.rnerr ? `<span role="alert" style="display:block;color:#ff8a8a;font-size:13px;margin-top:4px">${S.rnerr}</span>` : ""}` : `<h3 class="rt" data-ren="${esc(w)}" tabindex="0" title="Double-clique pour renommer">${esc(w)}</h3>`}<span class="mu">${WK[w].length} exercice${WK[w].length > 1 ? "s" : ""} · ${dur(WK[w].length)} · ${[...new Set(WK[w].map(M))].join(", ")}</span>${S.cur && S.cur.w == w ? `<span style="display:block;color:var(--ac2);font-size:13px;font-weight:700;margin-top:4px">● En cours · ${exTxt()}</span>` : ""}</div><span style="display:flex;gap:8px;align-items:center"><button class="plus" data-a="edit" data-v="${esc(w)}" aria-label="Modifier le programme ${esc(w)}">+</button><button class="sm" data-a="start" data-v="${esc(w)}">${S.cur && S.cur.w == w ? "Reprendre" : "Commencer"}</button></span></div>` + (cu ? S.dc == w ? `<div style="margin-top:14px"><p class="mu" style="margin:0 0 10px">Supprimer ce programme ?</p><div class="bar" style="padding:0;margin:0"><button class="b g" style="height:44px" data-a="nodc">Annuler</button><button class="b p" style="height:44px" data-a="deldc" data-v="${esc(w)}">Supprimer</button></div></div>` : `<button class="add" style="height:36px" data-a="dc" data-v="${esc(w)}">Supprimer ce programme</button>` : "") + "</div>";
-  }).join("") + `<button class="add" style="height:52px;border-color:var(--ac);color:var(--ac2)" data-a="newprog">+ Créer mon programme</button><button class="libh" data-a="lib" aria-expanded="${S.lo ? "true" : "false"}"><span><b>Bibliothèque d’exercices</b><span class="mu">${libCount()} exercices · ${EX.length} variantes</span></span><span class="chev">›</span></button>` + (S.lo ? `<div class="libb"><input id="lbq" type="search" autocomplete="off" placeholder="Rechercher un exercice…" aria-label="Rechercher un exercice">${chipsH(S.f, S.f2, "f", "f2")}<div class="libl${S.f == "Tous" ? " all" : ""}" id="lbl">${libL("")}</div></div>` : "") + ptPh("m2", "m2ph", "", m2H())), S.tab == "suivi") {
+  }).join("") + `<button class="add" style="height:52px;border-color:var(--ac);color:var(--ac2)" data-a="newprog">+ Créer mon programme</button><button class="b g fsb" style="width:100%;margin-top:10px" data-a="pscan" ${_ps.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_ps.st == "busy" ? "Lecture en cours…" : "Importer un programme en photo"}</span></button><input type="file" id="pimg" accept="image/*" hidden>${_ps.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Photo d’une feuille, d’un carnet ou d’une capture d’écran : les exercices sont ajoutés pour toi.</p>'}${psH()}<button class="libh" data-a="lib" aria-expanded="${S.lo ? "true" : "false"}"><span><b>Bibliothèque d’exercices</b><span class="mu">${libCount()} exercices · ${EX.length} variantes</span></span><span class="chev">›</span></button>` + (S.lo ? `<div class="libb"><input id="lbq" type="search" autocomplete="off" placeholder="Rechercher un exercice…" aria-label="Rechercher un exercice">${chipsH(S.f, S.f2, "f", "f2")}<div class="libl${S.f == "Tous" ? " all" : ""}" id="lbl">${libL("")}</div></div>` : "") + ptPh("m2", "m2ph", "", m2H())), S.tab == "suivi") {
     const v = S.hist.reduce((a, x) => a + x.vol, 0);
     h = `<h2>Suivi</h2><p class="mu">Ta progression séance après séance.</p>${dmOn() ? `<div class="dmb"><span><b>Données de test affichées</b>${DEMO.h.length} séance${DEMO.h.length > 1 ? "s" : ""} · ${DEMO.w.length} pesée${DEMO.w.length > 1 ? "s" : ""}, non sauvegardées</span><button class="crp" data-a="dmx">Effacer</button></div>` : ""}<div class="st"><div><b>${S.hist.length}</b>séances</div><div><b>${fr(v)}</b>kg soulevés</div></div>` + calH() + dataH() + prH() + histH() + radarH();
   }
@@ -3774,6 +3821,7 @@ function builder() {
   return `<div class="main"><button class="back" data-a="bcancel" aria-label="Retour">←</button><h2>${b.edit ? "Modifier le programme" : "Nouveau programme"}</h2><p class="mu">${b.edit && DEF.includes(b.edit) ? "Ajoute ou retire des exercices." : "Nomme-le, puis choisis tes exercices dans la bibliothèque."}</p>
  <div class="meal" style="grid-template-columns:1fr"><input data-bn="1" placeholder="Nom du programme" aria-label="Nom du programme" maxlength="30" value="${esc(b.name)}" ${b.edit && DEF.includes(b.edit) ? "disabled" : ""}></div>
  ${b.err ? `<p style="color:#ff8a8a;margin:8px 0 0" role="alert">${b.err}</p>` : ""}
+ ${b.ps != null ? `<div class="fsm fso" style="margin-top:10px"><b>Importé depuis ta photo</b><span class="mu" style="display:block;margin-top:3px">Vérifie les exercices cochés et leur ordre.${b.miss && b.miss.length ? ` Pas trouvés dans la bibliothèque : <b>${b.miss.map(esc).join(", ")}</b>. Choisis un équivalent ci-dessous.` : ""}</span></div>` : ""}
  ${chipsH(b.f, b.f2, "bf", "bf2")}
  <div class="row" style="margin-top:14px"><span class="mu">${b.sel.length} exercice${b.sel.length > 1 ? "s" : ""} sélectionné${b.sel.length > 1 ? "s" : ""}</span><button class="chip" data-a="bclear" ${b.sel.length ? "" : "disabled"} style="${b.sel.length ? "" : "opacity:.4;cursor:default"}">Tout désélectionner</button></div>
 
@@ -5441,7 +5489,14 @@ function act(a, v) {
     } else if (a == "wat") {
       const w = S.water = S.water || {}, d = nk();
       w[d] = Math.max(0, (w[d] || 0) + +v), save(), render();
-    } else if (a == "fscan") {
+    } else if (a == "pscan") {
+      const fi = $("#pimg");
+      fi && (fi.value = "", fi.click());
+    } else if (a == "psuse")
+      psOpen(+v);
+    else if (a == "psx")
+      _ps = { st: "" }, render();
+    else if (a == "fscan") {
       const fi = $("#fimg");
       fi && (fi.value = "", fi.click());
     } else if (a == "nrst")
@@ -5532,7 +5587,7 @@ function act(a, v) {
           nk >= 0 ? rsSet = nk + "," + rj : stopAll();
         }
       }
-      S.bd = null, S.tab = "prog", nav("home");
+      b.ps != null && _ps.L && _ps.L[b.ps] && (_ps.L[b.ps].done = 1, _ps.L.every((x) => x.done) && (_ps = { st: "" })), S.bd = null, S.tab = "prog", nav("home");
     } else if (a == "lib")
       S.lo = !S.lo, save(), render();
     else if (a == "dc")
@@ -5682,6 +5737,10 @@ document.addEventListener("change", (e) => {
   const t = e.target;
   if (t && t.id == "fimg" && t.files && t.files[0]) {
     fsRun(t.files[0]);
+    return;
+  }
+  if (t && t.id == "pimg" && t.files && t.files[0]) {
+    psRun(t.files[0]);
     return;
   }
   if (t && t.id == "imp" && t.files && t.files[0]) {
