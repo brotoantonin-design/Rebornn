@@ -170,6 +170,13 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast.bad{border-color:rgba(255,107,107,.5);color:var(--bad)}
 
+/* Compteurs */
+.use{margin-top:14px}
+.ubar{height:10px;border-radius:5px;background:var(--card2);overflow:hidden;margin:12px 0 8px}
+.ubar i{display:block;height:100%;border-radius:5px}
+.us{font-size:12.5px;margin:4px 0 0}
+.us a{color:var(--ac2);font-weight:700}
+
 /* Mobile */
 .tabs{display:none}
 @media (max-width:860px){
@@ -316,8 +323,10 @@ async function boot() {
 }
 async function loadAll() {
   ST.busy = 1; render();
-  const [s, u, f] = await Promise.allSettled([rpc("evo_admin_stats"), rpc("evo_admin_users"), sb("/rest/v1/feedback?select=*&order=created_at.desc&limit=1000")]);
+  const [s, u, f, g] = await Promise.allSettled([rpc("evo_admin_stats"), rpc("evo_admin_users"), sb("/rest/v1/feedback?select=*&order=created_at.desc&limit=1000"), rpc("evo_admin_usage")]);
   ST.busy = 0;
+  ST.usage = g.status == "fulfilled" ? g.value : null;
+  ST.usageErr = g.status == "rejected" ? errMsg(g.reason) : "";
   if (s.status == "fulfilled") ST.stats = s.value;
   if (u.status == "fulfilled") ST.users = u.value;
   if (f.status == "fulfilled") ST.fb = f.value;
@@ -405,6 +414,7 @@ function viewDash() {
     <div class="kpi"><div class="l">Avis à lire</div><div class="v num">${fmtN(s.fb_new)}</div><div class="s">${fmtN(s.fb_total)} reçus au total</div></div>
     <div class="kpi"><div class="l">Note moyenne</div><div class="v num">${s.fb_avg != null ? String(s.fb_avg).replace(".", ",") : "—"}<span style="font-size:18px;color:var(--mu)"> /5</span></div><div class="s">${fmtN(rtot)} notes</div></div>
   </div>
+  ${usageH()}
   <div class="grid2">
     <div class="card"><div class="hd"><h3>Inscriptions</h3><span class="mu">${fmtN(sum(s.signups_30d))} sur 30 jours</span></div>${bars(s.signups_30d, "Inscriptions")}</div>
     <div class="card"><div class="hd"><h3>Séances</h3><span class="mu">${fmtN(sum(s.sessions_30d))} sur 30 jours</span></div>${bars(s.sessions_30d, "Séances")}</div>
@@ -417,6 +427,36 @@ function viewDash() {
   <div class="card" style="margin-top:14px"><div class="hd"><h3>Derniers avis</h3><button class="b g sm" data-nav="fb">Tout voir</button></div>
     ${lastFb.length ? `<ul class="lst">${lastFb.map((f) => `<li style="align-items:flex-start"><span class="badge ${KIND[f.kind][1]}">${KIND[f.kind][0]}</span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.message)}</div><small class="mu">${esc(f.pseudo || "Anonyme")} · ${ago(f.created_at)}</small></div>${stars(f.rating)}</li>`).join("")}</ul>` : '<p class="mu" style="margin:0">Aucun avis pour l’instant.</p>'}</div>`;
 }
+
+// ---------- Compteurs : photos Gemini et pause Supabase ----------
+const gemLim = () => { const v = parseInt(localStorage.getItem("evo_gem_lim"), 10); return v > 0 ? v : 1000; };
+const hm = (d) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+function dur(ms) {
+  if (ms <= 0) return "0 h";
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+}
+function usageH() {
+  const u = ST.usage;
+  if (!u) return `<div class="card use" style="margin-top:14px"><h3>Ressources gratuites</h3><p class="mu" style="margin:6px 0 0;font-size:13.5px">${ST.usageErr && /evo_admin_usage/.test(ST.usageErr) ? "Compteurs pas encore installés : lance le script <b>supabase/evo_usage.sql</b> dans Supabase." : esc(ST.usageErr || "Chargement…")}</p></div>`;
+  const lim = gemLim(), used = +u.scans_today || 0, left = Math.max(0, lim - used), pct = Math.min(100, used / lim * 100), hit = !!u.quota_hit;
+  const last = u.last_user ? new Date(u.last_user).getTime() : 0, end = last + 7 * 864e5, rem = end - Date.now(), rp = Math.max(0, Math.min(100, rem / (7 * 864e5) * 100)), safe = Date.now() + 7 * 864e5;
+  const col = (p) => p > 50 ? "var(--ok)" : p > 20 ? "var(--warn)" : "var(--bad)";
+  return `<div class="grid2 use">
+    <div class="card"><div class="hd"><h3>Photos Gemini restantes</h3><button class="b g sm" data-act="gemlim">Limite : ${fmtN(lim)}/j</button></div>
+      <div class="big num" id="u-gem" style="color:${hit ? "var(--bad)" : "var(--tx)"}">${hit ? "0" : fmtN(left)}<span class="mu" style="font-size:18px"> / ${fmtN(lim)}</span></div>
+      <div class="ubar"><i style="width:${hit ? 100 : pct}%;background:${hit ? "var(--bad)" : col(100 - pct)}"></i></div>
+      <p class="mu us">${fmtN(+u.photos_today || 0)} photo${(+u.photos_today || 0) > 1 ? "s" : ""} analysée${(+u.photos_today || 0) > 1 ? "s" : ""} aujourd’hui · ${fmtN(+u.scans_7d || 0)} sur 7 jours</p>
+      ${hit ? `<p class="err" style="margin:6px 0 0">Limite gratuite atteinte à ${hm(u.quota_hit)} : les analyses reprennent après la remise à zéro.</p>` : ""}
+      <p class="mu us">Remise à zéro : ${new Date(u.reset_at).toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" })} (minuit, heure de Californie). <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">Voir ma vraie limite</a></p></div>
+    <div class="card"><div class="hd"><h3>Avant la pause Supabase</h3><span class="badge ${rp > 50 ? "ok" : rp > 20 ? "warn" : "bad"}">${rp > 50 ? "Actif" : rp > 20 ? "À surveiller" : "Bientôt en pause"}</span></div>
+      <div class="big num" id="u-sb">${last ? dur(rem) : "—"}</div>
+      <div class="ubar"><i style="width:${rp}%;background:${col(rp)}"></i></div>
+      <p class="mu us">Dernière activité d’un utilisateur : ${last ? ago(u.last_user) : "aucune"}. Sans aucune activité, l’offre gratuite met le projet en pause au bout de 7 jours (estimation).</p>
+      <p class="mu us">Ta visite ici compte aussi comme activité : pas de pause possible avant le ${new Date(safe).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.</p></div>
+  </div>`;
+}
+setInterval(() => { if (ST.view == "dash" && ST.usage && document.getElementById("u-sb")) renderView(); }, 60000);
 
 function usersFiltered() {
   const q = ST.q.trim().toLowerCase(), wk = Date.now() - 7 * 864e5;
@@ -581,6 +621,12 @@ document.addEventListener("click", async (e) => {
   if (a == "reload") return loadAll();
   if (a == "close") return closeDrw();
   if (a == "csv") return exportCsv();
+  if (a == "gemlim") {
+    const v = await ask("Limite quotidienne Gemini", "Nombre d’analyses gratuites par jour pour ton modèle (affiché dans Google AI Studio › Rate limit, colonne RPD).", "Enregistrer", { input: String(gemLim()), ph: "1000" });
+    const n = parseInt(v, 10);
+    if (v != null && n > 0) { localStorage.setItem("evo_gem_lim", String(n)); renderView(); toast("Limite enregistrée : " + fmtN(n) + " par jour"); }
+    return;
+  }
   if (a == "fbdel" && card) {
     if (!(await ask("Supprimer cet avis ?", "Il disparaîtra définitivement.", "Supprimer", { danger: 1 }))) return;
     try { await sb("/rest/v1/feedback?id=eq." + card.dataset.fb, { m: "DELETE", h: { Prefer: "return=minimal" } }); ST.fb = ST.fb.filter((f) => f.id != card.dataset.fb); renderView(); updBadge(); toast("Avis supprimé."); }
