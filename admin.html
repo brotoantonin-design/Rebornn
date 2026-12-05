@@ -255,7 +255,11 @@ async function sb(path, o = {}) {
   const h = { apikey: SB_KEY, "Content-Type": "application/json" };
   if (SES) h.Authorization = "Bearer " + SES.at;
   Object.assign(h, o.h || {});
-  const r = await fetch(SB_URL + path, { method: o.m || "GET", headers: h, body: o.b != null ? JSON.stringify(o.b) : undefined });
+  const ac = typeof AbortController == "function" ? new AbortController() : null, to = ac && setTimeout(() => ac.abort(), 20000);
+  let r;
+  try { r = await fetch(SB_URL + path, { method: o.m || "GET", headers: h, body: o.b != null ? JSON.stringify(o.b) : undefined, signal: ac ? ac.signal : undefined }); }
+  catch (e) { throw { message: e && e.name == "AbortError" ? "TIMEOUT" : "Failed to fetch" }; }
+  finally { to && clearTimeout(to); }
   if (r.status == 401 && SES && !o._re) { await refresh(); return sb(path, Object.assign({}, o, { _re: 1 })); }
   const tx = await r.text();
   let j = null;
@@ -267,7 +271,9 @@ const rpc = (fn, b) => sb("/rest/v1/rpc/" + fn, { m: "POST", b: b || {} });
 function errMsg(e) {
   const m = String((e && (e.message || e.msg || e.error_description || e.error)) || e || "");
   if (/invalid login|invalid_grant|invalid credentials/i.test(m)) return "Email ou mot de passe incorrect.";
-  if (/Failed to fetch|NetworkError/i.test(m)) return "Pas de connexion à Supabase (réseau, ou projet en pause).";
+  if (m == "TIMEOUT") return "Supabase ne répond pas. Le projet est sûrement en pause : va sur supabase.com › ton projet › « Restore project », attends 2 minutes, puis réessaie.";
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Impossible de joindre Supabase. Vérifie ta connexion, ou relance le projet s’il est en pause (supabase.com › ton projet › « Restore project »).";
+  if (/email not confirmed/i.test(m)) return "Email pas encore confirmé. Dans Supabase › Authentication › Users, ouvre ton compte et confirme-le (ou désactive « Confirm email »).";
   if (/evo_admin|evo_is_admin|feedback/i.test(m) && /not find|does not exist|schema cache/i.test(m)) return "La base n’est pas prête : lance le script evo_admin.sql dans Supabase.";
   if (/profiles_pseudo_unique|duplicate key/i.test(m)) return "Ce pseudo est déjà pris.";
   if (/check constraint/i.test(m)) return "Valeur refusée (pseudo : 3 à 20 caractères, lettres, chiffres, _ . -).";
@@ -338,14 +344,20 @@ function render() {
   const root = $("#root");
   if (!SES) {
     root.innerHTML = `<div class="login"><div class="card"><span class="lg">${LOGO}</span><h1>Evo Admin</h1><p class="sub mu">Espace privé de gestion de l’appli.</p>
-    <form id="lf" autocomplete="on"><input class="in" id="le" type="email" placeholder="Email" autocomplete="username" required inputmode="email" autocapitalize="off" spellcheck="false"><input class="in" id="lp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <form id="lf" autocomplete="on" novalidate><input class="in" id="le" type="email" placeholder="Email" autocomplete="username" required inputmode="email" autocapitalize="off" spellcheck="false"><input class="in" id="lp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
     <button class="b p" type="submit"${ST.busy ? " disabled" : ""}>${ST.busy ? "Connexion…" : "Se connecter"}</button>${ST.loginErr ? `<p class="err" role="alert">${esc(ST.loginErr)}</p>` : ""}</form>
-    <span class="lock mu">${IC.lock} Réservé aux comptes administrateurs</span></div></div>`;
-    $("#lf").onsubmit = (e) => { e.preventDefault(); login($("#le").value.trim().toLowerCase(), $("#lp").value); };
+    <span class="lock mu">${IC.lock} Réservé aux comptes administrateurs · v2</span></div></div>`;
+    $("#lf").onsubmit = (e) => {
+      e.preventDefault();
+      const em = $("#le").value.trim().toLowerCase(), pw = $("#lp").value;
+      if (!/^\S+@\S+\.\S+$/.test(em)) { ST.loginErr = "Entre ton adresse email."; render(); return; }
+      if (!pw) { ST.loginErr = "Entre ton mot de passe."; render(); $("#le").value = em; $("#lp").focus(); return; }
+      login(em, pw);
+    };
     setTimeout(() => $("#le") && $("#le").focus(), 0);
     return;
   }
-  if (ST.isAdmin === null) { root.innerHTML = '<div class="login"><div class="sp" aria-label="Chargement"></div></div>'; return; }
+  if (ST.isAdmin === null) { root.innerHTML = '<div class="login"><div style="text-align:center"><div class="sp" aria-label="Chargement"></div><p class="mu">Vérification de tes droits…</p></div></div>'; return; }
   if (!ST.isAdmin) {
     root.innerHTML = `<div class="login"><div class="card"><span class="lg">${LOGO}</span><h1>Accès refusé</h1><p class="sub mu">Le compte <b style="color:var(--tx)">${esc(SES.em)}</b> n’est pas administrateur.</p>
     ${ST.err ? `<p class="err">${esc(ST.err)}</p>` : `<p class="mu" style="font-size:13px;text-align:left">Pour te nommer admin : Supabase › SQL Editor, colle la dernière ligne de <b>evo_admin.sql</b> avec ton email, puis Run.</p>`}
@@ -549,7 +561,7 @@ function updBadge() {
 function exportCsv() {
   const q = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
   const rows = [["date", "type", "note", "statut", "pseudo", "message", "note_interne", "appareil"]].concat((ST.fb || []).map((f) => [f.created_at, KIND[f.kind][0], f.rating || "", STAT[f.status][0], f.pseudo || "", f.message, f.admin_note || "", f.device || ""]));
-  const bl = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(bl), l = document.createElement("a");
+  const bl = new Blob(["﻿" + rows.map((r) => r.map(q).join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(bl), l = document.createElement("a");
   l.href = u; l.download = "evo_avis_" + new Date().toISOString().slice(0, 10) + ".csv"; l.click();
   setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
@@ -589,6 +601,8 @@ document.addEventListener("change", (e) => {
     if (f && v != (f.admin_note || null)) { fbUpdate(f.id, { admin_note: v }); toast("Note enregistrée."); }
   }
 });
+window.addEventListener("error", (e) => { ST.busy = 0; ST.loginErr = "Erreur dans la page : " + (e.message || "inconnue"); toast(ST.loginErr, 1); if (!SES) render(); });
+window.addEventListener("unhandledrejection", (e) => { ST.busy = 0; const m = errMsg(e.reason); ST.loginErr = m; toast(m, 1); if (!SES || ST.isAdmin === null) { if (ST.isAdmin === null && SES) { ST.isAdmin = false; ST.err = m; } render(); } });
 boot();
 </script>
 </body></html>
