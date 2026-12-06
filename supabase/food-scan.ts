@@ -8,6 +8,9 @@
 const KEY = Deno.env.get("GEMINI_API_KEY");
 const MODEL = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
 const FALLBACK = "gemini-3.1-flash-lite";
+// Recherche Google pendant l'analyse : indisponible sur l'offre gratuite de Gemini (erreur 429).
+// Pour l'activer avec un compte Gemini payant : ajouter le secret WEB_SEARCH = 1 dans Supabase.
+const WEB_SEARCH = Deno.env.get("WEB_SEARCH") === "1";
 // Journal des analyses (compteur « photos restantes » de l'espace admin).
 // Clés fournies automatiquement par Supabase dans chaque fonction, jamais visibles côté appli.
 const SB_URL = Deno.env.get("SUPABASE_URL");
@@ -165,8 +168,8 @@ const textOf = (d: { candidates?: { content?: { parts?: { thought?: boolean; tex
 // Analyse « repas » : d'abord avec recherche Google (valeurs + sources), sinon sans recherche.
 // deno-lint-ignore no-explicit-any
 async function analyzeFood(parts: any[], prompt: string, force?: { n: string; g: number }[]): Promise<Response> {
-  // 1) Avec recherche Google : valeurs trouvées sur internet + sources.
-  let r = await gemini(JSON.stringify({
+  // 1) Avec recherche Google (si activée) : valeurs trouvées sur internet + sources.
+  let r = !WEB_SEARCH ? new Response(null, { status: 429 }) : await gemini(JSON.stringify({
     contents: [{ parts }],
     tools: [{ google_search: {} }],
     generationConfig: { temperature: 0.2 },
@@ -187,7 +190,7 @@ async function analyzeFood(parts: any[], prompt: string, force?: { n: string; g:
     }
   } else if (r.status !== 429 && r.status !== 400) {
     return geminiErr(r);
-  } else console.warn("Recherche indisponible", r.status, "analyse sans recherche");
+  } else if (WEB_SEARCH) console.warn("Recherche indisponible", r.status, "analyse sans recherche");
 
   // 2) Secours sans recherche (quota de recherche atteint ou réponse illisible) : valeurs connues du modèle.
   r = await gemini(JSON.stringify({
