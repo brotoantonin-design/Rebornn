@@ -3817,7 +3817,7 @@ const chTug = (c, a, b, ps) => {
   const i1 = (CL && CL.ps || "M")[0].toUpperCase(), i2 = (c.pseudo || "?")[0].toUpperCase();
   return `<div class="chtgw"><div class="chtgn"><span class="${a > b ? "on" : ""}"><b>${chFmt(c.kind, a) || "—"}</b>toi</span><span class="${b > a ? "on" : ""}"><b>${chFmt(c.kind, b) || "—"}</b>${ps}</span></div><canvas class="chlq" data-f="${f.toFixed(1)}" data-t="${pa.toFixed(1)}" data-i="${esc(i1)}|${esc(i2)}" role="img" aria-label="Toi ${chFmt(c.kind, a) || "0"}, ${ps} ${chFmt(c.kind, b) || "0"}"></canvas></div>`;
 };
-// Barre « plasma liquide » : deux liquides lumineux qui se poussent dans un tube.
+// Barre « plasma liquide » (L1) : deux liquides lumineux qui se poussent dans un tube.
 let CHLQ = 0;
 function chLqGo() {
   CHLQ || (CHLQ = 1, requestAnimationFrame(chLqF));
@@ -3833,74 +3833,51 @@ function chLqD(cv, t, rm) {
   if (!r.width) return;
   const d = Math.min(2, devicePixelRatio || 1), W = r.width, H = r.height;
   cv.width != Math.round(W * d) && (cv.width = Math.round(W * d), cv.height = Math.round(H * d));
-  const x = cv.getContext("2d"), st = cv._s = cv._s || { k: +cv.dataset.f, sh: 0.6, p: [], t0: t };
+  const x = cv.getContext("2d"), st = cv._s = cv._s || { k: +cv.dataset.f, sh: 0.4 };
   x.setTransform(d, 0, 0, d, 0, 0), x.clearRect(0, 0, W, H);
   const tg = +cv.dataset.t, pk = st.k;
-  st.k = rm ? tg : st.k + (tg - st.k) * 0.06, st.sh = Math.min(1.2, st.sh * 0.965 + Math.abs(st.k - pk) * 0.25 + 0.004);
+  st.k = rm ? tg : st.k + (tg - st.k) * 0.06, st.sh = Math.min(1, st.sh * 0.95 + Math.abs(st.k - pk) * 0.2);
   rm && (t = 0);
-  const R = Math.random, y = H / 2, A = 26, LL = A + 22, RR = W - A - 22, TH = 26, top = y - TH / 2, bot = y + TH / 2, k = LL + (RR - LL) * st.k / 100, sh = st.sh, amp = 3 + sh * 7;
+  const y = H / 2, A = 24, LL = A + 22, RR = W - A - 22, TH = 28, top = y - TH / 2, bot = y + TH / 2, k = LL + (RR - LL) * st.k / 100, sh = st.sh, amp = 3 + sh * 8;
   const G = (X, Y, rad, col, al) => {
     const sy = Math.min(1, (H / 2 - 1) / rad), g = x.createRadialGradient(0, 0, 0, 0, 0, rad);
     g.addColorStop(0, col), g.addColorStop(1, "rgba(0,0,0,0)"), x.save(), x.translate(X, Y), x.scale(1, sy), x.globalAlpha = al, x.fillStyle = g, x.beginPath(), x.arc(0, 0, rad, 0, 7), x.fill(), x.restore();
-  }, edge = (Y) => k + Math.sin(Y * 0.38 + t * 9) * amp + Math.sin(Y * 1.1 - t * 15) * (1.2 + sh * 1.5), lg = (c) => {
+  }, edge = (Y) => k + Math.sin(Y * 0.35 + t * 7) * amp + Math.sin(Y * 0.9 - t * 11) * 1.5, lg = (c) => {
     const g = x.createLinearGradient(0, top, 0, bot);
-    return g.addColorStop(0, c[0]), g.addColorStop(0.42, c[1]), g.addColorStop(1, c[2]), g;
+    return g.addColorStop(0, c[0]), g.addColorStop(0.45, c[1]), g.addColorStop(1, c[2]), g;
   }, side = (from) => {
     x.beginPath(), x.moveTo(from, top);
-    for (let Y = top; Y <= bot + 0.1; Y += 1.3) x.lineTo(edge(Y), Y);
+    for (let Y = top; Y <= bot + 0.1; Y += 1.5) x.lineTo(edge(Y), Y);
     x.lineTo(from, bot), x.closePath();
-  }, tube = () => (x.beginPath(), x.roundRect(LL, top, RR - LL, TH, TH / 2)), pu = 1 + Math.sin(t * 5) * 0.08;
+  }, tube = () => (x.beginPath(), x.roundRect(LL, top, RR - LL, TH, TH / 2));
   x.globalCompositeOperation = "lighter";
-  G((LL + k) / 2, y, (k - LL) * 0.75 + 26, "#2F6BFF", 0.42 * pu), G((RR + k) / 2, y, (RR - k) * 0.75 + 26, "#FF2E36", 0.42 * pu);
+  G((LL + k) / 2, y, (k - LL) * 0.7 + 20, "#2F6BFF", 0.3), G((RR + k) / 2, y, (RR - k) * 0.7 + 20, "#E5262B", 0.3);
   x.globalCompositeOperation = "source-over", x.save(), tube(), x.clip();
-  x.fillStyle = lg(["#D6E8FF", "#4C8DFF", "#1438C4"]), side(LL - 2), x.fill();
-  x.fillStyle = lg(["#FFD6C8", "#FF4A44", "#A80F1D"]), side(RR + 2), x.fill();
+  x.fillStyle = lg(["#9CC6FF", "#3D7BFF", "#1A3FA8"]), side(LL - 2), x.fill();
+  x.fillStyle = lg(["#FFB39A", "#F2443F", "#8E1520"]), side(RR + 2), x.fill();
   x.globalCompositeOperation = "lighter";
-  for (const [s, a2] of [[0, LL], [1, RR]]) {
-    const span = k - a2;
-    for (let i = 0; i < 2; i++) {
-      const u = (t * 0.9 + i * 0.5 + s * 0.25) % 1, X = a2 + span * u, g = x.createLinearGradient(X - 18, 0, X + 18, 0);
-      g.addColorStop(0, "rgba(255,255,255,0)"), g.addColorStop(0.5, s ? "rgba(255,210,200,.55)" : "rgba(210,230,255,.55)"), g.addColorStop(1, "rgba(255,255,255,0)"), x.fillStyle = g, x.fillRect(X - 18, top, 36, TH);
+  for (let i = 0; i < 3; i++) {
+    const s = i % 2, a2 = s ? RR : LL;
+    x.strokeStyle = s ? "rgba(255,200,190,.25)" : "rgba(200,225,255,.25)", x.lineWidth = 2, x.beginPath();
+    let f0 = 1;
+    for (let X = a2; s ? X >= k : X <= k; X += s ? -4 : 4) {
+      const Y = top + 6 + i * 8 + Math.sin(X * 0.05 + t * (s ? -3 : 3) + i) * 2.5;
+      f0 ? (x.moveTo(X, Y), f0 = 0) : x.lineTo(X, Y);
     }
-    x.strokeStyle = s ? "rgba(255,205,195,.35)" : "rgba(205,228,255,.35)", x.lineWidth = 1.6;
-    for (let i = 0; i < 2; i++) {
-      x.beginPath();
-      let f0 = 1;
-      for (let X = a2; s ? X >= k : X <= k; X += s ? -4 : 4) {
-        const Y = top + 8 + i * 9 + Math.sin(X * 0.06 + t * (s ? -5 : 5) + i * 2) * 2.4;
-        f0 ? (x.moveTo(X, Y), f0 = 0) : x.lineTo(X, Y);
-      }
-      x.stroke();
-    }
+    x.stroke();
   }
-  x.fillStyle = "rgba(255,255,255,.22)", x.fillRect(LL, top + 3, RR - LL, 3.5);
-  x.lineWidth = 7, x.strokeStyle = "rgba(205,185,255,.55)", x.beginPath();
-  for (let Y = top; Y <= bot; Y += 1.3) Y == top ? x.moveTo(edge(Y), Y) : x.lineTo(edge(Y), Y);
-  x.stroke(), x.lineWidth = 2.4, x.strokeStyle = "#fff", x.stroke(), x.restore();
-  x.globalCompositeOperation = "lighter";
-  G(k, y, (42 + sh * 26) * pu, "#B49BFF", 0.85), G(k, y, 18 + sh * 6, "#ffffff", 0.95);
-  if (!rm) {
-    const n = R() < 0.55 + sh * 0.6 ? 1 + (R() < sh ? 1 : 0) : 0;
-    for (let i = 0; i < n; i++) {
-      const an = (R() - 0.5) * 2.6 + (R() < 0.5 ? 0 : Math.PI);
-      st.p.push({ x: k, y: y + (R() - 0.5) * TH * 0.7, vx: Math.cos(an) * (1 + R() * 2.4), vy: Math.sin(an) * (1 + R() * 2) - 0.6, l: 1, c: R() < 0.5 ? "#CFE2FF" : "#FFD0C4" });
-    }
-  }
-  for (let i = st.p.length - 1; i >= 0; i--) {
-    const q = st.p[i];
-    if (q.x += q.vx, q.y += q.vy, q.vy += 0.07, q.l -= 0.035, q.l <= 0) {
-      st.p.splice(i, 1);
-      continue;
-    }
-    x.globalAlpha = q.l, x.fillStyle = q.c, x.fillRect(q.x - 1, q.y - 1, 2.2, 2.2);
-  }
-  x.globalAlpha = 1, x.globalCompositeOperation = "source-over", x.strokeStyle = "rgba(255,255,255,.45)", x.lineWidth = 1.3, tube(), x.stroke();
-  const [i1, i2] = (cv.dataset.i || "M|?").split("|"), AV = (X, col, l, sd) => {
-    x.globalCompositeOperation = "lighter", G(X, y, 30 * (1 + Math.sin(t * 5 + sd) * 0.1), col, 0.6), x.globalCompositeOperation = "source-over";
+  x.fillStyle = "rgba(255,255,255,.18)", x.fillRect(LL, top + 3, RR - LL, 4);
+  x.strokeStyle = "#fff", x.lineWidth = 2.2, x.beginPath();
+  for (let Y = top; Y <= bot; Y += 1.5) Y == top ? x.moveTo(edge(Y), Y) : x.lineTo(edge(Y), Y);
+  x.stroke(), x.restore();
+  x.globalCompositeOperation = "lighter", G(k, y, 34 + sh * 20, "#CBB8FF", 0.7), G(k, y, 12, "#ffffff", 0.9);
+  x.globalCompositeOperation = "source-over", x.strokeStyle = "rgba(255,255,255,.35)", x.lineWidth = 1.2, tube(), x.stroke();
+  const [i1, i2] = (cv.dataset.i || "M|?").split("|"), AV = (X, col, l) => {
+    x.globalCompositeOperation = "lighter", G(X, y, 30, col, 0.5), x.globalCompositeOperation = "source-over";
     x.fillStyle = col, x.beginPath(), x.arc(X, y, 16, 0, 7), x.fill(), x.strokeStyle = "#fff", x.lineWidth = 2.4, x.stroke();
     x.fillStyle = "#fff", x.font = "800 14px Urbanist,system-ui,sans-serif", x.textAlign = "center", x.textBaseline = "middle", x.fillText(l, X, y + 1);
   };
-  AV(A, "#2F6BFF", i1, 0), AV(W - A, "#E5262B", i2, 3);
+  AV(A, "#2F6BFF", i1), AV(W - A, "#E5262B", i2);
 }
 // Renseigner soi-même son avancée dans un défi en cours.
 const chInH = (c, a) => {
