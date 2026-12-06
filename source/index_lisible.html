@@ -550,7 +550,7 @@ h1,h2{font-weight:600;letter-spacing:-.6px}.main h2{font-size:32px}
 .xbd{width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(145deg,var(--ac2),var(--ac) 55%,#FFD764) border-box;border:5px solid transparent;box-shadow:0 0 22px rgba(124,92,255,.35)}.xbd b{font-size:36px;font-weight:800;line-height:1;color:var(--tx)}.xtl{display:block;font-size:24px;font-weight:800;margin-top:4px;line-height:1.15}html.grd :is(.p,.dots i.on,.gc2 button.on span,.obj.on .ck,.opt.on .ck,.sm,.chip.on,.tabs button.c .ic,.prog i,.crp.on,.ppc,.set .v.on,.cmb.on,.sw.on,.rest,.rt2.on,.wd.on span,.sb i:nth-child(2),.cg .on,.td i.on,.rdo.on .rck){background:var(--acg)!important}
 
 .cllk{display:block;margin:14px auto 0;background:none;color:var(--mu);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px}
-.clsc{position:relative}.clbk{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:22px;background:var(--card);color:var(--tx);font-size:26px;line-height:1}
+.clsc{position:relative}.clsc .clsg{margin:18px 0 12px}.clbk{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:22px;background:var(--card);color:var(--tx);font-size:26px;line-height:1}
 .clc h3{display:flex;align-items:center;gap:8px;margin:0}.clc h3 svg{color:var(--ac)}
 .clsg{display:flex;background:var(--card2,rgba(127,127,127,.12));border-radius:14px;padding:4px;gap:4px;margin:10px 0}
 .clsg button{flex:1;height:38px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--mu);background:none}
@@ -2810,10 +2810,12 @@ function clAct(a, v) {
     CLU.lf = 0, clFriends();
   else if (a == "sbback")
     CLU.err = "", CLU.msg = "", nav("w0");
+  else if (a == "sbskip")
+    CLU.err = "", CLU.msg = "", CLU.f.w = "", nav("w0");
   else if (a == "sbstart")
     CLU.err = "", CLU.msg = "", CLU.m = "in", nav("cloud");
   else if (a == "sbcont")
-    CLU.msg = "", nav("w1");
+    CLU.msg = "", nav("w0");
   else if (a == "sbami0")
     amiClear(), clPaint();
   else if (a == "sbami1")
@@ -2846,7 +2848,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   const t = e.target;
-  e.key == "Enter" && t.dataset && (t.dataset.clf ? (e.preventDefault(), act(S.step == "cloud" ? "sbst" : CLU.need ? "sbps" : "sbgo")) : t.id == "sbq" && (e.preventDefault(), act("sbadd")));
+  e.key == "Enter" && t.dataset && (t.dataset.clf ? (e.preventDefault(), act(S.step == "cloud" ? CLU.m == "up" ? "sbgo" : "sbst" : CLU.need ? "sbps" : "sbgo")) : t.id == "sbq" && (e.preventDefault(), act("sbadd")));
 });
 window.addEventListener("online", () => {
   CL && CLU.st == "err" && clPush();
@@ -2860,9 +2862,9 @@ const clAgo = (t) => {
   return s < 60 ? clT("à l’instant", "just now") : s < 3600 ? clT("il y a " + Math.round(s / 60) + " min", Math.round(s / 60) + " min ago") : s < 86400 ? clT("il y a " + Math.round(s / 3600) + " h", Math.round(s / 3600) + " h ago") : new Date(t).toLocaleDateString("fr-FR");
 }, clIn = (k, ty, ph, ac) => `<input class="clin" id="clf_${k}" data-clf="${k}" type="${ty}" placeholder="${ph}" autocomplete="${ac}" value="${esc(CLU.f[k] || "")}"${k == "p" ? ' maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" name="evo-pseudo"' : k == "e" ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : ""}>`, clNote = () => `${CLU.err ? `<p class="clerr" role="alert">${CLU.err}</p>` : ""}${CLU.msg ? `<p class="clok" role="status">${CLU.msg}</p>` : ""}`, CLIC = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 function cloudScreen() {
-  const lg = CL && !CL.lost;
-  return `<div class="scr clsc"><button class="clbk" data-a="sbback" aria-label="${clT("Retour", "Back")}">‹</button><div class="hero" aria-hidden="true"><span class="lgw">${LOGO}</span></div><h1>${clT("Retrouver ma progression", "Get my progress back")}</h1><p class="sub">${clT("Connecte-toi avec ton compte Evo pour récupérer tes séances, ton niveau et tes coffres.", "Log in with your Evo account to get your sessions, level and chests back.")}</p>
- ${lg ? `${clNote()}<div class="bar"><button class="b p" data-a="sbcont">${clT("Continuer", "Continue")}</button></div>` : `<div class="clfm">${clIn("e", "email", "Email", "email")}${clIn("w", "password", clT("Mot de passe", "Password"), "current-password")}</div>${clNote()}<div class="bar"><button class="b p" data-a="sbst"${CLU.busy ? " disabled" : ""}>${CLU.busy ? clT("Connexion…", "Logging in…") : clT("Se connecter", "Log in")}</button></div>`}</div>`;
+  const lg = CL && !CL.lost, up = CLU.m == "up";
+  return `<div class="scr clsc"><div class="hero" aria-hidden="true"><span class="lgw">${LOGO}</span></div><h1>${lg ? clT("C’est tout bon !", "All set!") : clT("Bienvenue sur Evo", "Welcome to Evo")}</h1><p class="sub">${lg ? clT("Ton compte est prêt : ta progression sera sauvegardée en ligne.", "Your account is ready: your progress will be backed up online.") : up ? clT("Crée ton compte pour sauvegarder ta progression, la retrouver sur un autre téléphone et défier tes amis.", "Create your account to back up your progress, get it on another phone and challenge friends.") : clT("Connecte-toi pour récupérer tes séances, ton niveau et tes coffres.", "Log in to get your sessions, level and chests back.")}</p>
+ ${lg ? `${CLU.msg && !/Aucune/.test(CLU.msg) ? "" : clNote()}<div class="bar"><button class="b p" data-a="sbcont">${clT("Continuer", "Continue")}</button></div>` : `<div class="clsg" role="tablist"><button role="tab" class="${up ? "on" : ""}" aria-selected="${up}" data-a="sbm" data-v="up">${clT("Créer un compte", "Sign up")}</button><button role="tab" class="${up ? "" : "on"}" aria-selected="${!up}" data-a="sbm" data-v="in">${clT("Se connecter", "Log in")}</button></div><div class="clfm">${up ? clIn("p", "text", clT("Pseudo (visible par tes amis)", "Username (seen by friends)"), "nickname") : ""}${clIn("e", "email", "Email", "email")}${clIn("w", "password", up ? clT("Mot de passe (6 caractères min.)", "Password (6+ characters)") : clT("Mot de passe", "Password"), up ? "new-password" : "current-password")}</div>${clNote()}<div class="bar"><button class="b p" data-a="${up ? "sbgo" : "sbst"}"${CLU.busy ? " disabled" : ""}>${CLU.busy ? clT("Un instant…", "One moment…") : up ? clT("Créer mon compte", "Create my account") : clT("Se connecter", "Log in")}</button></div><button class="cllk" data-a="sbskip">${clT("Continuer sans compte", "Continue without an account")}</button>`}</div>`;
 }
 function cloudCards() {
   if (!CL) return `<div class="card clc"><h3>${CLIC}${clT("Compte Evo", "Evo account")}</h3><p class="mu" style="margin:4px 0 12px;font-size:13px">${clT("Facultatif. Sauvegarde ta progression en ligne, retrouve-la sur un autre téléphone et ajoute des amis.", "Optional. Back up your progress online, get it back on another phone and add friends.")}</p>
@@ -3838,11 +3840,11 @@ function screen() {
   const s = S.step;
   if (s == "splash")
     return setTimeout(() => {
-      S.step == "splash" && nav("w0");
+      S.step == "splash" && (CL && !CL.lost ? nav("w0") : (CLU.m = "up", CLU.err = "", CLU.msg = "", nav("cloud")));
     }, 1600), `<div class="splash"><span class="lgw" style="width:132px;height:132px">${LOGO}</span><div class="sp"></div></div>`;
   if (/^w\d$/.test(s)) {
     const i = +s[1], [e, t, d] = SL[i];
-    return `<div class="scr"><div class="hero" aria-hidden="true">${i == 0 ? `<span class="lgw">${LOGO}</span>` : e}</div>${i == 0 && AMI ? `<p class="qrinv">👋 <b>${esc(AMI)}</b> ${clT("t’invite sur Evo", "invites you to Evo")}</p>` : ""}<h1>${t}</h1><p class="sub">${d}</p><div class="dots">${SL.map((_, j) => `<i class="${j == i ? "on" : ""}"></i>`).join("")}</div><div class="bar"><button class="b p" data-a="next">${i < 2 ? "Suivant" : "C’est parti"}</button></div>${i == 0 ? `<button class="cllk" data-a="sbstart">${clT("J’ai déjà un compte Evo", "I already have an Evo account")}</button>` : ""}</div>`;
+    return `<div class="scr"><div class="hero" aria-hidden="true">${i == 0 ? `<span class="lgw">${LOGO}</span>` : e}</div>${i == 0 && AMI ? `<p class="qrinv">👋 <b>${esc(AMI)}</b> ${clT("t’invite sur Evo", "invites you to Evo")}</p>` : ""}<h1>${t}</h1><p class="sub">${d}</p><div class="dots">${SL.map((_, j) => `<i class="${j == i ? "on" : ""}"></i>`).join("")}</div><div class="bar"><button class="b p" data-a="next">${i < 2 ? "Suivant" : "C’est parti"}</button></div>${i == 0 && !CL ? `<button class="cllk" data-a="sbstart">${clT("J’ai déjà un compte Evo", "I already have an Evo account")}</button>` : ""}</div>`;
   }
   if (s == "gender") return `<div class="scr">${obh()}${head("Parle-nous de toi", "Pour un programme plus juste, nous avons besoin de ton genre.")}<div class="gc2"><button data-a="g" data-v="M" class="${S.g == "M" ? "on" : ""}" aria-pressed="${S.g == "M"}"><span><svg viewBox="0.5 -0.5 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M14.5 4H20v5.5"/></svg></span>Homme</button><button data-a="g" data-v="F" class="${S.g == "F" ? "on" : ""}" aria-pressed="${S.g == "F"}"><span><svg viewBox="0 1 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg></span>Femme</button></div>${bar1()}</div>`;
   if (s == "age") return `<div class="scr">${pick("age", "Quel âge as-tu ?", "Ton âge nous aide à adapter le programme.")}</div>`;
