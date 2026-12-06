@@ -1,6 +1,6 @@
 // Evo : fonction Supabase "food-scan"
-// Reçoit la photo d'un plat, la fait analyser par Gemini et renvoie
-// le nom du plat, les aliments détectés et les kcal / macros estimés.
+// Reçoit la photo d'un plat : Gemini reconnaît les aliments et cherche leurs valeurs nutritionnelles
+// sur internet (Ciqual en priorité). Renvoie le détail par aliment, le total recalculé et les sources.
 // Avec mode "prog" : lit un programme d'entraînement en photo et renvoie
 // les séances avec leurs exercices rapprochés de la bibliothèque Evo.
 // La clé Gemini reste cachée ici (secret GEMINI_API_KEY), jamais dans index.html.
@@ -37,27 +37,6 @@ const CORS = {
 const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-const SCHEMA = {
-  type: "OBJECT",
-  properties: {
-    food: { type: "BOOLEAN" },
-    name: { type: "STRING" },
-    items: {
-      type: "ARRAY",
-      items: {
-        type: "OBJECT",
-        properties: { n: { type: "STRING" }, g: { type: "NUMBER" } },
-        required: ["n", "g"],
-      },
-    },
-    kcal: { type: "NUMBER" },
-    prot: { type: "NUMBER" },
-    gluc: { type: "NUMBER" },
-    lip: { type: "NUMBER" },
-  },
-  required: ["food", "name", "items", "kcal", "prot", "gluc", "lip"],
-};
-
 // Mode "prog" : lire un programme d'entraînement pris en photo (feuille, carnet, écran…).
 const SCHEMA_PROG = {
   type: "OBJECT",
@@ -91,13 +70,94 @@ const promptProg = (names: string[]) =>
   "(même mouvement et même matériel si possible), ou une chaîne vide si aucun ne correspond vraiment. Ignore les séries, répétitions, charges et temps de repos. " +
   "Si la photo ne montre pas de programme d'entraînement, mets prog à false et progs à []. Liste : " + names.join(" | ");
 
-const PROMPT =
+// Mode repas : Gemini identifie les aliments, cherche leurs valeurs pour 100 g sur internet
+// (Google Search, Ciqual de l'ANSES en priorité), puis la fonction recalcule elle-même les totaux.
+const FOOD_JSON =
+  '{"food":true,"name":"nom court du plat","items":[{"n":"aliment (état : cuit, cru, frit…)","g":150,"k100":130,"p100":2.7,"c100":28,"l100":0.3,"src":"Ciqual"}],"note":"hypothèses faites"}';
+const PROMPT_FOOD =
   "Tu es nutritionniste. Analyse la photo de ce repas. " +
-  "Identifie chaque aliment visible et estime sa quantité en grammes d'après la taille de l'assiette et des couverts. " +
-  "Calcule ensuite le total pour le plat entier : kcal, protéines (prot), glucides (gluc) et lipides (lip) en grammes. " +
-  "Compte l'huile de cuisson, le beurre et les sauces probables. " +
-  "Donne un nom court au plat (name), en français. Pour chaque aliment : n = nom court en français, g = grammes. " +
-  "Si la photo ne montre pas de nourriture, mets food à false et tous les nombres à 0.";
+  "1) Identifie chaque aliment visible, avec son état (cuit, cru, frit, en sauce…), et estime sa quantité en grammes d'après la taille de l'assiette et des couverts. " +
+  "Compte à part l'huile de cuisson, le beurre et les sauces probables. " +
+  "2) Pour chaque aliment, cherche sur internet ses valeurs nutritionnelles pour 100 g dans cet état : kcal (k100), protéines (p100), glucides (c100), lipides (l100). " +
+  "Privilégie la table Ciqual de l'ANSES, sinon l'USDA, sinon un site nutritionnel fiable ; indique la source dans src. " +
+  "3) note = une phrase courte en français sur les hypothèses faites (quantités incertaines, huile supposée…). " +
+  "Noms en français. Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, exactement de cette forme : " + FOOD_JSON +
+  ". Si la photo ne montre pas de nourriture : {\"food\":false,\"name\":\"\",\"items\":[],\"note\":\"\"}.";
+const SCHEMA_FOOD = {
+  type: "OBJECT",
+  properties: {
+    food: { type: "BOOLEAN" },
+    name: { type: "STRING" },
+    items: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          n: { type: "STRING" }, g: { type: "NUMBER" }, k100: { type: "NUMBER" }, p100: { type: "NUMBER" },
+          c100: { type: "NUMBER" }, l100: { type: "NUMBER" }, src: { type: "STRING" },
+        },
+        required: ["n", "g", "k100", "p100", "c100", "l100"],
+      },
+    },
+    note: { type: "STRING" },
+  },
+  required: ["food", "name", "items"],
+};
+
+type Item = { n?: unknown; g?: unknown; k100?: unknown; p100?: unknown; c100?: unknown; l100?: unknown; src?: unknown };
+const num = (x: unknown, max: number) => {
+  const v = typeof x === "number" ? x : parseFloat(String(x ?? "").replace(",", "."));
+  return Number.isFinite(v) && v >= 0 ? Math.min(v, max) : 0;
+};
+const r1 = (x: number) => Math.round(x * 10) / 10;
+// Recalcule chaque aliment et le total à partir des valeurs pour 100 g (les sommes sont donc toujours justes).
+function foodResult(o: { food?: unknown; name?: unknown; items?: unknown; note?: unknown }, sources: { t: string; u: string }[], web: boolean) {
+  const items = (Array.isArray(o.items) ? o.items : []).slice(0, 15).map((it: Item) => {
+    const g = Math.round(num(it.g, 3000)), k100 = Math.round(num(it.k100, 950)), p100 = r1(num(it.p100, 100)), c100 = r1(num(it.c100, 100)), l100 = r1(num(it.l100, 100));
+    return {
+      n: String(it.n ?? "Aliment").slice(0, 60), g, k100, p100, c100, l100,
+      src: String(it.src ?? "").slice(0, 40),
+      kcal: Math.round(g * k100 / 100), prot: r1(g * p100 / 100), gluc: r1(g * c100 / 100), lip: r1(g * l100 / 100),
+    };
+  }).filter((x) => x.g > 0);
+  const sum = (k: "kcal" | "prot" | "gluc" | "lip") => items.reduce((a, x) => a + x[k], 0);
+  return {
+    food: o.food !== false && items.length > 0, name: String(o.name ?? "").slice(0, 60), items,
+    note: String(o.note ?? "").slice(0, 300), web, sources,
+    kcal: Math.round(sum("kcal")), prot: Math.round(sum("prot")), gluc: Math.round(sum("gluc")), lip: Math.round(sum("lip")),
+  };
+}
+function readJson(text: string) {
+  const a = text.indexOf("{"), b = text.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("json");
+  return JSON.parse(text.slice(a, b + 1));
+}
+
+// Appelle Gemini ; s'il est surchargé (503) on réessaie, puis on passe sur un modèle de secours.
+async function gemini(payload: string): Promise<Response> {
+  const models = [MODEL, MODEL, FALLBACK];
+  let r!: Response;
+  for (let i = 0; i < models.length; i++) {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": KEY as string },
+      body: payload,
+    });
+    await logScan(r.status, models[i]);
+    if (![500, 503, 404].includes(r.status) || i === models.length - 1) break;
+    console.warn("Gemini", models[i], r.status, "nouvel essai");
+    await new Promise((ok) => setTimeout(ok, 1500));
+  }
+  return r;
+}
+async function geminiErr(r: Response) {
+  if (r.status === 503) return json({ error: "Gemini est surchargé pour le moment. Réessaie dans une minute." }, 503);
+  if (r.status === 429) return json({ error: "Limite gratuite atteinte pour le moment. Réessaie un peu plus tard." }, 429);
+  console.error("Gemini", r.status, await r.text());
+  return json({ error: `Le service d'analyse ne répond pas (${r.status}).` }, 502);
+}
+const textOf = (d: { candidates?: { content?: { parts?: { thought?: boolean; text?: string }[] } }[] }) =>
+  (d?.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -122,41 +182,53 @@ Deno.serve(async (req) => {
     : [];
   if (prog && !names.length) return json({ error: "Liste d'exercices manquante." }, 400);
 
-  const payload = JSON.stringify({
-    contents: [{ parts: [{ inline_data: { mime_type: mime, data: img } }, { text: prog ? promptProg(names) : PROMPT }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: prog ? SCHEMA_PROG : SCHEMA, temperature: 0.2 },
-  });
-  // Gemini est parfois surchargé (503) : on réessaie, puis on passe sur un modèle de secours.
-  const models = [MODEL, MODEL, FALLBACK];
-  let r!: Response;
-  for (let i = 0; i < models.length; i++) {
-    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
-      body: payload,
-    });
-    await logScan(r.status, models[i]);
-    if (![500, 503, 404].includes(r.status) || i === models.length - 1) break;
-    console.warn("Gemini", models[i], r.status, "nouvel essai");
-    await new Promise((ok) => setTimeout(ok, 1500));
+  const imgPart = { inline_data: { mime_type: mime, data: img } };
+
+  if (prog) {
+    const r = await gemini(JSON.stringify({
+      contents: [{ parts: [imgPart, { text: promptProg(names) }] }],
+      generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA_PROG, temperature: 0.2 },
+    }));
+    if (!r.ok) return geminiErr(r);
+    try {
+      return json(JSON.parse(textOf(await r.json())));
+    } catch {
+      return json({ error: "Réponse illisible, réessaie avec une autre photo." }, 502);
+    }
   }
 
-  if (r.status === 503) {
-    return json({ error: "Gemini est surchargé pour le moment. Réessaie dans une minute." }, 503);
-  }
-  if (r.status === 429) {
-    return json({ error: "Limite gratuite atteinte pour le moment. Réessaie un peu plus tard." }, 429);
-  }
-  if (!r.ok) {
-    console.error("Gemini", r.status, await r.text());
-    return json({ error: `Le service d'analyse ne répond pas (${r.status}).` }, 502);
-  }
+  // 1) Avec recherche Google : valeurs trouvées sur internet + sources.
+  let r = await gemini(JSON.stringify({
+    contents: [{ parts: [imgPart, { text: PROMPT_FOOD }] }],
+    tools: [{ google_search: {} }],
+    generationConfig: { temperature: 0.2 },
+  }));
+  if (r.ok) {
+    const d = await r.json();
+    try {
+      const gm = d?.candidates?.[0]?.groundingMetadata;
+      const seen = new Set<string>();
+      const sources = (gm?.groundingChunks ?? [])
+        .map((c: { web?: { uri?: string; title?: string } }) => ({ t: String(c.web?.title ?? "").slice(0, 60), u: String(c.web?.uri ?? "") }))
+        .filter((x: { t: string; u: string }) => x.t && x.u.startsWith("https://") && !seen.has(x.t) && seen.add(x.t))
+        .slice(0, 5);
+      const web = sources.length > 0 || (gm?.webSearchQueries ?? []).length > 0;
+      return json(foodResult(readJson(textOf(d)), sources, web));
+    } catch {
+      console.warn("Réponse avec recherche illisible, analyse sans recherche");
+    }
+  } else if (r.status !== 429 && r.status !== 400) {
+    return geminiErr(r);
+  } else console.warn("Recherche indisponible", r.status, "analyse sans recherche");
 
-  const d = await r.json();
-  const parts = d?.candidates?.[0]?.content?.parts ?? [];
-  const text = parts.filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? "").join("");
+  // 2) Secours sans recherche (quota de recherche atteint ou réponse illisible) : valeurs connues du modèle.
+  r = await gemini(JSON.stringify({
+    contents: [{ parts: [imgPart, { text: PROMPT_FOOD.replace("cherche sur internet", "donne") }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA_FOOD, temperature: 0.2 },
+  }));
+  if (!r.ok) return geminiErr(r);
   try {
-    return json(JSON.parse(text));
+    return json(foodResult(JSON.parse(textOf(await r.json())), [], false));
   } catch {
     return json({ error: "Réponse illisible, réessaie avec une autre photo." }, 502);
   }
