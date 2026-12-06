@@ -6,6 +6,7 @@
 --   cardio = le plus de minutes cumulées sur un exercice de cardio (ou sur tout le cardio)
 --   libre  = défi aux règles libres : les deux joueurs votent pour le gagnant, il faut être d'accord.
 --            Sans accord 7 jours après la fin, c'est une égalité.
+-- Un joueur peut abandonner un défi en cours (evo_ch_forfeit) : l'autre gagne.
 -- L'appli calcule le score depuis les séances et l'envoie avec evo_ch_score ; le serveur ne garde
 -- que le maximum, et seulement pendant la durée du défi. Le plus grand score gagne.
 -- Les anciens défis déjà en cours se terminent normalement ; on ne peut plus en créer de nouveaux.
@@ -13,6 +14,7 @@
 alter table public.challenges add column if not exists ex text;
 alter table public.challenges add column if not exists va text;  -- vote de a (défi libre) : a, b ou draw
 alter table public.challenges add column if not exists vb text;  -- vote de b
+alter table public.challenges add column if not exists ff uuid;  -- joueur qui a abandonné
 alter table public.challenges drop constraint if exists challenges_kind_check;
 alter table public.challenges add constraint challenges_kind_check check (kind in ('sessions', 'volume', 'xp', 'rep1', 'reps', 'cardio', 'libre'));
 alter table public.challenges drop constraint if exists challenges_ex_check;
@@ -147,6 +149,22 @@ begin
 end;
 $$;
 
+-- Abandonner un défi en cours : il se termine tout de suite et l'autre joueur gagne.
+create or replace function public.evo_ch_forfeit(cid uuid)
+returns text language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); c public.challenges;
+begin
+  select * into c from public.challenges where id = cid and status = 'active' and me in (a, b) for update;
+  if not found then raise exception 'Défi introuvable ou déjà terminé'; end if;
+  update public.challenges set status = 'done', ff = me,
+    a1 = case when c.kind = 'libre' then 1 else evo_ch_cur(c, c.a) end,
+    b1 = case when c.kind = 'libre' then 1 else evo_ch_cur(c, c.b) end,
+    winner = case when me = c.a then c.b else c.a end
+  where id = cid;
+  return 'done';
+end;
+$$;
+
 -- Liste de mes défis, avec l'exercice.
 create or replace function public.evo_ch_list()
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -168,6 +186,7 @@ begin
       'seen', case when c.a = me then c.seen_a else c.seen_b end,
       'claimed', case when c.a = me then c.claim_a else c.claim_b end,
       'my_vote', evo_ch_vv(case when c.a = me then c.va else c.vb end, c.a = me),
+      'ff', case when c.ff is null then null when c.ff = me then 'me' else 'opp' end,
       'op_vote', evo_ch_vv(case when c.a = me then c.vb else c.va end, c.a = me)
     ) order by c.created_at desc)
     from public.challenges c
@@ -185,6 +204,8 @@ revoke all on function public.evo_ch_respond(uuid, boolean) from public, anon;
 revoke all on function public.evo_ch_score(uuid, numeric) from public, anon;
 revoke all on function public.evo_ch_list() from public, anon;
 revoke all on function public.evo_ch_vote(uuid, text) from public, anon;
+revoke all on function public.evo_ch_forfeit(uuid) from public, anon;
+grant execute on function public.evo_ch_forfeit(uuid) to authenticated;
 grant execute on function public.evo_ch_vote(uuid, text) to authenticated;
 grant execute on function public.evo_ch_create(uuid, text, int, text) to authenticated;
 grant execute on function public.evo_ch_respond(uuid, boolean) to authenticated;
