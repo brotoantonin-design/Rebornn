@@ -4074,7 +4074,7 @@ function home() {
   <div class="card"><div class="kv"><span class="mu">Prénom</span><b>${S.nm ? esc(S.nm) : "—"} <button class="crp" data-a="nmedit" style="min-width:0;height:28px;font-size:12px;margin-left:6px">Modifier</button></b></div><div class="kv"><span class="mu">Genre</span><b>${S.g == "M" ? "Homme" : "Femme"}</b></div><div class="kv"><span class="mu">Âge</span><b>${S.age} ans</b></div><div class="kv"><span class="mu">Poids</span><b>${S.weight} kg</b></div><div class="kv"><span class="mu">Taille</span><b>${S.height} cm</b></div><div class="kv"><span class="mu">Niveau</span><b>${S.lvl}</b></div><div class="kv"><span class="mu">Niveau Evo</span><b>${xpLv(xpTot()).L} · ${xpTitle(xpLv(xpTot()).L)}</b></div><div class="kv"><span class="mu">Objectifs</span><b style="text-align:right;max-width:60%">${S.goals.join(", ") || "–"}</b></div></div>
   <div class="card stg"><h3>Réglages</h3><p class="mu" style="margin:2px 0 0">Personnalise ton application.</p>
   <p class="mu" style="margin:10px 0 0;font-size:13px">Les thèmes de couleur se débloquent dans les coffres.</p>
-  <p class="sl2">Thème</p><div class="chr">${[["dark", "Sombre"], ["light", "Clair"], ["auto", "Auto"]].map((x) => `<button class="chip${(S.th || "dark") == x[0] ? " on" : ""}" data-a="th" data-v="${x[0]}" aria-pressed="${(S.th || "dark") == x[0]}">${x[1]}</button>`).join("")}</div><p class="sl2">Fond animé</p><div class="chr">${[["", "Aucun", 0]].concat(BGX).map(([id, nm, n]) => {
+  <p class="sl2">Thème</p><div class="chr">${[["dark", "Sombre"], ["light", "Clair"], ["auto", "Auto"]].map((x) => `<button class="chip${(S.th || "dark") == x[0] ? " on" : ""}" data-a="th" data-v="${x[0]}" aria-pressed="${(S.th || "dark") == x[0]}">${x[1]}</button>`).join("")}</div><p class="sl2">Taille de l’interface</p><div class="chr uizc">${UIZ.map(([k, l, z]) => `<button class="chip${(S.uiz || "m") == k ? " on" : ""}" data-a="uiz" data-v="${k}" aria-pressed="${(S.uiz || "m") == k}"><span style="font-size:${Math.round(13 * z)}px">${l}</span></button>`).join("")}</div><p class="mu" style="margin:6px 0 0;font-size:12px">Agrandit ou réduit les textes, les boutons et les icônes de toute l’appli.</p><p class="sl2">Fond animé</p><div class="chr">${[["", "Aucun", 0]].concat(BGX).map(([id, nm, n]) => {
     const ow = !id || (S.bgo || []).includes(id), on = ow && (S.bgx || "") == id && (!id || ow);
     return `<button class="chip${on ? " on" : ""}" data-a="bgx" data-v="${id}" aria-pressed="${on}"${ow ? "" : ` disabled title="Remporte ${n} défi${n > 1 ? "s" : ""} entre amis"`}>${ow ? "" : "🔒 "}${nm}</button>`;
   }).join("")}</div><p class="mu" style="margin:6px 0 0;font-size:12px">Exclusifs : remporte 1, 3 puis 5 défis entre amis pour les débloquer.</p><div class="prsh"><span><b>Chrono sur l’écran verrouillé</b><small>Affiche le repos en cours sur l’écran verrouillé. Attention : sur iPhone, ça met en pause ta musique pendant le repos.</small></span><button class="tgl${S.lockt ? " on" : ""}" data-a="lockt" role="switch" aria-checked="${S.lockt ? "true" : "false"}" aria-label="Chrono sur l’écran verrouillé"></button></div>
@@ -4928,7 +4928,16 @@ const hex2h = (h) => {
   const c = S.col || "violet", x = PAL.find((q) => q[0] == c);
   return hex2h(x ? x[1] : /^#[0-9a-f]{6}$/i.test(c) ? c : "#6C4DFF");
 }, PAL = [["violet", "#7B5CFF", "Violet", "Violet"], ["bleu", "#3B82F6", "Bleu", "Blue"], ["vert", "#16A34A", "Vert", "Green"], ["orange", "#F97316", "Orange", "Orange"], ["rose", "#EC4899", "Rose", "Pink"], ["rouge", "#E5484D", "Rouge", "Red"], ["turquoise", "#0D9488", "Turquoise", "Turquoise"]], _rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), _mx = (h, t, w) => "#" + _rgb(h).map((v) => Math.round(v + ((w ? 255 : 0) - v) * t).toString(16).padStart(2, "0")).join("");
+const UIZ = [["s", "Petite", 0.9], ["m", "Normale", 1], ["l", "Grande", 1.1], ["xl", "Très grande", 1.22]], uizApply = () => {
+  const z = (UIZ.find((x) => x[0] == S.uiz) || UIZ[1])[2];
+  document.documentElement.style.zoom = z == 1 ? "" : z;
+};
+try {
+  uizApply();
+} catch {
+}
 function applyTheme() {
+  uizApply();
   const _t = S.cr && S.cr.eq && S.cr.eq.theme || "violet";
   S.col = (CTH[_t] || CTH.violet)[0];
   const r = document.documentElement.style, pl2 = PAL.find((x) => x[0] == S.col) || (/^#[0-9a-f]{6}$/i.test(S.col || "") ? [S.col, S.col] : PAL[0]), c = pl2[1], light = S.th == "light" || S.th == "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches, v = { "--ac": c, "--ac2": light ? _mx(c, 0.18) : _mx(c, 0.28, 1), "--ac3": _mx(c, 0.1, 1), "--acd": _mx(c, 0.15), "--acdd": _mx(c, 0.62), "--acr": _rgb(c).join(",") };
@@ -6010,6 +6019,8 @@ function act(a, v) {
       goEx();
     else if (a == "col")
       S.col = v, save(), applyTheme(), render();
+    else if (a == "uiz")
+      S.uiz = v, save(), uizApply(), render();
     else if (a == "bgx")
       (!v || (S.bgo || []).includes(v)) && (S.bgx = v, save(), bgxApply(), render());
     else if (a == "th")
