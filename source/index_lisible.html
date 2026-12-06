@@ -2582,7 +2582,10 @@ async function clMyLv() {
 }
 // Mode créateur réservé aux comptes admin (table admins de Supabase).
 let ADM = null, ADMB = 0;
+// Aperçu Claude (artefact) : Supabase y est bloqué, le mode créateur y est donc ouvert.
+const PRV = !/github\.io$/.test(location.hostname) && !/^(localhost|127\.)/.test(location.hostname) && location.protocol != "file:";
 const isAdm = () => {
+  if (PRV) return !0;
   if (!CL || CL.demo || !CL.uid) return !1;
   if (ADM && ADM.u == CL.uid) return ADM.v;
   try {
