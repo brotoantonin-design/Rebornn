@@ -1380,7 +1380,7 @@ const XTT = [[1, "Touriste de la salle", "Gym Tourist"], [2, "Je commence lundi"
     L >= x[0] && (r = x);
   }), r[1];
 }, crH = () => {
-  if (!S.cre) return "";
+  if (!S.cre || !isAdm()) return "";
   const L = xpLv(xpTot()).L, real = !S.xpf, O2 = S.cro || {}, cr = crCred(), sec = (k, t, b) => `<div class="crs"><button class="crh" data-a="cro" data-v="${k}" aria-expanded="${!!O2[k]}"><span>${t}</span><i>${O2[k] ? "−" : "+"}</i></button>${O2[k] ? `<div class="crbd">${b}</div>` : ""}</div>`, st = (lab, id, val, d) => `<div class="crsr"><span>${lab}</span><div><button class="crb sm" data-a="cms" data-v="${id}:${-d}" aria-label="−">−</button><b>${val}</b><button class="crb sm" data-a="cms" data-v="${id}:${d}" aria-label="+">+</button></div></div>`, bt = (a, v, t) => `<button class="crp" data-a="${a}"${v != null ? ` data-v="${v}"` : ""}>${t}</button>`;
   return `<div class="card cre"><div class="row"><h3>🛠 Mode créateur</h3><span class="tg" style="margin:0">${real ? "niveau réel" : "niveau forcé"}</span></div><p class="mu" style="margin:4px 0 10px">Tout est modifiable ici. Les changements s’appliquent partout dans l’appli.</p><div class="crl"><button class="crb" data-a="crl" data-v="-1" aria-label="Niveau -1">−</button><b class="crn">${L}</b><button class="crb" data-a="crl" data-v="1" aria-label="Niveau +1">+</button></div><div class="crc">${[1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map((n) => `<button class="crp${L == n ? " on" : ""}" data-a="crs" data-v="${n}">${n}</button>`).join("")}</div>
  <div class="row" style="margin-top:12px;gap:8px"><button class="b g" data-a="crr">Niveau réel</button><button class="b g" data-a="crx">Quitter</button></div>
@@ -2443,7 +2443,7 @@ async function clRefresh() {
   CL.at = j.access_token, CL.rt = j.refresh_token, CL.exp = Date.now() + (j.expires_in || 3600) * 1e3, CL.lost = 0, clStore();
 }
 function clSess(j) {
-  CL = { uid: j.user.id, em: j.user.email, at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1e3, ps: (j.user.user_metadata || {}).pseudo || "", ls: 0 }, clStore();
+  CL = { uid: j.user.id, em: j.user.email, at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1e3, ps: (j.user.user_metadata || {}).pseudo || "", ls: 0 }, clStore(), ADM = null, setTimeout(admChk, 500);
 }
 function clStats() {
   const L = xpLv(xpTot()).L, H = S.hist.filter((h) => h.n > 0), d = /* @__PURE__ */ new Date();
@@ -2580,7 +2580,35 @@ async function clMyLv() {
     return 0;
   }
 }
+// Mode créateur réservé aux comptes admin (table admins de Supabase).
+let ADM = null, ADMB = 0;
+const isAdm = () => {
+  if (!CL || CL.demo || !CL.uid) return !1;
+  if (ADM && ADM.u == CL.uid) return ADM.v;
+  try {
+    const c = JSON.parse(localStorage.getItem("evo_adm") || "null");
+    if (c && c.u == CL.uid) return ADM = c, c.v;
+  } catch {
+  }
+  return !1;
+};
+async function admChk() {
+  if (!CL || CL.demo || !CL.uid || ADMB) return;
+  ADMB = 1;
+  try {
+    const v = await sbF("/rest/v1/rpc/evo_is_admin", { m: "POST", b: {} }) === !0;
+    ADM = { u: CL.uid, v, t: Date.now() };
+    try {
+      localStorage.setItem("evo_adm", JSON.stringify(ADM));
+    } catch {
+    }
+    !v && S.cre && (S.cre = 0, save()), S.step == "home" && S.tab == "profil" && render();
+  } catch {
+  }
+  ADMB = 0;
+}
 async function clBoot() {
+  CL && !CL.demo && setTimeout(admChk, 1500);
   if (!(!CL || CL.lost || CL.demo))
     try {
       const r = await sbF("/rest/v1/saves?select=updated_at&user_id=eq." + CL.uid), u = r && r[0] && r[0].updated_at;
@@ -5683,7 +5711,7 @@ function act(a, v) {
       const c = crI();
       c.own = {}, c.eq = {}, c.spent = 0, c.bonus = 0, S.xpx = 0, c.cmax = xpLv(xpTot()).L, crI(), S.col = "violet", save(), applyTheme(), render();
     } else if (a == "cr7")
-      S.crt = (S.crt || 0) + 1, S.crt >= 7 ? (S.crt = 0, S.cre = S.cre ? 0 : 1, save(), render()) : save();
+      isAdm() ? (S.crt = (S.crt || 0) + 1, S.crt >= 7 ? (S.crt = 0, S.cre = S.cre ? 0 : 1, save(), render()) : save()) : (S.crt = 0, CL && !CL.demo && admChk());
     else if (a == "crl") {
       const L = xpLv(xpTot()).L, T = Math.max(1, Math.min(99, L + +v));
       S.xpf = xpAt(T) - xpRaw(), save(), render();
