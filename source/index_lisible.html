@@ -4514,21 +4514,16 @@ const rdGrp = (q0) => {
   const g = ["Fessiers", "Quadriceps", "Ischio-jambiers"].includes(q0[2]) ? q0[2] : q0[1];
   return g in RDC ? g : null;
 };
-function rdNorm() {
-  const key = Math.round(S.weight || 70) + "|" + (S.g || "");
+function rdNorm(mine) {
+  const key = Math.round(S.weight || 70) + "|" + (S.g || "") + "|" + JSON.stringify(mine);
   if (!RDN)
     try {
       RDN = JSON.parse(localStorage.getItem("evo_rdn") || "null");
     } catch {
     }
   const ok = RDN && RDN.k == key && RDN.d;
-  if ((!ok || Date.now() - RDN.t > 432e5) && !RDNB && navigator.onLine !== !1) {
-    RDNB = 1;
-    const gm = {};
-    EX.forEach((q) => {
-      const g = rdGrp(q);
-      g && (gm[q[0]] = g);
-    }), sbF("/rest/v1/rpc/evo_strength_norms", { m: "POST", b: { w: S.weight || 70, sx: S.g || "", gm } }, CL && !CL.lost ? 1 : 0).then((d) => {
+  if (Object.keys(mine).length && (!ok || Date.now() - RDN.t > 432e5) && !RDNB && navigator.onLine !== !1) {
+    RDNB = 1, sbF("/rest/v1/rpc/evo_strength_rank", { m: "POST", b: { w: S.weight || 70, sx: S.g || "", mine } }, CL && !CL.lost ? 1 : 0).then((d) => {
       RDN = { k: key, t: Date.now(), d: d && typeof d == "object" && !Array.isArray(d) ? d : {} }, RDNB = 0;
       try {
         localStorage.setItem("evo_rdn", JSON.stringify(RDN));
@@ -4540,19 +4535,33 @@ function rdNorm() {
       RDNB = 2;
     });
   }
-  return ok ? RDN.d : {};
+  return ok ? RDN.d : RDN && RDN.d && RDN.k.split("|").slice(0, 2).join("|") == key.split("|").slice(0, 2).join("|") ? RDN.d : {};
 }
+const rdPhi = (z) => {
+  const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+  return 0.5 * (1 + (z < 0 ? -y : y));
+};
 function radarH() {
   const bw = S.weight || 70, best = {}, hid = (S.rg || []).filter((g) => RDG.includes(g)), ORD = ordR(), G = ORD.filter((g) => !hid.includes(g)), EN2 = { Pectoraux: "Chest", Épaules: "Shoulders", Biceps: "Biceps", Triceps: "Triceps", Abdos: "Abs", Fessiers: "Glutes", Quadriceps: "Quads", "Ischio-jambiers": "Hamstrings", Dos: "Back" };
-  const one = (e) => {
+  const t0 = Date.now() - 182.5 * 864e5, exb = {}, one = (e, t) => {
+    if (t && t < t0) return;
     const q0 = EX.find((q) => q[0] == e.n) || [], g = rdGrp(q0);
     if (!g || !(e.k > 0)) return;
-    const m = e.k * (1 + Math.min(Math.max(e.r || 1, 1), 20) / 30);
-    (!best[g] || m > best[g].m) && (best[g] = { m, k: e.k, r: e.r, n: e.n });
+    const m = e.k * (1 + Math.min(Math.max(e.r || 1, 1), 12) / 30);
+    m <= 4 * bw && (!exb[e.n] || m > exb[e.n].m) && (exb[e.n] = { m, k: e.k, r: e.r, n: e.n, g });
   };
-  S.hist.forEach((x) => (x.ex || []).forEach(one)), Object.entries(S.pr1 || {}).forEach(([n, l]) => (l || []).forEach((p) => one({ n, k: +p.k, r: 1 })));
-  const NR = rdNorm(), fx = S.g == "F" ? 0.65 : 1, ref = (g) => NR[g] && NR[g].n >= 3 ? NR[g].a : RDC[g] * fx, src = (g) => NR[g] && NR[g].n >= 3 ? NR[g].n : 0, pct = (g) => Math.round((best[g].m / bw / ref(g) - 1) * 100), nU = Math.max(0, ...G.map(src));
-  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, rr = G.map((g) => best[g] ? best[g].m / bw / ref(g) : 0), sc = rr.map((v) => v ? Math.min(1, Math.max(0.06, v / 2)) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.25, 0.5, 0.75, 1].map((f) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr${f == 0.5 ? " ravg" : ""}"/>`).join("") + `<text x="${CX + 3}" y="${CY - R2 * 0.5 - 4}" class="ravt">moyenne</text>`, axes = G.map((g, i) => {
+  S.hist.forEach((x) => (x.ex || []).forEach((e) => one(e, x.t))), Object.entries(S.pr1 || {}).forEach(([n, l]) => (l || []).forEach((p) => one({ n, k: +p.k, r: 1 }, p.t)));
+  const mine = {}, sco = {};
+  Object.values(exb).forEach((o) => {
+    mine[o.n] = +(o.m / Math.pow(bw, 0.67)).toFixed(4), (!best[o.g] || o.m > best[o.g].m) && (best[o.g] = o);
+  });
+  const NR = rdNorm(mine), fx = S.g == "F" ? 0.65 : 1;
+  Object.keys(best).forEach((g) => {
+    const L = Object.values(exb).filter((o) => o.g == g && NR[o.n] && NR[o.n].n >= 3);
+    sco[g] = L.length ? { p: L.reduce((a, o) => a + NR[o.n].p, 0) / L.length, n: Math.max(...L.map((o) => NR[o.n].n)), b: Math.max(...L.map((o) => NR[o.n].b || 5)) } : { p: 100 * rdPhi(Math.log(Math.max(...Object.values(exb).filter((o) => o.g == g).map((o) => o.m * (/halt[eè]re/i.test(o.n) ? 1.8 : /presse/i.test(o.n) ? 0.55 : 1))) / bw / (RDC[g] * fx)) / 0.35), n: 0, b: 0 };
+  });
+  const src = (g) => sco[g] ? sco[g].n : 0, pct = (g) => Math.round(sco[g].p), nU = Math.max(0, ...G.map(src)), bU = Math.max(0, ...G.map((g) => sco[g] ? sco[g].b : 0));
+  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, sc = G.map((g) => best[g] ? Math.min(1, Math.max(0.06, sco[g].p / 100)) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.25, 0.5, 0.75, 1].map((f) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr${f == 0.5 ? " ravg" : ""}"/>`).join("") + `<text x="${CX + 3}" y="${CY - R2 * 0.5 - 4}" class="ravt">médiane</text>`, axes = G.map((g, i) => {
     const [x, y] = P(i, 1.08);
     return `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="ra"/>`;
   }).join(""), labs = G.map((g, i) => {
@@ -4563,13 +4572,13 @@ function radarH() {
     return best[G[i]] ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" class="rd"/>` : "";
   }).join(""), an = RDA ? "" : " an";
   RDA = 1;
-  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? nf(best[g].k) + " kg" : "–"}</b>${best[g] ? `<span class="rdpc ${pct(g) >= 0 ? "rpu" : "rpd"}">${pct(g) > 0 ? "+" : pct(g) < 0 ? "−" : "±"}${Math.abs(pct(g))} %${src(g) ? "" : "*"}</span>` : ""}</div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
+  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? nf(best[g].k) + " kg" : "–"}</b>${best[g] ? `<span class="rdpc ${pct(g) >= 50 ? "rpu" : "rpd"}">Devant ${pct(g)} %${src(g) ? "" : "*"}</span>` : ""}</div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
   RGN = 0;
   const chips = `<div class="rdd"><button class="rdb" data-a="rgm" aria-haspopup="true" aria-expanded="${RGO ? "true" : "false"}"><span>Groupes musculaires · ${G.length}/${RDG.length}</span><span class="rch${RGO ? " up" : ""}">⌄</span></button>${RGO ? `<div class="rdp2${pn}" role="group" aria-label="Groupes affichés"><p class="rdh">Coche pour afficher, utilise les flèches pour placer chaque groupe. Le premier est tout à gauche, puis dans le sens des aiguilles d’une montre.</p>${ORD.map((g, k) => {
     const on = !hid.includes(g), lk = on && G.length <= 3, nm = g;
     return `<div class="rdo${on ? " on" : ""}"><button class="rdk" data-a="rgt" data-v="${g}" role="checkbox" aria-checked="${on}"${lk ? ' aria-disabled="true" style="opacity:.5"' : ""}><span class="rck">${on ? "✓" : ""}</span><span>${nm}</span></button><button class="rmv" data-a="rmv" data-v="${g}|-1" aria-label="Monter ${nm}"${k == 0 ? " disabled" : ""}>↑</button><button class="rmv" data-a="rmv" data-v="${g}|1" aria-label="Descendre ${nm}"${k == ORD.length - 1 ? " disabled" : ""}>↓</button></div>`;
   }).join("")}<button class="rrs" data-a="rrs"${S.ro ? "" : " disabled"}>Réinitialiser l’ordre</button></div>` : ""}</div>`;
-  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Chaque branche compare ta meilleure charge, ramenée à ton poids de corps, à la moyenne des ${S.g == "F" ? "femmes" : "hommes"} de ${Math.round(bw) - 5} à ${Math.round(bw) + 5} kg sur Evo. Le cercle « moyenne » = 0 %, le bord = deux fois la moyenne.${has && G.some((g) => best[g] && !src(g)) ? " * Pas encore assez d’utilisateurs de ton poids pour ce groupe : comparaison à un repère standard en attendant." : ""}${nU ? ` Jusqu’à ${nU} utilisateur${nU > 1 ? "s" : ""} comparé${nU > 1 ? "s" : ""} par groupe.` : ""}</p></div>`;
+  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Chaque branche situe tes meilleures charges des 6 derniers mois par rapport aux ${S.g == "F" ? "femmes" : "hommes"} de ton poids sur Evo, exercice par exercice : ton squat face à leur squat, ta presse face à leur presse. « Devant 65 % » = tu soulèves plus que 65 % d’entre eux. Le cercle « médiane » = la moitié des utilisateurs, le bord = devant tout le monde.${bU > 5 ? ` Tranche de poids élargie jusqu’à ± ${bU} kg quand il manque du monde, charges ajustées à l’écart de poids.` : ""}${has && G.some((g) => best[g] && !src(g)) ? " * Pas encore assez d’utilisateurs de ton poids : estimation d’après un repère standard en attendant." : ""} Les exercices au poids du corps sans lest ne sont pas comptés.</p></div>`;
 }
 function dataH() {
   const wh = S.wh || [], kg = S.weight || 70, hm = (S.height || 170) / 100, hd = (t, k, e) => `<div class="row dh"><span>${t}</span><button class="eye sm2" data-a="${k}" aria-label="${e}">${EDI}</button></div>`, R2 = S.wr == null ? 30 : S.wr, [ch0, dp, wq] = curveH(wh, R2, S.wp, "wp", "wg", { "Prise de masse": 1, Sèche: -1, "Perte de poids": -1 }[ngl()] || 0), ch = ch0 || '<p class="mu" style="margin:18px 0 6px;text-align:center">Enregistre ton poids avec le crayon pour voir ta courbe.</p>', poids = `<div class="card dc">${hd("Poids", "wed", "Modifier mon poids")}<div class="dv"><div><b>${nf(kg)}</b><span class="mu">kg</span></div>${dp}</div>${rgH(R2, "wr")}${ch}${ptH("w", wq)}${S.we ? `<div class="ed"><input id="wd" type="date" value="${dkey()}" max="${dkey()}" aria-label="Date de la pesée" style="max-width:150px"><input id="wk" inputmode="decimal" placeholder="${nf(kg)}" aria-label="Poids en kilos"><button class="b p" data-a="wsave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : ""}</div>`, bf = S.bf, mm = S.mm, has = bf != null || mm != null, C = 2 * Math.PI * 40, seg = (v, off, c) => v > 0 ? `<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${v / 100 * C} ${C}" stroke-dashoffset="${-off / 100 * C}" transform="rotate(-90 50 50)"/>` : "", donut = `<svg viewBox="0 0 100 100" class="dn" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--card2)" stroke-width="12"/>${seg(bf || 0, 0, "#F5A524")}${seg(mm || 0, bf || 0, "var(--ac)")}</svg>`, comp = `<div class="card dc">${hd("Composition corporelle", "ced", "Modifier ma composition corporelle")}<div class="dv"><div class="lg"><div><i style="background:#F5A524"></i>Masse grasse<b>${bf != null ? nf(bf) + "%" : "–"}</b></div><div><i style="background:var(--ac)"></i>Masse musculaire<b>${mm != null ? nf(mm) + "%" : "–"}</b></div></div>${donut}</div>${S.ce ? `<div class="ed"><input id="cf" inputmode="decimal" placeholder="Gras %" value="${bf != null ? bf : ""}" aria-label="Masse grasse en pourcentage"><input id="cm" inputmode="decimal" placeholder="Muscle %" value="${mm != null ? mm : ""}" aria-label="Masse musculaire en pourcentage"><button class="b p" data-a="csave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : has ? "" : '<p class="mu" style="margin:10px 0 0;font-size:12px">Touche le crayon pour renseigner tes pourcentages.</p>'}</div>`;
