@@ -111,8 +111,11 @@ const num = (x: unknown, max: number) => {
 };
 const r1 = (x: number) => Math.round(x * 10) / 10;
 // Recalcule chaque aliment et le total à partir des valeurs pour 100 g (les sommes sont donc toujours justes).
-function foodResult(o: { food?: unknown; name?: unknown; items?: unknown; note?: unknown }, sources: { t: string; u: string }[], web: boolean) {
-  const items = (Array.isArray(o.items) ? o.items : []).slice(0, 15).map((it: Item) => {
+function foodResult(o: { food?: unknown; name?: unknown; items?: unknown; note?: unknown }, sources: { t: string; u: string }[], web: boolean, force?: { n: string; g: number }[]) {
+  const raw = (Array.isArray(o.items) ? o.items : []).slice(0, 15);
+  // Correction de l'utilisateur : ses noms et quantités priment sur ceux du modèle.
+  force && force.length == raw.length && raw.forEach((it: Item, i: number) => (it.n = force[i].n, it.g = force[i].g));
+  const items = raw.map((it: Item) => {
     const g = Math.round(num(it.g, 3000)), k100 = Math.round(num(it.k100, 950)), p100 = r1(num(it.p100, 100)), c100 = r1(num(it.c100, 100)), l100 = r1(num(it.l100, 100));
     return {
       n: String(it.n ?? "Aliment").slice(0, 60), g, k100, p100, c100, l100,
@@ -159,12 +162,52 @@ async function geminiErr(r: Response) {
 const textOf = (d: { candidates?: { content?: { parts?: { thought?: boolean; text?: string }[] } }[] }) =>
   (d?.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
 
+// Analyse « repas » : d'abord avec recherche Google (valeurs + sources), sinon sans recherche.
+// deno-lint-ignore no-explicit-any
+async function analyzeFood(parts: any[], prompt: string, force?: { n: string; g: number }[]): Promise<Response> {
+  // 1) Avec recherche Google : valeurs trouvées sur internet + sources.
+  let r = await gemini(JSON.stringify({
+    contents: [{ parts }],
+    tools: [{ google_search: {} }],
+    generationConfig: { temperature: 0.2 },
+  }));
+  if (r.ok) {
+    const d = await r.json();
+    try {
+      const gm = d?.candidates?.[0]?.groundingMetadata;
+      const seen = new Set<string>();
+      const sources = (gm?.groundingChunks ?? [])
+        .map((c: { web?: { uri?: string; title?: string } }) => ({ t: String(c.web?.title ?? "").slice(0, 60), u: String(c.web?.uri ?? "") }))
+        .filter((x: { t: string; u: string }) => x.t && x.u.startsWith("https://") && !seen.has(x.t) && seen.add(x.t))
+        .slice(0, 5);
+      const web = sources.length > 0 || (gm?.webSearchQueries ?? []).length > 0;
+      return json(foodResult(readJson(textOf(d)), sources, web, force));
+    } catch {
+      console.warn("Réponse avec recherche illisible, analyse sans recherche");
+    }
+  } else if (r.status !== 429 && r.status !== 400) {
+    return geminiErr(r);
+  } else console.warn("Recherche indisponible", r.status, "analyse sans recherche");
+
+  // 2) Secours sans recherche (quota de recherche atteint ou réponse illisible) : valeurs connues du modèle.
+  r = await gemini(JSON.stringify({
+    contents: [{ parts: parts.map((p) => p.text ? { text: prompt.replace("cherche sur internet", "donne") } : p) }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA_FOOD, temperature: 0.2 },
+  }));
+  if (!r.ok) return geminiErr(r);
+  try {
+    return json(foodResult(JSON.parse(textOf(await r.json())), [], false, force));
+  } catch {
+    return json({ error: "Réponse illisible, réessaie avec une autre photo." }, 502);
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Méthode non autorisée" }, 405);
   if (!KEY) return json({ error: "Le service photo n'est pas encore configuré." }, 500);
 
-  let body: { image?: string; mime?: string; mode?: string; names?: unknown };
+  let body: { image?: string; mime?: string; mode?: string; names?: unknown; items?: unknown; name?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -172,6 +215,22 @@ Deno.serve(async (req) => {
   }
   const img = body.image;
   const mime = body.mime === "image/png" ? "image/png" : "image/jpeg";
+
+  // Mode « fix » : l'utilisateur a corrigé la liste des aliments, on recherche leurs valeurs (sans photo).
+  if (body.mode === "fix") {
+    const L = (Array.isArray(body.items) ? body.items : []).slice(0, 15)
+      .map((x: Item) => ({ n: String(x?.n ?? "").trim().slice(0, 60), g: Math.round(num(x?.g, 3000)) }))
+      .filter((x) => x.n && x.g > 0);
+    if (!L.length) return json({ error: "Ajoute au moins un aliment avec sa quantité." }, 400);
+    const list = L.map((x) => `- ${x.n.replace(/[\n\r]/g, " ")} : ${x.g} g`).join("\n");
+    const dish = String(body.name ?? "").slice(0, 60);
+    const txt = "Tu es nutritionniste. Voici les aliments d'un repas corrigés par l'utilisateur, avec leur quantité :\n" + list + "\n" +
+      "Garde exactement ces aliments, dans cet ordre, avec ces quantités (g). " +
+      PROMPT_FOOD.slice(PROMPT_FOOD.indexOf("2) ")).replace("note = une phrase courte", "note = une phrase courte (ou vide)") +
+      (dish ? ` Nom du plat : « ${dish} » (garde-le s'il correspond encore, sinon propose-en un).` : "");
+    return analyzeFood([{ text: txt }], txt, L);
+  }
+
   if (typeof img !== "string" || img.length < 100 || img.length > 4_000_000) {
     return json({ error: "Photo invalide ou trop lourde." }, 400);
   }
@@ -197,39 +256,5 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 1) Avec recherche Google : valeurs trouvées sur internet + sources.
-  let r = await gemini(JSON.stringify({
-    contents: [{ parts: [imgPart, { text: PROMPT_FOOD }] }],
-    tools: [{ google_search: {} }],
-    generationConfig: { temperature: 0.2 },
-  }));
-  if (r.ok) {
-    const d = await r.json();
-    try {
-      const gm = d?.candidates?.[0]?.groundingMetadata;
-      const seen = new Set<string>();
-      const sources = (gm?.groundingChunks ?? [])
-        .map((c: { web?: { uri?: string; title?: string } }) => ({ t: String(c.web?.title ?? "").slice(0, 60), u: String(c.web?.uri ?? "") }))
-        .filter((x: { t: string; u: string }) => x.t && x.u.startsWith("https://") && !seen.has(x.t) && seen.add(x.t))
-        .slice(0, 5);
-      const web = sources.length > 0 || (gm?.webSearchQueries ?? []).length > 0;
-      return json(foodResult(readJson(textOf(d)), sources, web));
-    } catch {
-      console.warn("Réponse avec recherche illisible, analyse sans recherche");
-    }
-  } else if (r.status !== 429 && r.status !== 400) {
-    return geminiErr(r);
-  } else console.warn("Recherche indisponible", r.status, "analyse sans recherche");
-
-  // 2) Secours sans recherche (quota de recherche atteint ou réponse illisible) : valeurs connues du modèle.
-  r = await gemini(JSON.stringify({
-    contents: [{ parts: [imgPart, { text: PROMPT_FOOD.replace("cherche sur internet", "donne") }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA_FOOD, temperature: 0.2 },
-  }));
-  if (!r.ok) return geminiErr(r);
-  try {
-    return json(foodResult(JSON.parse(textOf(await r.json())), [], false));
-  } catch {
-    return json({ error: "Réponse illisible, réessaie avec une autre photo." }, 502);
-  }
+  return analyzeFood([{ inline_data: { mime_type: mime, data: img } }, { text: PROMPT_FOOD }], PROMPT_FOOD);
 });
