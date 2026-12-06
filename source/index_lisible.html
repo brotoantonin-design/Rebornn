@@ -630,7 +630,7 @@ body.m2fsOn{overflow:hidden}
 .m2sb::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:10px;border-radius:5px;background:var(--ac);margin-top:-3px;border:0}
 .m2sb::-moz-range-thumb{width:46px;height:10px;border-radius:5px;background:var(--ac);border:0}
 
-.plb{color:var(--ac2)}
+.plb{color:var(--ac2)}.altb{display:inline-flex;align-items:center;margin-top:6px;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ac2);font:700 12px Urbanist,system-ui,sans-serif;cursor:pointer}.alto{display:block;font-size:12px;color:var(--mu,#9a96b5);margin-top:3px;font-style:italic}.altc{max-height:86vh;display:flex;flex-direction:column}.altc #albd{overflow:auto;min-height:0}.alls{text-align:left}.alls .sl2{margin:12px 0 6px}.alti{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px 12px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:600 14px Urbanist,system-ui,sans-serif;text-align:left;cursor:pointer}.alti .mu{font-size:12px;font-weight:500;margin-top:2px}.alrb{border-color:var(--ac);color:var(--ac2)}
 .sgl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 2px;font-size:12.5px}
 .sgp{flex:none;background:color-mix(in srgb,#3fd39a 18%,transparent);color:#3fd39a;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px}
 #xpt.prt{border-color:#ffb84d}#xpt.prt b{color:#ffb84d;font-size:19px}
@@ -3831,7 +3831,7 @@ function builder() {
 }
 function session() {
   const c = S.cur;
-  return `<div class="main"${rest ? ' style="padding-top:88px"' : ""}><button class="back" data-a="quit" aria-label="Retour à l’accueil : la séance reste en cours">←</button><h2>${esc(c.w)}</h2><p class="mu">Lance le repos avec l’horloge, arrête-le quand tu es prêt.</p>` + WK[c.w].map((n, i) => `<div class="card" id="exc${i}"><div class="row"><div><h3>${n}</h3><span class="mu">${MZ(n)}</span></div><div style="display:flex;gap:8px;flex:none">${pltOk(n) ? `<button class="eye plb" data-a="plt" data-v="${i}" aria-label="Calcul des disques pour ${esc(n)}">${PLI}</button>` : ""}<button class="eye cmb${c.cm && c.cm[n] ? " on" : ""}" data-a="cmt" data-v="${i}" aria-label="Commentaire sur ${esc(n)}" aria-expanded="${c.co && c.co[n] ? "true" : "false"}">${CMI}</button><button class="eye" data-a="info" data-v="${esc(n)}" aria-label="Voir l’exercice ${esc(n)}">${EYE}</button></div></div>${sugLine(n, i)}${pltInlH(i, n)}${c.co && c.co[n] ? `<textarea class="cmt" data-cm="${i}" rows="2" maxlength="300" placeholder="Commentaire : ressenti, réglage machine, rappel…" aria-label="Commentaire sur ${esc(n)}">${esc(c.cm && c.cm[n] || "")}</textarea>` : c.cm && c.cm[n] ? `<button class="cmn" data-a="cmt" data-v="${i}">${esc(c.cm[n])}</button>` : ""}` + c.s[i].map((x, j) => `<div class="set">${j == c.s[i].length - 1 || x.g ? `<button class="sw ${x.g ? "on" : ""}" data-a="drop" data-v="${i},${j}" aria-pressed="${x.g ? "true" : "false"}" aria-label="Série dégressive">${SWI}</button>` : "<span></span>"}<span class="n ${x.g ? "dg" : ""}">${x.g ? "Dég." : "S" + (j + 1)}</span>${(() => {
+  return `<div class="main"${rest ? ' style="padding-top:88px"' : ""}><button class="back" data-a="quit" aria-label="Retour à l’accueil : la séance reste en cours">←</button><h2>${esc(c.w)}</h2><p class="mu">Lance le repos avec l’horloge, arrête-le quand tu es prêt.</p>` + curL().map((n, i) => `<div class="card" id="exc${i}"><div class="row"><div><h3>${n}</h3><span class="mu">${MZ(n)}</span>${c.alt && c.alt[i] ? `<span class="alto">À la place de ${esc(WK[c.w][i])}</span>` : ""}<button class="altb" data-a="alt" data-v="${i}" aria-label="Choisir un exercice alternatif à ${esc(n)}">⇄ ${c.alt && c.alt[i] ? "Changer" : "Machine prise ? Alternative"}</button></div><div style="display:flex;gap:8px;flex:none">${pltOk(n) ? `<button class="eye plb" data-a="plt" data-v="${i}" aria-label="Calcul des disques pour ${esc(n)}">${PLI}</button>` : ""}<button class="eye cmb${c.cm && c.cm[n] ? " on" : ""}" data-a="cmt" data-v="${i}" aria-label="Commentaire sur ${esc(n)}" aria-expanded="${c.co && c.co[n] ? "true" : "false"}">${CMI}</button><button class="eye" data-a="info" data-v="${esc(n)}" aria-label="Voir l’exercice ${esc(n)}">${EYE}</button></div></div>${sugLine(n, i)}${pltInlH(i, n)}${c.co && c.co[n] ? `<textarea class="cmt" data-cm="${i}" rows="2" maxlength="300" placeholder="Commentaire : ressenti, réglage machine, rappel…" aria-label="Commentaire sur ${esc(n)}">${esc(c.cm && c.cm[n] || "")}</textarea>` : c.cm && c.cm[n] ? `<button class="cmn" data-a="cmt" data-v="${i}">${esc(c.cm[n])}</button>` : ""}` + c.s[i].map((x, j) => `<div class="set">${j == c.s[i].length - 1 || x.g ? `<button class="sw ${x.g ? "on" : ""}" data-a="drop" data-v="${i},${j}" aria-pressed="${x.g ? "true" : "false"}" aria-label="Série dégressive">${SWI}</button>` : "<span></span>"}<span class="n ${x.g ? "dg" : ""}">${x.g ? "Dég." : "S" + (j + 1)}</span>${(() => {
     const L = x.g ? lastS(n, j) : sugS(n, j);
     return `<input inputmode="decimal" placeholder="${L && L.k > 0 ? String(L.k).replace(".", ",") + " " : ""}kg" aria-label="Charge en kg${L && L.k > 0 ? " (conseil : " + L.k + " kg)" : ""}" value="${x.kg}" data-s="${i},${j},kg"><input inputmode="text" maxlength="14" placeholder="${L && L.r > 0 ? L.r + " " : ""}reps" aria-label="Répétitions${L && L.r > 0 ? " (conseil : " + L.r + ")" : ""}" value="${x.r}" data-s="${i},${j},r">`;
   })()}<button class="v ${x.d ? "on" : rest && rsSet == `${i},${j}` ? "run" : ""}" aria-label="Lancer le repos" data-a="done" data-v="${i},${j}" aria-pressed="${x.d ? "true" : "false"}">${x.d && x.rd != null ? `<b class="rd">${fmt(x.rd)}</b>` : CLK}</button><button class="v x" aria-label="Retirer la série ${j + 1}" data-a="delset" data-v="${i},${j}">${XI}</button></div>${x.g ? (x.p || []).map((q, k) => `<div class="set"><span></span><span class="n dg">P${k + 2}</span><input inputmode="decimal" placeholder="kg" aria-label="Charge du palier ${k + 2} en kg" value="${esc(q.kg)}" data-pd="${i},${j},${k},kg"><input inputmode="text" maxlength="14" placeholder="reps" aria-label="Répétitions du palier ${k + 2}" value="${esc(q.r)}" data-pd="${i},${j},${k},r"><span></span><button class="v x" aria-label="Retirer le palier ${k + 2}" data-a="delpal" data-v="${i},${j},${k}">${XI}</button></div>`).join("") + `<button class="addp" data-a="addpal" data-v="${i},${j}">+ Palier</button>` : ""}`).join("") + `<button class="add" data-a="addset" data-v="${i}">+ Série</button></div>`).join("") + `<div class="bar"><button class="b p" data-a="finish">Terminer la séance</button></div></div>${tabs()}` + restPill(0);
@@ -4740,7 +4740,7 @@ const SWI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0
   S.step == "session" && S.cur ? go() : S.cur ? (nav("session"), setTimeout(go, 80)) : nav("home");
 }, stopAll = () => {
   rest = 0, pz = 0, rsSet = null, clearInterval(tm);
-}, newCur = (w) => ({ w, s: WK[w].map(() => [0, 1, 2].map(() => ({ kg: "", r: "", d: 0 }))) });
+}, newCur = (w) => ({ w, s: WK[w].map(() => [0, 1, 2].map(() => ({ kg: "", r: "", d: 0 }))) }), curL = () => S.cur ? (WK[S.cur.w] || []).map((n, i) => S.cur.alt && S.cur.alt[i] || n) : [];
 function startRest() {
   pz = 0, rest = Date.now(), clearInterval(tm), tm = setInterval(tick, 1e3);
 }
@@ -5121,8 +5121,8 @@ function ppPick() {
   }, f.click();
 }
 function act(a, v) {
-  if (/^(done|drop|addpal|delpal|delset|plt|pltx|rr)$/.test(a)) {
-    const [i, j] = String(v).split(",").map(Number), ok = S.cur && S.cur.s && S.cur.s[i] && (a == "plt" || a == "pltx" || a == "rr" || S.cur.s[i][j]);
+  if (/^(done|drop|addpal|delpal|delset|plt|pltx|rr|alt)$/.test(a)) {
+    const [i, j] = String(v).split(",").map(Number), ok = S.cur && S.cur.s && S.cur.s[i] && (a == "plt" || a == "pltx" || a == "rr" || a == "alt" || S.cur.s[i][j]);
     if (!ok) return render();
   }
   if (/^(bf|bf2|bclear|bup|bdn)$/.test(a) && !S.bd) return render();
@@ -5582,7 +5582,10 @@ function act(a, v) {
         if (S.cur.s = b.sel.map((x) => {
           const k = oldL.indexOf(x);
           return k >= 0 && os[k] ? os[k] : [0, 1, 2].map(() => ({ kg: "", r: "", d: 0 }));
-        }), S.cur.w = n, rsSet) {
+        }), S.cur.alt && (S.cur.alt = b.sel.reduce((o, x, k) => {
+          const q = oldL.indexOf(x);
+          return q >= 0 && S.cur.alt[q] && (o[k] = S.cur.alt[q]), o;
+        }, {})), S.cur.w = n, rsSet) {
           const [ri, rj] = rsSet.split(",").map(Number), nk = b.sel.indexOf(oldL[ri]);
           nk >= 0 ? rsSet = nk + "," + rj : stopAll();
         }
@@ -5638,7 +5641,7 @@ function act(a, v) {
       const f = $("#imp");
       f && f.click();
     } else if (a == "cmt") {
-      const n = WK[S.cur.w][+v];
+      const n = curL()[+v];
       S.cur.co = S.cur.co || {}, S.cur.co[n] ? delete S.cur.co[n] : S.cur.co[n] = 1, save(), render(), S.cur.co[n] && setTimeout(() => {
         const t = $('[data-cm="' + v + '"]');
         t && (t.focus({ preventScroll: !0 }), t.setSelectionRange(t.value.length, t.value.length));
@@ -5655,8 +5658,10 @@ function act(a, v) {
       pltOpen(+v);
     else if (a == "rr")
       rrOpen(+v);
+    else if (a == "alt")
+      altOpen(+v);
     else if (a == "pltx") {
-      const n = (WK[S.cur.w] || [])[+v];
+      const n = curL()[+v];
       n && S.pltb && (delete S.pltb[n], save(), render());
     } else if (a == "inst")
       instOpen();
@@ -5717,7 +5722,7 @@ function act(a, v) {
         }));
       }));
       const ex = [], det = [], fl = (q) => parseFloat(String(q.kg).replace(",", ".")) || 0;
-      (WK[S.cur.w] || []).forEach((nm, i) => {
+      curL().forEach((nm, i) => {
         let k = 0, r = 0;
         const ds = [];
         (S.cur.s[i] || []).forEach((x) => {
@@ -5788,7 +5793,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.dataset.cm != null && S.cur) {
-    const n = WK[S.cur.w][+t.dataset.cm];
+    const n = curL()[+t.dataset.cm];
     S.cur.cm = S.cur.cm || {}, t.value.trim() ? S.cur.cm[n] = t.value : delete S.cur.cm[n], save();
   } else if (t.dataset.k)
     S[t.dataset.k] = +t.value, $(".pk").innerHTML = pkHtml(t.dataset.k), save();
@@ -5863,9 +5868,44 @@ function sugLine(n, i) {
   return `<div class="sgl"><span class="mu">Dernière fois : ${k > 0 ? fk(k) + " kg × " : ""}${rs}</span>${g.tag ? `<span class="sgp">↑ ${g.tag}</span>` : ""}</div><div class="sgl sgl2">${chip}</div>`;
 }
 const RRP = [[3, 5, "Force"], [4, 6, "Force"], [6, 8, "Force / masse"], [8, 12, "Masse"], [10, 15, "Masse / endurance"], [12, 20, "Endurance"]];
+let ALS = null;
+function altList(i) {
+  const L = curL(), n = L[i], o = WK[S.cur.w][i], e = EX.find((x) => x[0] == (o || n)) || EX.find((x) => x[0] == n) || [], used = new Set(L), seen = new Set(), pick = (f) => EX.filter((x) => f(x) && x[0] != n && x[0] != o && !used.has(x[0]) && !seen.has(x[0]) && seen.add(x[0])).map((x) => x[0]);
+  const W = (x) => psNorm(x).split(" ").filter((w) => w.length > 3), ref = new Set(W(o || n)), sc = (x) => W(x).filter((w) => ref.has(w)).length, srt = (l) => l.map((x, k) => [x, sc(x), k]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+  return { n, o, e, same: srt(pick((x) => x[1] == e[1] && x[2] == e[2])), grp: srt(pick((x) => x[1] == e[1])) };
+}
+function altOpen(i) {
+  if (!S.cur || !curL()[i]) return;
+  ALS = { i, prog: !1 }, qrClose();
+  const o = document.createElement("div");
+  o.id = "qro", o.className = "qro", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", "Exercice alternatif"), o.innerHTML = '<div class="qrc altc"><button class="qrx" data-q="x" aria-label="Fermer">✕</button><div id="albd"></div></div>', o.addEventListener("click", (ev) => {
+    const q = ev.target.closest("[data-q]");
+    if (ev.target == o || q && q.dataset.q == "x") return qrClose();
+    if (!q) return;
+    const k = q.dataset.q;
+    if (k == "prog") return ALS.prog = !ALS.prog, altR();
+    if (k == "pick") altSet(ALS.i, q.dataset.v, ALS.prog);
+  }), document.body.appendChild(o), altR(), requestAnimationFrame(() => o.classList.add("on"));
+}
+function altR() {
+  const b = document.getElementById("albd");
+  if (!b || !ALS) return;
+  const A = altList(ALS.i), it = (x) => `<button class="alti" data-q="pick" data-v="${esc(x)}"><span>${esc(x)}</span><span class="mu">${esc(MZ(x) || "")}</span></button>`, dat = (S.cur.s[ALS.i] || []).some((x) => x.d || String(x.kg).trim() || String(x.r).trim());
+  b.innerHTML = `<p class="dlk">Exercice alternatif</p><h3 class="pln">${esc(A.n)}</h3><p class="mu" style="font-size:13px;margin:0 0 10px">Machine prise ou matériel absent ? Choisis un exercice qui travaille les mêmes muscles.</p>${A.o && A.o != A.n ? `<button class="alti alrb" data-q="pick" data-v="${esc(A.o)}"><span>↺ Revenir à ${esc(A.o)}</span><span class="mu">Exercice du programme</span></button>` : ""}<div class="alls">${A.same.length ? `<p class="sl2">Même muscle visé</p>${A.same.map(it).join("")}` : ""}${A.grp.length ? `<p class="sl2">Même groupe : ${esc(A.e[1] || "")}</p>${A.grp.map(it).join("")}` : ""}${A.same.length || A.grp.length ? "" : '<p class="mu">Aucune alternative disponible dans la bibliothèque.</p>'}</div><div class="prsh" style="margin-top:12px;text-align:left"><span><b>Garder pour les prochaines séances</b><small>Remplace aussi l’exercice dans le programme « ${esc(S.cur.w)} ».</small></span><button class="tgl${ALS.prog ? " on" : ""}" data-q="prog" role="switch" aria-checked="${ALS.prog ? "true" : "false"}" aria-label="Garder pour les prochaines séances"></button></div>${dat ? '<p class="mu" style="font-size:12px;margin:10px 0 0">Les séries déjà saisies pour cet exercice seront remises à zéro.</p>' : ""}`;
+}
+function altSet(i, nn, prog) {
+  const c = S.cur, w = c.w, o = WK[w][i];
+  if (!c || !nn) return;
+  if (rsSet && +rsSet.split(",")[0] == i && stopAll(), (c.s[i] || []).some((x) => x.d || String(x.kg).trim() || String(x.r).trim()) && (c.s[i] = [0, 1, 2].map(() => ({ kg: "", r: "", d: 0 }))), c.alt = c.alt || {}, prog) {
+    WK[w][i] = nn, S.custom[w] = [...WK[w]], delete c.alt[i];
+  } else nn == o ? delete c.alt[i] : c.alt[i] = nn;
+  ALS = null, save(), qrClose(), render();
+  const el = document.getElementById("exc" + i);
+  el && el.scrollIntoView({ block: "center" });
+}
 let RRS = null;
 function rrOpen(i) {
-  const n = (WK[S.cur.w] || [])[i];
+  const n = curL()[i];
   if (!n) return;
   const cur = rrOf(n);
   RRS = { n, lo: cur[0], hi: cur[1], all: !1, err: "" }, qrClose();
@@ -5907,7 +5947,7 @@ function rrR(keep) {
   o.innerHTML = `<div class="rrp">${RRP.map(([a, b, l]) => `<button class="${RRS.lo == a && RRS.hi == b ? "on" : ""}" data-q="p" data-v="${a}-${b}"><b>${a}–${b}</b><small>${l}</small></button>`).join("")}</div><div class="rrcu"><span class="mu">Perso :</span><input id="rrlo" inputmode="numeric" maxlength="2" value="${RRS.lo || ""}" aria-label="Minimum de répétitions"><span>à</span><input id="rrhi" inputmode="numeric" maxlength="2" value="${RRS.hi || ""}" aria-label="Maximum de répétitions"><span class="mu">rép.</span></div><div class="prsh"><span><b>Pour tous mes exercices</b><small>Sinon, seulement pour celui-ci.</small></span><button class="tgl${RRS.all ? " on" : ""}" data-q="all" role="switch" aria-checked="${RRS.all}" aria-label="Appliquer à tous les exercices"></button></div>${RRS.err ? `<p class="plw">${RRS.err}</p>` : ""}<button class="b p" data-q="ok" style="width:100%;margin-top:12px">Valider</button><button class="prm" data-q="auto">Revenir au réglage automatique</button><p class="mu" style="font-size:11.5px;text-align:center;margin:8px 0 0">Actuel : ${tag}</p>`;
 }
 function sugFill(i, j) {
-  const x = S.cur.s[i][j], n = (WK[S.cur.w] || [])[i], L = n && sugS(n, j);
+  const x = S.cur.s[i][j], n = curL()[i], L = n && sugS(n, j);
   L && (String(x.kg).trim() === "" && L.k > 0 && (x.kg = fk(L.k)), String(x.r).trim() === "" && L.r > 0 && (x.r = String(L.r)));
 }
 function prToast(n, k, prev) {
@@ -6049,11 +6089,11 @@ function pltInlH(i, n) {
   return pltOn(n) ? `<div class="plin" id="plin${i}"><button class="plio" data-a="plt" data-v="${i}" aria-label="Régler la barre et les disques">${pltInlB(i, n)}</button><button class="plix" data-a="pltx" data-v="${i}" aria-label="Masquer la barre pour cet exercice">${XI}</button></div>` : "";
 }
 function pltInl(i) {
-  const n = S.cur && (WK[S.cur.w] || [])[i], o = document.querySelector("#plin" + i + " .plio");
+  const n = curL()[i], o = document.querySelector("#plin" + i + " .plio");
   o && n && pltOn(n) && (o.innerHTML = pltInlB(i, n));
 }
 function pltOpen(i) {
-  const n = (WK[S.cur.w] || [])[i];
+  const n = curL()[i];
   if (!n) return;
   const xs = S.cur.s[i] || [], f = xs.find((x) => String(x.kg).trim() !== ""), g = sugS(n, 0), kg = f ? parseFloat(String(f.kg).replace(",", ".")) || 0 : g && g.k || 60, pb = S.pltb && S.pltb[n];
   const j0 = PLA[i] != null ? PLA[i] : 0, xj = xs[j0], kj = xj && String(xj.kg).trim() !== "" ? parseFloat(String(xj.kg).replace(",", ".")) || 0 : 0;
