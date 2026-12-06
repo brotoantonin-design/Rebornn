@@ -397,7 +397,7 @@ body.tourOn .tabs{z-index:70;pointer-events:none}.tabs button.tg{animation:tgp 1
 input,textarea,select{font-size:max(16px,calc(16px / var(--z,1)))!important}
 .rdr{padding-bottom:16px}
 .rds{width:100%;height:auto;display:block;margin:2px auto 0;overflow:visible}
-.rds .rr{fill:none;stroke:var(--mu);stroke-opacity:.28;stroke-width:1;stroke-dasharray:2 5}
+.rds .rr{fill:none;stroke:var(--mu);stroke-opacity:.28;stroke-width:1;stroke-dasharray:2 5}.rds .ravg{stroke:var(--ac2);stroke-opacity:.75;stroke-width:1.4;stroke-dasharray:5 4}.rds .ravt{font:700 9px Urbanist,system-ui,sans-serif;fill:var(--ac2);opacity:.85;letter-spacing:.04em}.rdl .rdpc{font-size:11px;font-weight:700;margin-top:1px}.rdpc.rpu{color:#3DD19C}.rdpc.rpd{color:#FF8A8A}
 .rds .ra{stroke:var(--mu);stroke-opacity:.32;stroke-width:1}
 .rds .rp{fill:url(#rgf);stroke:var(--ac2);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(var(--acr),.85))}
 .rds .rp.rz{stroke-dasharray:3 4;filter:none;opacity:.7}
@@ -4509,15 +4509,50 @@ addEventListener("resize", () => {
 document.addEventListener("keydown", (e) => {
   e.key == "Escape" && M2Z && m2FsClose();
 });
+let RDN = null, RDNB = 0;
+const rdGrp = (q0) => {
+  const g = ["Fessiers", "Quadriceps", "Ischio-jambiers"].includes(q0[2]) ? q0[2] : q0[1];
+  return g in RDC ? g : null;
+};
+function rdNorm() {
+  const key = Math.round(S.weight || 70) + "|" + (S.g || "");
+  if (!RDN)
+    try {
+      RDN = JSON.parse(localStorage.getItem("evo_rdn") || "null");
+    } catch {
+    }
+  const ok = RDN && RDN.k == key && RDN.d;
+  if ((!ok || Date.now() - RDN.t > 432e5) && !RDNB && navigator.onLine !== !1) {
+    RDNB = 1;
+    const gm = {};
+    EX.forEach((q) => {
+      const g = rdGrp(q);
+      g && (gm[q[0]] = g);
+    }), sbF("/rest/v1/rpc/evo_strength_norms", { m: "POST", b: { w: S.weight || 70, sx: S.g || "", gm } }, CL && !CL.lost ? 1 : 0).then((d) => {
+      RDN = { k: key, t: Date.now(), d: d && typeof d == "object" && !Array.isArray(d) ? d : {} }, RDNB = 0;
+      try {
+        localStorage.setItem("evo_rdn", JSON.stringify(RDN));
+      } catch {
+      }
+      const c = document.querySelector(".card.rdr");
+      c && !RGO && (c.outerHTML = radarH());
+    }).catch(() => {
+      RDNB = 2;
+    });
+  }
+  return ok ? RDN.d : {};
+}
 function radarH() {
   const bw = S.weight || 70, best = {}, hid = (S.rg || []).filter((g) => RDG.includes(g)), ORD = ordR(), G = ORD.filter((g) => !hid.includes(g)), EN2 = { Pectoraux: "Chest", Épaules: "Shoulders", Biceps: "Biceps", Triceps: "Triceps", Abdos: "Abs", Fessiers: "Glutes", Quadriceps: "Quads", "Ischio-jambiers": "Hamstrings", Dos: "Back" };
-  S.hist.forEach((x) => (x.ex || []).forEach((e) => {
-    const q0 = EX.find((q) => q[0] == e.n) || [], g = ["Fessiers", "Quadriceps", "Ischio-jambiers"].includes(q0[2]) ? q0[2] : q0[1];
-    if (!g || !(g in RDC) || !(e.k > 0)) return;
+  const one = (e) => {
+    const q0 = EX.find((q) => q[0] == e.n) || [], g = rdGrp(q0);
+    if (!g || !(e.k > 0)) return;
     const m = e.k * (1 + Math.min(Math.max(e.r || 1, 1), 20) / 30);
     (!best[g] || m > best[g].m) && (best[g] = { m, k: e.k, r: e.r, n: e.n });
-  }));
-  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, rr = G.map((g) => best[g] ? best[g].m / (bw * RDC[g]) : 0), rmx = Math.max(...rr) || 1, sc = rr.map((v) => v ? Math.max(0.06, v / rmx) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.25, 0.5, 0.75, 1].map((f) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr"/>`).join(""), axes = G.map((g, i) => {
+  };
+  S.hist.forEach((x) => (x.ex || []).forEach(one)), Object.entries(S.pr1 || {}).forEach(([n, l]) => (l || []).forEach((p) => one({ n, k: +p.k, r: 1 })));
+  const NR = rdNorm(), fx = S.g == "F" ? 0.65 : 1, ref = (g) => NR[g] && NR[g].n >= 3 ? NR[g].a : RDC[g] * fx, src = (g) => NR[g] && NR[g].n >= 3 ? NR[g].n : 0, pct = (g) => Math.round((best[g].m / bw / ref(g) - 1) * 100), nU = Math.max(0, ...G.map(src));
+  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, rr = G.map((g) => best[g] ? best[g].m / bw / ref(g) : 0), sc = rr.map((v) => v ? Math.min(1, Math.max(0.06, v / 2)) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.25, 0.5, 0.75, 1].map((f) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr${f == 0.5 ? " ravg" : ""}"/>`).join("") + `<text x="${CX + 3}" y="${CY - R2 * 0.5 - 4}" class="ravt">moyenne</text>`, axes = G.map((g, i) => {
     const [x, y] = P(i, 1.08);
     return `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="ra"/>`;
   }).join(""), labs = G.map((g, i) => {
@@ -4528,13 +4563,13 @@ function radarH() {
     return best[G[i]] ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" class="rd"/>` : "";
   }).join(""), an = RDA ? "" : " an";
   RDA = 1;
-  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? nf(best[g].k) + " kg" : "–"}</b></div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
+  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? nf(best[g].k) + " kg" : "–"}</b>${best[g] ? `<span class="rdpc ${pct(g) >= 0 ? "rpu" : "rpd"}">${pct(g) > 0 ? "+" : pct(g) < 0 ? "−" : "±"}${Math.abs(pct(g))} %${src(g) ? "" : "*"}</span>` : ""}</div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
   RGN = 0;
   const chips = `<div class="rdd"><button class="rdb" data-a="rgm" aria-haspopup="true" aria-expanded="${RGO ? "true" : "false"}"><span>Groupes musculaires · ${G.length}/${RDG.length}</span><span class="rch${RGO ? " up" : ""}">⌄</span></button>${RGO ? `<div class="rdp2${pn}" role="group" aria-label="Groupes affichés"><p class="rdh">Coche pour afficher, utilise les flèches pour placer chaque groupe. Le premier est tout à gauche, puis dans le sens des aiguilles d’une montre.</p>${ORD.map((g, k) => {
     const on = !hid.includes(g), lk = on && G.length <= 3, nm = g;
     return `<div class="rdo${on ? " on" : ""}"><button class="rdk" data-a="rgt" data-v="${g}" role="checkbox" aria-checked="${on}"${lk ? ' aria-disabled="true" style="opacity:.5"' : ""}><span class="rck">${on ? "✓" : ""}</span><span>${nm}</span></button><button class="rmv" data-a="rmv" data-v="${g}|-1" aria-label="Monter ${nm}"${k == 0 ? " disabled" : ""}>↑</button><button class="rmv" data-a="rmv" data-v="${g}|1" aria-label="Descendre ${nm}"${k == ORD.length - 1 ? " disabled" : ""}>↓</button></div>`;
   }).join("")}<button class="rrs" data-a="rrs"${S.ro ? "" : " disabled"}>Réinitialiser l’ordre</button></div>` : ""}</div>`;
-  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Ton groupe le plus fort touche le bord, les autres sont placés par rapport à lui. Une branche courte = un groupe en retard. Les charges sont comparées à ton poids de corps et à ce que chaque muscle peut soulever.</p></div>`;
+  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Chaque branche compare ta meilleure charge, ramenée à ton poids de corps, à la moyenne des ${S.g == "F" ? "femmes" : "hommes"} de ${Math.round(bw) - 5} à ${Math.round(bw) + 5} kg sur Evo. Le cercle « moyenne » = 0 %, le bord = deux fois la moyenne.${has && G.some((g) => best[g] && !src(g)) ? " * Pas encore assez d’utilisateurs de ton poids pour ce groupe : comparaison à un repère standard en attendant." : ""}${nU ? ` Jusqu’à ${nU} utilisateur${nU > 1 ? "s" : ""} comparé${nU > 1 ? "s" : ""} par groupe.` : ""}</p></div>`;
 }
 function dataH() {
   const wh = S.wh || [], kg = S.weight || 70, hm = (S.height || 170) / 100, hd = (t, k, e) => `<div class="row dh"><span>${t}</span><button class="eye sm2" data-a="${k}" aria-label="${e}">${EDI}</button></div>`, R2 = S.wr == null ? 30 : S.wr, [ch0, dp, wq] = curveH(wh, R2, S.wp, "wp", "wg", { "Prise de masse": 1, Sèche: -1, "Perte de poids": -1 }[ngl()] || 0), ch = ch0 || '<p class="mu" style="margin:18px 0 6px;text-align:center">Enregistre ton poids avec le crayon pour voir ta courbe.</p>', poids = `<div class="card dc">${hd("Poids", "wed", "Modifier mon poids")}<div class="dv"><div><b>${nf(kg)}</b><span class="mu">kg</span></div>${dp}</div>${rgH(R2, "wr")}${ch}${ptH("w", wq)}${S.we ? `<div class="ed"><input id="wd" type="date" value="${dkey()}" max="${dkey()}" aria-label="Date de la pesée" style="max-width:150px"><input id="wk" inputmode="decimal" placeholder="${nf(kg)}" aria-label="Poids en kilos"><button class="b p" data-a="wsave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : ""}</div>`, bf = S.bf, mm = S.mm, has = bf != null || mm != null, C = 2 * Math.PI * 40, seg = (v, off, c) => v > 0 ? `<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${v / 100 * C} ${C}" stroke-dashoffset="${-off / 100 * C}" transform="rotate(-90 50 50)"/>` : "", donut = `<svg viewBox="0 0 100 100" class="dn" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--card2)" stroke-width="12"/>${seg(bf || 0, 0, "#F5A524")}${seg(mm || 0, bf || 0, "var(--ac)")}</svg>`, comp = `<div class="card dc">${hd("Composition corporelle", "ced", "Modifier ma composition corporelle")}<div class="dv"><div class="lg"><div><i style="background:#F5A524"></i>Masse grasse<b>${bf != null ? nf(bf) + "%" : "–"}</b></div><div><i style="background:var(--ac)"></i>Masse musculaire<b>${mm != null ? nf(mm) + "%" : "–"}</b></div></div>${donut}</div>${S.ce ? `<div class="ed"><input id="cf" inputmode="decimal" placeholder="Gras %" value="${bf != null ? bf : ""}" aria-label="Masse grasse en pourcentage"><input id="cm" inputmode="decimal" placeholder="Muscle %" value="${mm != null ? mm : ""}" aria-label="Masse musculaire en pourcentage"><button class="b p" data-a="csave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : has ? "" : '<p class="mu" style="margin:10px 0 0;font-size:12px">Touche le crayon pour renseigner tes pourcentages.</p>'}</div>`;
