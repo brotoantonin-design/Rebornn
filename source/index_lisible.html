@@ -656,7 +656,7 @@ body.m2fsOn{overflow:hidden}
 .pls{text-align:center;margin:0 0 6px;font-size:14px}.plw{text-align:center;color:#ffb84d;font-size:13px;margin:8px 0}
 .plbr .chip,.pled .chip{margin:0 6px 6px 0}.plbc{display:inline-flex;align-items:center;gap:6px}
 .plbc input{width:52px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--tx);font:inherit;font-size:13px;padding:2px 6px}
-.avc{text-align:center}.avn{display:flex;justify-content:center;gap:6px}
+.avc{text-align:center}.avn{display:flex;justify-content:center;gap:6px}.avs{display:flex;justify-content:center;gap:6px;margin-top:4px}.avs button{width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.avs svg{width:40px;height:40px;fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s}.avs button.on svg{fill:#F2B50F;stroke:#F2B50F;filter:drop-shadow(0 2px 6px rgba(242,181,15,.35))}.avs button.pop svg{animation:avpop .35s cubic-bezier(.3,1.6,.5,1)}.avs button:active svg{transform:scale(.9)}@keyframes avpop{0%{transform:scale(.6)}100%{transform:scale(1)}}.avlb{text-align:center;margin:6px 0 0;font-weight:700;font-size:14px;color:var(--ac2);min-height:20px}@media (prefers-reduced-motion:reduce){.avs button.pop svg{animation:none}}
 .avn button{width:48px;height:48px;border-radius:14px;background:var(--card2);font-size:24px;padding:0;filter:grayscale(.6);transition:transform .15s}
 .avn button.on{background:var(--acdd);filter:none;transform:scale(1.1);box-shadow:0 0 0 2px var(--ac)}
 .avc textarea{width:100%;text-align:left}.avok svg{width:90px;height:90px;display:block;margin:0 auto}.avok b{font-size:20px}
@@ -6505,7 +6505,7 @@ function avOpen() {
     const q = e.target.closest("[data-q],[data-v2]");
     if (e.target == o || q && q.dataset.q == "x") return qrClose();
     if (!q) return;
-    q.dataset.q == "n" ? AVS.n = +q.dataset.v2 : q.dataset.q == "t" ? AVS.t = q.dataset.v2 : q.dataset.q == "go" && avSend(), q.dataset.q != "go" && avR();
+    q.dataset.q == "n" ? (AVS.n = +q.dataset.v2, AVS.pop = 1) : q.dataset.q == "t" ? AVS.t = q.dataset.v2 : q.dataset.q == "go" && avSend(), q.dataset.q != "go" && avR();
   }), o.addEventListener("input", (e) => {
     e.target.id == "avm" && (AVS.m = e.target.value);
   }), document.body.appendChild(o), avR(), requestAnimationFrame(() => o.classList.add("on"));
@@ -6518,7 +6518,8 @@ function avR() {
     return;
   }
   const ta = document.getElementById("avm"), had = ta && document.activeElement == ta;
-  o.innerHTML = `<div class="avn">${AVE.map((e, k) => `<button class="${AVS.n == k + 1 ? "on" : ""}" data-q="n" data-v2="${k + 1}" aria-label="Note ${k + 1} sur 5" aria-pressed="${AVS.n == k + 1}">${e}</button>`).join("")}</div><div class="chr" style="justify-content:center;margin:12px 0">${["Avis", "Bug", "Idée"].map((t) => `<button class="chip${AVS.t == t ? " on" : ""}" data-q="t" data-v2="${t}" aria-pressed="${AVS.t == t}">${t}</button>`).join("")}</div><textarea id="avm" class="cmt" rows="4" maxlength="1500" placeholder="${AVS.t == "Bug" ? "Qu’est-ce qui s’est passé ? Sur quel écran ?" : "Dis-moi tout…"}" aria-label="Ton message">${esc(AVS.m)}</textarea>${AVS.st == "err" ? '<p class="plw">Envoi impossible. Vérifie ta connexion et réessaie.</p>' : AVS.st == "need" ? '<p class="plw">Mets une note ou écris un petit message.</p>' : ""}<button class="b p" data-q="go" style="width:100%;margin-top:10px"${AVS.st == "busy" ? " disabled" : ""}>${AVS.st == "busy" ? "Envoi…" : "Envoyer"}</button>`;
+  o.innerHTML = `<div class="avs" role="radiogroup" aria-label="Ta note sur 5">${[1, 2, 3, 4, 5].map((k) => `<button class="${AVS.n >= k ? "on" : ""}${AVS.n == k && AVS.pop ? " pop" : ""}" data-q="n" data-v2="${k}" role="radio" aria-label="${k} étoile${k > 1 ? "s" : ""} sur 5" aria-checked="${AVS.n == k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z"/></svg></button>`).join("")}</div><p class="avlb" aria-live="polite">${AVS.n ? ["Décevant", "Bof", "Correct", "Très bien", "Génial !"][AVS.n - 1] : "Touche une étoile"}</p><div class="chr" style="justify-content:center;margin:12px 0">${["Avis", "Bug", "Idée"].map((t) => `<button class="chip${AVS.t == t ? " on" : ""}" data-q="t" data-v2="${t}" aria-pressed="${AVS.t == t}">${t}</button>`).join("")}</div><textarea id="avm" class="cmt" rows="4" maxlength="1500" placeholder="${AVS.t == "Bug" ? "Qu’est-ce qui s’est passé ? Sur quel écran ?" : "Dis-moi tout…"}" aria-label="Ton message">${esc(AVS.m)}</textarea>${AVS.st == "err" ? '<p class="plw">Envoi impossible. Vérifie ta connexion et réessaie.</p>' : AVS.st == "need" ? '<p class="plw">Mets une note ou écris un petit message.</p>' : ""}<button class="b p" data-q="go" style="width:100%;margin-top:10px"${AVS.st == "busy" ? " disabled" : ""}>${AVS.st == "busy" ? "Envoi…" : "Envoyer"}</button>`;
+  AVS.pop = 0;
   if (had) {
     const n = document.getElementById("avm");
     n && (n.focus(), n.setSelectionRange(n.value.length, n.value.length));
