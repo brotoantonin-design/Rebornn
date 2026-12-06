@@ -397,7 +397,7 @@ body.tourOn .tabs{z-index:70;pointer-events:none}.tabs button.tg{animation:tgp 1
 input,textarea,select{font-size:max(16px,calc(16px / var(--z,1)))!important}
 .rdr{padding-bottom:16px}
 .rds{width:100%;height:auto;display:block;margin:2px auto 0;overflow:visible}
-.rds .rr{fill:none;stroke:var(--mu);stroke-opacity:.28;stroke-width:1;stroke-dasharray:2 5}.rds .ravg{stroke:var(--ac2);stroke-opacity:.75;stroke-width:1.4;stroke-dasharray:5 4}.rds .ravt{font:700 9px Urbanist,system-ui,sans-serif;fill:var(--ac2);opacity:.85;letter-spacing:.04em}.rdl .rdpc{font-size:11px;font-weight:700;margin-top:1px}.rdpc.rpu{color:#3DD19C}.rdpc.rpd{color:#FF8A8A}
+.rds .rr{fill:none;stroke:var(--mu);stroke-opacity:.28;stroke-width:1;stroke-dasharray:2 5}.rds .ravg{stroke:var(--ac2);stroke-opacity:.75;stroke-width:1.4;stroke-dasharray:5 4}.rds .ravt{font:700 7.5px Urbanist,system-ui,sans-serif;fill:var(--mu);opacity:.7}.pri{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.pric{font-size:18px;line-height:1.2;flex:none}.pri>div>b{display:block;font-size:14px;margin-bottom:2px}.pri .mu{font-size:13px}.prg{display:block;margin-top:6px}.prg:first-of-type{margin-top:0}.prc{display:block;font-size:12.5px;margin-top:3px;color:var(--ac2)}.rdl .rdpc{font-size:11px;font-weight:700;margin-top:1px}.rdpc.rpu{color:#3DD19C}.rdpc.rpd{color:#FF8A8A}
 .rds .ra{stroke:var(--mu);stroke-opacity:.32;stroke-width:1}
 .rds .rp{fill:url(#rgf);stroke:var(--ac2);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(var(--acr),.85))}
 .rds .rp.rz{stroke-dasharray:3 4;filter:none;opacity:.7}
@@ -3764,7 +3764,7 @@ function home() {
     return `<div class="card"><div class="row"><div${S.rn == w ? ' style="flex:1;min-width:0"' : ""}>${S.rn == w ? `<input class="rn" value="${esc(w)}" maxlength="30" aria-label="Nouveau nom du programme" data-rn="1">${S.rnerr ? `<span role="alert" style="display:block;color:#ff8a8a;font-size:13px;margin-top:4px">${S.rnerr}</span>` : ""}` : `<h3 class="rt" data-ren="${esc(w)}" tabindex="0" title="Double-clique pour renommer">${esc(w)}</h3>`}<span class="mu">${WK[w].length} exercice${WK[w].length > 1 ? "s" : ""} · ${dur(WK[w].length)} · ${[...new Set(WK[w].map(M))].join(", ")}</span>${S.cur && S.cur.w == w ? `<span style="display:block;color:var(--ac2);font-size:13px;font-weight:700;margin-top:4px">● En cours · ${exTxt()}</span>` : ""}</div><span style="display:flex;gap:8px;align-items:center"><button class="plus" data-a="edit" data-v="${esc(w)}" aria-label="Modifier le programme ${esc(w)}">+</button><button class="sm" data-a="start" data-v="${esc(w)}">${S.cur && S.cur.w == w ? "Reprendre" : "Commencer"}</button></span></div>` + (cu ? S.dc == w ? `<div style="margin-top:14px"><p class="mu" style="margin:0 0 10px">Supprimer ce programme ?</p><div class="bar" style="padding:0;margin:0"><button class="b g" style="height:44px" data-a="nodc">Annuler</button><button class="b p" style="height:44px" data-a="deldc" data-v="${esc(w)}">Supprimer</button></div></div>` : `<button class="add" style="height:36px" data-a="dc" data-v="${esc(w)}">Supprimer ce programme</button>` : "") + "</div>";
   }).join("") + `<button class="add" style="height:52px;border-color:var(--ac);color:var(--ac2)" data-a="newprog">+ Créer mon programme</button><button class="b g fsb" style="width:100%;margin-top:10px" data-a="pscan" ${_ps.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_ps.st == "busy" ? "Lecture en cours…" : "Importer un programme en photo"}</span></button><input type="file" id="pimg" accept="image/*" hidden>${_ps.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Photo d’une feuille, d’un carnet ou d’une capture d’écran : les exercices sont ajoutés pour toi.</p>'}${psH()}<button class="libh" data-a="lib" aria-expanded="${S.lo ? "true" : "false"}"><span><b>Bibliothèque d’exercices</b><span class="mu">${libCount()} exercices · ${EX.length} variantes</span></span><span class="chev">›</span></button>` + (S.lo ? `<div class="libb"><input id="lbq" type="search" autocomplete="off" placeholder="Rechercher un exercice…" aria-label="Rechercher un exercice">${chipsH(S.f, S.f2, "f", "f2")}<div class="libl${S.f == "Tous" ? " all" : ""}" id="lbl">${libL("")}</div></div>` : "") + ptPh("m2", "m2ph", "", m2H())), S.tab == "suivi") {
     const v = S.hist.reduce((a, x) => a + x.vol, 0);
-    h = `<h2>Suivi</h2><p class="mu">Ta progression séance après séance.</p>${dmOn() ? `<div class="dmb"><span><b>Données de test affichées</b>${DEMO.h.length} séance${DEMO.h.length > 1 ? "s" : ""} · ${DEMO.w.length} pesée${DEMO.w.length > 1 ? "s" : ""}, non sauvegardées</span><button class="crp" data-a="dmx">Effacer</button></div>` : ""}<div class="st"><div><b>${S.hist.length}</b>séances</div><div><b>${fr(v)}</b>kg soulevés</div></div>` + calH() + dataH() + prH() + histH() + radarH();
+    h = `<h2>Suivi</h2><p class="mu">Ta progression séance après séance.</p>${dmOn() ? `<div class="dmb"><span><b>Données de test affichées</b>${DEMO.h.length} séance${DEMO.h.length > 1 ? "s" : ""} · ${DEMO.w.length} pesée${DEMO.w.length > 1 ? "s" : ""}, non sauvegardées</span><button class="crp" data-a="dmx">Effacer</button></div>` : ""}<div class="st"><div><b>${S.hist.length}</b>séances</div><div><b>${fr(v)}</b>kg soulevés</div></div>` + calH() + dataH() + prH() + histH() + radarH() + prioH();
   }
   if (S.tab == "nutri") {
     const t = target(), e = eaten(), og = ngl();
@@ -4509,59 +4509,62 @@ addEventListener("resize", () => {
 document.addEventListener("keydown", (e) => {
   e.key == "Escape" && M2Z && m2FsClose();
 });
-let RDN = null, RDNB = 0;
+// Repères de force (pratiquants de musculation). Valeur = 1RM estimé ÷ poids de corps pour un homme
+// « intermédiaire » de 80 kg. [f, R] = exercice au poids du corps : f = part du corps soulevée, R = répétitions du niveau intermédiaire.
+// Les charges aux haltères sont par main. null = non mesurable (gainage, exercices au temps).
+const STD = { "Développé couché": 1.15, "Écartés poulie": 0.45, "Pec deck": 0.95, "Développé couché haltères": 0.45, Pompes: [0.64, 35], "Chest press machine": 1.1, "Écartés couché haltères": 0.22, "Développé incliné haltères": 0.42, "Développé incliné à la Smith": 0.95, "Écartés inclinés": 0.2, "Pompes déclinées": [0.7, 30], "Développé incliné barre": 1, "Écartés poulie basse": 0.3, "Développé décliné": 1.2, "Dips pectoraux": [0.95, 20], Tractions: [1, 12], "Tirage vertical": 0.95, "Pull over": 0.35, "Tirage horizontal prise serrée": 1, "Tractions supination": [1, 13], "Tractions prise neutre": [1, 13], "Tirage vertical prise serrée": 0.95, "Rowing barre": 1, "Rowing haltère": 0.5, "Tirage horizontal prise large": 0.95, "Rowing T-bar": 1, "Rowing assis machine": 1, Shrugs: 1.5, "Shrugs haltères": 0.65, "Extensions lombaires": [0.5, 25], "Soulevé de terre": 1.85, "Good morning": 0.8, Superman: null, "Développé militaire": 0.72, "Élévations frontales": 0.2, "Développé haltères assis": 0.32, "Développé Arnold": 0.28, "Développé militaire machine": 0.75, "Élévations frontales disque": 0.25, "Élévations latérales": 0.16, "Élévations latérales poulie": 0.1, "Rowing menton": 0.65, "Face pull": 0.45, "Oiseau haltères": 0.15, "Pec fly inversé": 0.6, "Oiseau poulie": 0.1, "Curl haltères": 0.24, "Curl barre": 0.55, "Curl barre EZ": 0.55, "Curl poulie": 0.55, "Curl incliné": 0.2, "Curl pupitre": 0.45, "Curl concentré": 0.2, "Curl araignée": 0.4, "Curl marteau": 0.26, "Curl marteau à la poulie": 0.5, "Extensions triceps poulie": 0.6, "Kickback haltère": 0.14, "Pompes diamant": [0.64, 25], "Extension triceps corde": 0.5, "Extension triceps unilatérale poulie": 0.25, "Barre au front": 0.5, "Extension nuque haltère": 0.38, "Extension nuque poulie": 0.5, "Dips sur banc": [0.55, 30], "Développé couché prise serrée": 1, "Dips triceps": [0.95, 20], Squat: 1.5, "Presse à cuisses": 3, "Leg extension": 1, "Pendulum squat": 1.6, "Front squat": 1.2, "Goblet squat": 0.5, "Hack squat": 1.7, "Fente bulgare": 0.35, "Soulevé de terre roumain": 1.4, "Leg curl allongé": 0.6, "Leg curl assis": 0.75, Fentes: 0.35, "Hip thrust": 1.8, "Kettlebell swing": 0.4, "Fentes arrière": 0.35, "Fentes marchées": 0.35, "Step-up": 0.3, "Kickback fessiers poulie": 0.25, "Machine abducteurs": 1, Crunch: [0.35, 40], "Crunch poulie": 0.75, "Dragon flag": [0.6, 6], "Relevé de jambes": [0.3, 25], "Relevé de jambes suspendu": [0.4, 15], "Crunch inversé": [0.3, 25], "Rotation russe": 0.15, "Gainage latéral": null, "Crunch vélo": [0.3, 40], "Woodchopper poulie": 0.35, Gainage: null, "Roue abdominale": [0.5, 15], "Mountain climbers": null, "Dead bug": null },
+  STDR = [[/couché.*haltère|haltère.*couché/i, 0.45], [/incliné.*haltère/i, 0.42], [/développé couché|bench/i, 1.15], [/développé incliné/i, 1], [/écarté/i, 0.3], [/traction/i, [1, 12]], [/pompe/i, [0.64, 35]], [/dips/i, [0.95, 20]], [/tirage/i, 0.95], [/rowing.*haltère/i, 0.5], [/rowing/i, 1], [/soulevé de terre roumain|jambes tendues/i, 1.4], [/soulevé de terre/i, 1.85], [/développé.*haltère/i, 0.32], [/développé militaire|développé épaules/i, 0.72], [/élévation/i, 0.16], [/oiseau/i, 0.15], [/curl.*(haltère|marteau|incliné|concentré)/i, 0.24], [/leg curl/i, 0.65], [/curl/i, 0.5], [/extension.*(haltère|kickback)/i, 0.2], [/extension.*triceps|barre au front/i, 0.5], [/front squat/i, 1.2], [/squat/i, 1.5], [/presse/i, 3], [/fente/i, 0.35], [/hip thrust|pont fessier/i, 1.8], [/gainage|planche|superman|dead bug|mountain/i, null]],
+  LVM = [0.49, 0.72, 1, 1.33, 1.7], LVN = ["Débutant", "Initié", "Intermédiaire", "Avancé", "Élite"], LVS = ["Déb.", "Init.", "Inter.", "Av.", "Élite"], LVC = ["#9A96B5", "#5C9BFF", "#3DD19C", "#A08BFF", "#F2B50F"],
+  RDUP = ["Pectoraux", "Dos", "Épaules", "Biceps", "Triceps", "Abdos"],
+  RDCO = { Pectoraux: "Ajoute un développé lourd (couché ou incliné) en début de séance : 3–4 séries de 6 à 10.", Dos: "Ajoute des tractions ou du rowing : 3–4 séries, 2 fois par semaine.", Épaules: "Ajoute un développé militaire et des élévations latérales, 2 fois par semaine.", Biceps: "Ajoute 3 séries de curl à la fin de ta séance de dos.", Triceps: "Ajoute 3 séries de barre au front ou d’extensions poulie après tes développés.", Abdos: "Ajoute 2 exercices d’abdos chargés (crunch poulie, relevés de jambes) par semaine.", Fessiers: "Ajoute du hip thrust ou des fentes : 3–4 séries, 2 fois par semaine.", Quadriceps: "Ajoute un squat, une presse ou un hack squat en début de séance jambes.", "Ischio-jambiers": "Ajoute un soulevé de terre roumain ou du leg curl : 3–4 séries par séance jambes." };
 const rdGrp = (q0) => {
   const g = ["Fessiers", "Quadriceps", "Ischio-jambiers"].includes(q0[2]) ? q0[2] : q0[1];
   return g in RDC ? g : null;
 };
-function rdNorm(mine) {
-  const key = Math.round(S.weight || 70) + "|" + (S.g || "") + "|" + JSON.stringify(mine);
-  if (!RDN)
-    try {
-      RDN = JSON.parse(localStorage.getItem("evo_rdn") || "null");
-    } catch {
-    }
-  const ok = RDN && RDN.k == key && RDN.d;
-  if (Object.keys(mine).length && (!ok || Date.now() - RDN.t > 432e5) && !RDNB && navigator.onLine !== !1) {
-    RDNB = 1, sbF("/rest/v1/rpc/evo_strength_rank", { m: "POST", b: { w: S.weight || 70, sx: S.g || "", mine } }, CL && !CL.lost ? 1 : 0).then((d) => {
-      RDN = { k: key, t: Date.now(), d: d && typeof d == "object" && !Array.isArray(d) ? d : {} }, RDNB = 0;
-      try {
-        localStorage.setItem("evo_rdn", JSON.stringify(RDN));
-      } catch {
-      }
-      const c = document.querySelector(".card.rdr");
-      c && !RGO && (c.outerHTML = radarH());
-    }).catch(() => {
-      RDNB = 2;
-    });
-  }
-  return ok ? RDN.d : RDN && RDN.d && RDN.k.split("|").slice(0, 2).join("|") == key.split("|").slice(0, 2).join("|") ? RDN.d : {};
+function stdOf(n) {
+  if (n in STD) return STD[n];
+  const r = STDR.find((x) => x[0].test(n));
+  return r ? r[1] : void 0;
 }
-const rdPhi = (z) => {
-  const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
-  return 0.5 * (1 + (z < 0 ? -y : y));
-};
+// Niveau continu : 1 = Débutant … 5 = Élite (0 à 1 en dessous de Débutant).
+function strLv() {
+  const bw = S.weight || 70, F = S.g == "F", t0 = Date.now() - 182.5 * 864e5, exb = {}, grp = {};
+  const one = (n, k, r) => {
+    const q0 = EX.find((q) => q[0] == n) || [], g = rdGrp(q0), sd = g ? stdOf(n) : null;
+    if (!g || sd == null || !(r > 0) || k < 0) return;
+    const bwx = Array.isArray(sd), L = bwx ? sd[0] * bw + k : k;
+    if (!(L > 0)) return;
+    const m = L * (1 + Math.min(r, bwx ? 30 : 12) / 30);
+    if (m > 4.5 * bw) return;
+    const base = bwx ? sd[0] * (1 + Math.min(sd[1], 30) / 30) : sd, ref = base * (F ? RDUP.includes(g) ? 0.62 : 0.78 : 1) * Math.pow((F ? 65 : 80) / bw, 0.33) * bw, x = m / ref;
+    let lv = x < LVM[0] ? x / LVM[0] : 5;
+    for (let i = 0; i < 4; i++) x >= LVM[i] && x < LVM[i + 1] && (lv = i + 1 + (x - LVM[i]) / (LVM[i + 1] - LVM[i]));
+    (!exb[n] || lv > exb[n].lv) && (exb[n] = { n, g, lv, k: k || 0, r, bwx });
+  };
+  S.hist.forEach((h) => {
+    if (h.t && h.t < t0) return;
+    const seen = new Set();
+    (h.det || []).forEach((d) => (seen.add(d.n), (d.s || []).forEach((x) => one(d.n, +x.k || 0, +x.r || 0)))), (h.ex || []).forEach((e) => seen.has(e.n) || one(e.n, +e.k || 0, +e.r || 1));
+  }), Object.entries(S.pr1 || {}).forEach(([n, l]) => (l || []).forEach((p) => (!p.t || p.t >= t0) && one(n, +p.k, 1)));
+  return Object.values(exb).forEach((o) => {
+    (!grp[o.g] || o.lv > grp[o.g].lv) && (grp[o.g] = o);
+  }), grp;
+}
+const lvI = (lv) => Math.max(0, Math.min(4, Math.floor(lv + 1e-9) - 1)), lvTxt = (lv) => LVN[lvI(lv)], lvCol = (lv) => LVC[lvI(lv)];
+function prioH() {
+  const B = strLv(), gs = RDG.filter((g) => B[g]);
+  if (gs.length < 2) return "";
+  const avg = gs.reduce((a, g) => a + B[g].lv, 0) / gs.length, srt = [...gs].sort((a, b) => B[b].lv - B[a].lv), fort = srt.filter((g) => B[g].lv >= avg + 0.25).slice(0, 2), faib = srt.reverse().filter((g) => B[g].lv <= avg - 0.4).slice(0, 2), non = RDG.filter((g) => !B[g]), PR = [["Pectoraux", "Dos"], ["Quadriceps", "Ischio-jambiers"], ["Biceps", "Triceps"]], ds = PR.filter(([a, b]) => B[a] && B[b] && Math.abs(B[a].lv - B[b].lv) >= 1).map(([a, b]) => B[a].lv < B[b].lv ? [a, b] : [b, a]), nm = (g) => RDS[g] || g, row = (ic, t, body) => `<div class="pri"><span class="pric">${ic}</span><div><b>${t}</b>${body}</div></div>`;
+  let h = "";
+  fort.length && (h += row("💪", "Points forts", `<span class="mu">${fort.map((g) => `${nm(g)} (${lvTxt(B[g].lv)})`).join(" · ")}</span>`)), faib.length && (h += row("🎯", "À travailler en priorité", faib.map((g) => `<span class="prg"><b style="color:${lvCol(B[g].lv)}">${nm(g)}</b> <span class="mu">${lvTxt(B[g].lv)}, en retard sur tes autres muscles.</span><span class="prc">${RDCO[g]}</span></span>`).join(""))), ds.length && (h += row("⚖️", "Déséquilibres", ds.map(([a, b]) => `<span class="prg"><span class="mu"><b>${nm(a)}</b> (${lvTxt(B[a].lv)}) en retard sur <b>${nm(b)}</b> (${lvTxt(B[b].lv)}). Un écart trop grand augmente le risque de blessure.</span>${faib.includes(a) ? "" : `<span class="prc">${RDCO[a]}</span>`}</span>`).join(""))), non.length && (h += row("📭", "Pas encore mesurés", `<span class="mu">${non.map(nm).join(", ")} : aucune charge enregistrée ces 6 derniers mois (le gainage et les exercices au temps ne comptent pas).</span>`)), fort.length || faib.length || ds.length || (h = row("✅", "Bien équilibré", '<span class="mu">Tes groupes musculaires sont à un niveau proche. Continue comme ça !</span>') + h);
+  return `<div class="card prc2"><div class="row dh"><span>Tes priorités</span></div>${h}<p class="mu" style="font-size:11px;margin:10px 0 0;opacity:.85">Basé sur tes meilleures performances des 6 derniers mois par groupe musculaire.</p></div>`;
+}
 function radarH() {
   const bw = S.weight || 70, best = {}, hid = (S.rg || []).filter((g) => RDG.includes(g)), ORD = ordR(), G = ORD.filter((g) => !hid.includes(g)), EN2 = { Pectoraux: "Chest", Épaules: "Shoulders", Biceps: "Biceps", Triceps: "Triceps", Abdos: "Abs", Fessiers: "Glutes", Quadriceps: "Quads", "Ischio-jambiers": "Hamstrings", Dos: "Back" };
-  const t0 = Date.now() - 182.5 * 864e5, exb = {}, one = (e, t) => {
-    if (t && t < t0) return;
-    const q0 = EX.find((q) => q[0] == e.n) || [], g = rdGrp(q0);
-    if (!g || !(e.k > 0)) return;
-    const m = e.k * (1 + Math.min(Math.max(e.r || 1, 1), 12) / 30);
-    m <= 4 * bw && (!exb[e.n] || m > exb[e.n].m) && (exb[e.n] = { m, k: e.k, r: e.r, n: e.n, g });
-  };
-  S.hist.forEach((x) => (x.ex || []).forEach((e) => one(e, x.t))), Object.entries(S.pr1 || {}).forEach(([n, l]) => (l || []).forEach((p) => one({ n, k: +p.k, r: 1 }, p.t)));
-  const mine = {}, sco = {};
-  Object.values(exb).forEach((o) => {
-    mine[o.n] = +(o.m / Math.pow(bw, 0.67)).toFixed(4), (!best[o.g] || o.m > best[o.g].m) && (best[o.g] = o);
-  });
-  const NR = rdNorm(mine), fx = S.g == "F" ? 0.65 : 1;
-  Object.keys(best).forEach((g) => {
-    const L = Object.values(exb).filter((o) => o.g == g && NR[o.n] && NR[o.n].n >= 3);
-    sco[g] = L.length ? { p: L.reduce((a, o) => a + NR[o.n].p, 0) / L.length, n: Math.max(...L.map((o) => NR[o.n].n)), b: Math.max(...L.map((o) => NR[o.n].b || 5)) } : { p: 100 * rdPhi(Math.log(Math.max(...Object.values(exb).filter((o) => o.g == g).map((o) => o.m * (/halt[eè]re/i.test(o.n) ? 1.8 : /presse/i.test(o.n) ? 0.55 : 1))) / bw / (RDC[g] * fx)) / 0.35), n: 0, b: 0 };
-  });
-  const src = (g) => sco[g] ? sco[g].n : 0, pct = (g) => Math.round(sco[g].p), nU = Math.max(0, ...G.map(src)), bU = Math.max(0, ...G.map((g) => sco[g] ? sco[g].b : 0));
-  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, sc = G.map((g) => best[g] ? Math.min(1, Math.max(0.06, sco[g].p / 100)) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.25, 0.5, 0.75, 1].map((f) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr${f == 0.5 ? " ravg" : ""}"/>`).join("") + `<text x="${CX + 3}" y="${CY - R2 * 0.5 - 4}" class="ravt">médiane</text>`, axes = G.map((g, i) => {
+  Object.assign(best, strLv());
+  const sco = {};
+  Object.keys(best).forEach((g) => sco[g] = { p: best[g].lv / 5 * 100 });
+  const has = Object.keys(best).some((g) => !hid.includes(g)), CX = 200, CY = 165, R2 = 105, N = G.length, ang = (i) => (180 + i * 360 / N) * Math.PI / 180, sc = G.map((g) => best[g] ? Math.min(1, Math.max(0.06, sco[g].p / 100)) : 0.04), P = (i, f) => [CX + R2 * f * Math.cos(ang(i)), CY + R2 * f * Math.sin(ang(i))], poly = sc.map((f, i) => P(i, f).map((v) => v.toFixed(1)).join(",")).join(" "), rings = [0.2, 0.4, 0.6, 0.8, 1].map((f, i) => `<circle cx="${CX}" cy="${CY}" r="${R2 * f}" class="rr${i == 2 ? " ravg" : ""}"/>`).join(""), axes = G.map((g, i) => {
     const [x, y] = P(i, 1.08);
     return `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="ra"/>`;
   }).join(""), labs = G.map((g, i) => {
@@ -4572,13 +4575,13 @@ function radarH() {
     return best[G[i]] ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" class="rd"/>` : "";
   }).join(""), an = RDA ? "" : " an";
   RDA = 1;
-  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? nf(best[g].k) + " kg" : "–"}</b>${best[g] ? `<span class="rdpc ${pct(g) >= 50 ? "rpu" : "rpd"}">Devant ${pct(g)} %${src(g) ? "" : "*"}</span>` : ""}</div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
+  const svg = `<svg class="rds" viewBox="0 0 400 330" role="img" aria-label="Diagramme des charges par groupe musculaire"><defs><radialGradient id="rgf" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgb(var(--acr));stop-opacity:.1"/><stop offset="1" style="stop-color:rgb(var(--acr));stop-opacity:.5"/></radialGradient></defs>${rings}${axes}<g class="rdg${an}"><polygon points="${poly}" class="rp${has ? "" : " rz"}"/>${dots}</g>${labs}</svg>`, leg = has ? `<div class="rdl">${G.map((g) => `<div><span class="mu">${RDS[g] || g}</span><b>${best[g] ? best[g].bwx && !best[g].k ? best[g].r + " reps" : nf(best[g].k) + " kg" : "–"}</b>${best[g] ? `<span class="rdpc" style="color:${lvCol(best[g].lv)}">${lvTxt(best[g].lv)}</span>` : ""}</div>`).join("")}</div>` : '<p class="mu" style="margin:6px 0 0;text-align:center">Termine une séance en renseignant tes charges pour dessiner ton diagramme.</p>', pn = RGN ? "" : " ni";
   RGN = 0;
   const chips = `<div class="rdd"><button class="rdb" data-a="rgm" aria-haspopup="true" aria-expanded="${RGO ? "true" : "false"}"><span>Groupes musculaires · ${G.length}/${RDG.length}</span><span class="rch${RGO ? " up" : ""}">⌄</span></button>${RGO ? `<div class="rdp2${pn}" role="group" aria-label="Groupes affichés"><p class="rdh">Coche pour afficher, utilise les flèches pour placer chaque groupe. Le premier est tout à gauche, puis dans le sens des aiguilles d’une montre.</p>${ORD.map((g, k) => {
     const on = !hid.includes(g), lk = on && G.length <= 3, nm = g;
     return `<div class="rdo${on ? " on" : ""}"><button class="rdk" data-a="rgt" data-v="${g}" role="checkbox" aria-checked="${on}"${lk ? ' aria-disabled="true" style="opacity:.5"' : ""}><span class="rck">${on ? "✓" : ""}</span><span>${nm}</span></button><button class="rmv" data-a="rmv" data-v="${g}|-1" aria-label="Monter ${nm}"${k == 0 ? " disabled" : ""}>↑</button><button class="rmv" data-a="rmv" data-v="${g}|1" aria-label="Descendre ${nm}"${k == ORD.length - 1 ? " disabled" : ""}>↓</button></div>`;
   }).join("")}<button class="rrs" data-a="rrs"${S.ro ? "" : " disabled"}>Réinitialiser l’ordre</button></div>` : ""}</div>`;
-  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Chaque branche situe tes meilleures charges des 6 derniers mois par rapport aux ${S.g == "F" ? "femmes" : "hommes"} de ton poids sur Evo, exercice par exercice : ton squat face à leur squat, ta presse face à leur presse. « Devant 65 % » = tu soulèves plus que 65 % d’entre eux. Le cercle « médiane » = la moitié des utilisateurs, le bord = devant tout le monde.${bU > 5 ? ` Tranche de poids élargie jusqu’à ± ${bU} kg quand il manque du monde, charges ajustées à l’écart de poids.` : ""}${has && G.some((g) => best[g] && !src(g)) ? " * Pas encore assez d’utilisateurs de ton poids : estimation d’après un repère standard en attendant." : ""} Les exercices au poids du corps sans lest ne sont pas comptés.</p></div>`;
+  return `<div class="card rdr"><div class="row dh"><span>Équilibre musculaire</span></div>${svg}${chips}${leg}<p class="mu rdn">Chaque branche montre ton niveau dans ce groupe : un cercle par niveau, de Débutant à Élite (bord). Le cercle violet = Intermédiaire. Calculé d’après ta meilleure performance des 6 derniers mois. Les niveaux viennent de repères de force publiés pour les pratiquants de musculation, ajustés à ton poids et à ton genre. Ils sont indicatifs, surtout pour les machines dont la résistance varie d’une salle à l’autre.</p></div>`;
 }
 function dataH() {
   const wh = S.wh || [], kg = S.weight || 70, hm = (S.height || 170) / 100, hd = (t, k, e) => `<div class="row dh"><span>${t}</span><button class="eye sm2" data-a="${k}" aria-label="${e}">${EDI}</button></div>`, R2 = S.wr == null ? 30 : S.wr, [ch0, dp, wq] = curveH(wh, R2, S.wp, "wp", "wg", { "Prise de masse": 1, Sèche: -1, "Perte de poids": -1 }[ngl()] || 0), ch = ch0 || '<p class="mu" style="margin:18px 0 6px;text-align:center">Enregistre ton poids avec le crayon pour voir ta courbe.</p>', poids = `<div class="card dc">${hd("Poids", "wed", "Modifier mon poids")}<div class="dv"><div><b>${nf(kg)}</b><span class="mu">kg</span></div>${dp}</div>${rgH(R2, "wr")}${ch}${ptH("w", wq)}${S.we ? `<div class="ed"><input id="wd" type="date" value="${dkey()}" max="${dkey()}" aria-label="Date de la pesée" style="max-width:150px"><input id="wk" inputmode="decimal" placeholder="${nf(kg)}" aria-label="Poids en kilos"><button class="b p" data-a="wsave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : ""}</div>`, bf = S.bf, mm = S.mm, has = bf != null || mm != null, C = 2 * Math.PI * 40, seg = (v, off, c) => v > 0 ? `<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${v / 100 * C} ${C}" stroke-dashoffset="${-off / 100 * C}" transform="rotate(-90 50 50)"/>` : "", donut = `<svg viewBox="0 0 100 100" class="dn" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--card2)" stroke-width="12"/>${seg(bf || 0, 0, "#F5A524")}${seg(mm || 0, bf || 0, "var(--ac)")}</svg>`, comp = `<div class="card dc">${hd("Composition corporelle", "ced", "Modifier ma composition corporelle")}<div class="dv"><div class="lg"><div><i style="background:#F5A524"></i>Masse grasse<b>${bf != null ? nf(bf) + "%" : "–"}</b></div><div><i style="background:var(--ac)"></i>Masse musculaire<b>${mm != null ? nf(mm) + "%" : "–"}</b></div></div>${donut}</div>${S.ce ? `<div class="ed"><input id="cf" inputmode="decimal" placeholder="Gras %" value="${bf != null ? bf : ""}" aria-label="Masse grasse en pourcentage"><input id="cm" inputmode="decimal" placeholder="Muscle %" value="${mm != null ? mm : ""}" aria-label="Masse musculaire en pourcentage"><button class="b p" data-a="csave" style="height:44px;flex:none;padding:0 18px">OK</button></div>` : has ? "" : '<p class="mu" style="margin:10px 0 0;font-size:12px">Touche le crayon pour renseigner tes pourcentages.</p>'}</div>`;
