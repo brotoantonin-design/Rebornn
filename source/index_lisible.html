@@ -692,15 +692,16 @@ body.off #offb{display:block}
 .rrcu input{width:52px;height:40px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;font-size:17px;font-weight:800}
 
 button.prr{width:100%;background:none;color:var(--tx);font:inherit;text-align:left;padding:9px 0}
-.prad{width:100%;margin-top:10px;height:42px}
+.prad{width:100%;margin-top:10px;height:42px;color:#fff;font-size:15px}
 .prbig{text-align:center;font-size:34px;font-weight:800;color:#ffb84d;margin:0 0 8px}
 .prhist{max-height:40vh;overflow:auto}
 .prhr{display:grid;grid-template-columns:1fr auto 52px 28px;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
 .prhr small{color:var(--mu);text-align:right}.prhr small.ok{color:#3fd39a}
 .prin{width:100%;height:44px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;font-size:16px;padding:0 12px}
-.prsg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;min-height:30px}
+.prsg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.prsg:empty{margin:0 0 4px}
 .prpk{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
 .prpk.on{background:var(--acdd);border-color:var(--ac);color:var(--ac2)}
+.prpk.prsel{display:inline-flex;align-items:center;gap:6px;padding-right:6px}.prpx{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--tx)}.prpx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .prrow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;margin-top:6px}.prrow label{display:block;min-width:0}
 .prkw{display:flex;align-items:center;gap:6px}.prkw b{color:var(--mu)}
 
@@ -6722,7 +6723,7 @@ function pr1List() {
 const dShort = (t) => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 function prH() {
   const L = pr1List(), now = Date.now(), on = CL && !CL.lost, sh = S.prx ? L : L.slice(0, 6);
-  return `<div class="card prc"><div class="row"><h3>Mes records</h3><span class="mu">max sur 1 rép.</span></div>${L.length ? sh.map(([n, b]) => `<button class="prr" data-a="prv" data-v="${esc(n)}"><span>${esc(n)}</span><b>${fk(b.k)} kg${now - b.t < 7 * 864e5 ? '<i class="prn">NEW</i>' : ""}</b></button>`).join("") : '<p class="mu" style="margin:6px 0 0;font-size:13px">Note ici tes charges maximales sur une répétition (squat, développé couché, soulevé de terre…) pour suivre ta force.</p>'}${L.length > 6 ? `<button class="prm" data-a="prx">${S.prx ? "Voir moins" : "Voir les " + L.length + " records"}</button>` : ""}<button class="b p prad" data-a="pradd">+ Ajouter un record</button>${L.length ? on ? `<div class="prsh"><span><b>Partager avec mes amis</b><small>Tes amis voient tes records dans le duel.</small></span><button class="tgl${S.prsh ? " on" : ""}" data-a="prsh" role="switch" aria-checked="${S.prsh ? "true" : "false"}" aria-label="Partager mes records avec mes amis"></button></div>` : '<p class="mu prno">Connecte ton compte dans le Profil pour partager tes records avec tes amis.</p>' : ""}</div>`;
+  return `<div class="card prcd"><div class="row"><h3>Mes records</h3><span class="mu">max sur 1 rép.</span></div>${L.length ? sh.map(([n, b]) => `<button class="prr" data-a="prv" data-v="${esc(n)}"><span>${esc(n)}</span><b>${fk(b.k)} kg${now - b.t < 7 * 864e5 ? '<i class="prn">NEW</i>' : ""}</b></button>`).join("") : '<p class="mu" style="margin:6px 0 0;font-size:13px">Note ici tes charges maximales sur une répétition (squat, développé couché, soulevé de terre…) pour suivre ta force.</p>'}${L.length > 6 ? `<button class="prm" data-a="prx">${S.prx ? "Voir moins" : "Voir les " + L.length + " records"}</button>` : ""}<button class="b p prad" data-a="pradd">+ Ajouter un record</button>${L.length ? on ? `<div class="prsh"><span><b>Partager avec mes amis</b><small>Tes amis voient tes records dans le duel.</small></span><button class="tgl${S.prsh ? " on" : ""}" data-a="prsh" role="switch" aria-checked="${S.prsh ? "true" : "false"}" aria-label="Partager mes records avec mes amis"></button></div>` : '<p class="mu prno">Connecte ton compte dans le Profil pour partager tes records avec tes amis.</p>' : ""}</div>`;
 }
 function prTop() {
   return pr1List().map(([n, b]) => [n.slice(0, 48), b.k, 1]).sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -6745,6 +6746,12 @@ function prOpen(n) {
     if (!q) return;
     const k = q.dataset.q;
     if (k == "pick") PRS.n = PRS.q = q.dataset.v, PRS.err = "";
+    else if (k == "unpick") {
+      PRS.n = PRS.q = "", PRS.err = "", prR();
+      const i = document.getElementById("prq");
+      i && i.focus();
+      return;
+    }
     else if (k == "new") PRS.view = !1;
     else if (k == "del") {
       const L = pr1()[PRS.n] || [];
@@ -6780,7 +6787,7 @@ function prR(keep) {
     l && (l.innerHTML = prSug());
     return;
   }
-  o.innerHTML = `<label class="sl2" for="prq">Exercice</label><input id="prq" class="prin" autocomplete="off" placeholder="Squat, développé couché…" value="${esc(PRS.q)}"><div class="prsg">${prSug()}</div><div class="prrow"><label><span class="sl2">Charge (1 rép.)</span><span class="prkw"><input id="prkg" class="prin" inputmode="decimal" placeholder="100" value="${esc(PRS.k)}"><b>kg</b></span></label><label><span class="sl2">Date</span><input id="prd" class="prin" type="date" value="${PRS.d}" max="${new Date().toISOString().slice(0, 10)}"></label></div>${PRS.err ? `<p class="plw">${PRS.err}</p>` : ""}<button class="b p" data-q="ok" style="width:100%;margin-top:12px">Enregistrer le record</button>`;
+  o.innerHTML = `<label class="sl2" for="prq">Exercice</label><input id="prq" class="prin" autocomplete="off" placeholder="Cherche ou écris un exercice…" value="${esc(PRS.q)}"><div class="prsg">${prSug()}</div><div class="prrow"><label><span class="sl2">Charge (1 rép.)</span><span class="prkw"><input id="prkg" class="prin" inputmode="decimal" placeholder="100" value="${esc(PRS.k)}"><b>kg</b></span></label><label><span class="sl2">Date</span><input id="prd" class="prin" type="date" value="${PRS.d}" max="${new Date().toISOString().slice(0, 10)}"></label></div>${PRS.err ? `<p class="plw">${PRS.err}</p>` : ""}<button class="b p" data-q="ok" style="width:100%;margin-top:12px">Enregistrer le record</button>`;
   if (keep) {
     const n = document.getElementById(keep);
     n && n.focus();
@@ -6788,8 +6795,9 @@ function prR(keep) {
 }
 function prSug() {
   const q = PRS.q.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), nm = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  if (PRS.n) return `<span class="prpk on">✓ ${esc(PRS.n)}</span>`;
-  const mine = Object.keys(pr1()), all = [...new Set([...mine, ...EX.map((e) => e[0])])], ws = (x) => (" " + nm(x)).includes(" " + q), L = (q ? (all.some(ws) ? all.filter(ws) : all.filter((x) => nm(x).includes(q))).sort((a, b) => nm(a).startsWith(q) - nm(b).startsWith(q) ? nm(b).startsWith(q) - nm(a).startsWith(q) : a.length - b.length) : [...mine, "Squat", "Développé couché", "Soulevé de terre", "Développé militaire"].filter((x, i, a) => a.indexOf(x) == i)).slice(0, 6);
+  if (PRS.n) return `<button class="prpk on prsel" data-q="unpick" aria-label="Retirer ${esc(PRS.n)} et choisir un autre exercice">✓ ${esc(PRS.n)}<i class="prpx">${XI}</i></button>`;
+  const mine = Object.keys(pr1()), all = [...new Set([...mine, ...EX.map((e) => e[0])])], ws = (x) => (" " + nm(x)).includes(" " + q), L = (q ? (all.some(ws) ? all.filter(ws) : all.filter((x) => nm(x).includes(q))).sort((a, b) => nm(a).startsWith(q) - nm(b).startsWith(q) ? nm(b).startsWith(q) - nm(a).startsWith(q) : a.length - b.length) : [...mine, "Squat", "Développé couché", "Soulevé de terre", "Développé militaire"].filter((x, i, a) => a.indexOf(x) == i)).slice(0, q ? 8 : 6);
+  if (!q) return "";
   return L.map((x) => `<button class="prpk" data-q="pick" data-v="${esc(x)}">${esc(x)}</button>`).join("") + (q && !all.some((x) => nm(x) == q) ? `<button class="prpk" data-q="pick" data-v="${esc(PRS.q.trim())}">+ « ${esc(PRS.q.trim())} »</button>` : "");
 }
 const PLI = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', PLV = [50, 25, 20, 15, 10, 5, 2.5, 2, 1.25, 1, 0.5, 0.25], PLD = [25, 20, 15, 10, 5, 2.5, 1.25], PLC = { 50: "#2b2b2b", 25: "#e24b4a", 20: "#378add", 15: "#f2c14e", 10: "#3fb37a", 5: "#f2f2f2", 2.5: "#e24b4a", 2: "#378add", 1.25: "#c8c8c8", 1: "#c8c8c8", 0.5: "#9a9a9a", 0.25: "#7a7a7a" }, PLB = [[20, "Barre olympique"], [15, "Barre 15 kg"], [10, "Barre EZ / courte"], [0, "Sans barre"]];
