@@ -743,6 +743,143 @@ button.gch{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:in
 .igtip{background:var(--card2);border-radius:14px;padding:10px 12px;margin-top:16px;font-size:12.5px}.igtip p{margin:4px 0 0;color:var(--mu)}
 .igban{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--acdd),var(--card));border:1px solid var(--acd);border-radius:18px;padding:10px 8px 10px 12px;margin-bottom:12px}
 .igbm{flex:1;display:flex;align-items:center;gap:10px;background:none;color:var(--tx);padding:0;text-align:left}.igbm small{display:block;color:var(--mu);font-size:12px;margin-top:1px}.igbi{font-size:24px}
+/* Evo Social */
+html.socon,html.socon body{overflow:hidden}
+#soc{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font-family:Urbanist,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);animation:socin .22s ease-out both}
+@keyframes socin{from{opacity:0;transform:translateY(14px)}}
+#soc button{font-family:inherit}
+.soch{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:52px;box-sizing:border-box}
+.soch h2{flex:1;margin:0;font-size:18px;font-weight:800;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soclg span{background:linear-gradient(135deg,var(--ac2),#FF6FA5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soclk{color:var(--mu);vertical-align:-1px}
+.socib{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:50%;background:none;color:var(--tx);cursor:pointer;padding:0}
+.socib:active{background:var(--card2)}
+.soch .socib svg{fill:none}
+.socdot{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#E5484D;color:#fff;font:800 10.5px/17px Urbanist,system-ui,sans-serif;font-style:normal}
+.socb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 18px;-webkit-overflow-scrolling:touch}
+.socn{display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);background:var(--card);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+.socn button{display:grid;place-items:center;width:56px;height:42px;border:0;background:none;color:var(--mu);cursor:pointer;border-radius:12px}
+.socn button.on{color:var(--tx)}.socn button.on .sav{box-shadow:0 0 0 2px var(--tx)}
+.sav{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;background:var(--card2);color:var(--ac2);font-weight:800;font-size:16px}
+.sav img{width:100%;height:100%;object-fit:cover;display:block}
+.sav.sm{width:28px;height:28px;font-size:12px}.sav.xl{width:84px;height:84px;font-size:34px}
+.sstr{display:flex;gap:12px;overflow-x:auto;padding:12px 14px 8px;scrollbar-width:none}.sstr::-webkit-scrollbar{display:none}
+.socbar .sstr{padding:8px 0 2px;margin:0 -2px}
+.sst{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:68px;border:0;background:none;color:var(--tx);cursor:pointer;padding:0}
+.sst small{font-size:11.5px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.sring{position:relative;display:grid;place-items:center;padding:5px;border-radius:50%;background:conic-gradient(from 210deg,#F2B50F,#E5484D,#A855F7,#7B5CFF,#F2B50F)}
+.sring>.sav{width:56px;height:56px;font-size:22px;box-shadow:0 0 0 2.5px var(--bg)}
+.sring.xl>.sav,.sst.big .sring>.sav.xl{width:84px;height:84px}
+.card .sring>.sav{box-shadow:0 0 0 2.5px var(--card)}
+.sst.seen .sring,.sring.seen{background:rgba(154,160,174,.45)}
+.sring.none{background:none}.sring.none>.sav{box-shadow:none}
+.sring i{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font:800 17px/20px Urbanist,system-ui,sans-serif;font-style:normal;text-align:center;border:2px solid var(--bg)}
+.card .sring i{border-color:var(--card)}
+.sst.fd .sav{color:var(--ac2);background:rgba(var(--acr),.14)}
+.spo{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.spo header{display:flex;align-items:center;padding:8px 6px 8px 12px}
+.spu{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;color:var(--tx);text-align:left;cursor:pointer;padding:0}
+.spu span{display:flex;flex-direction:column;min-width:0}.spu b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spu small{font-size:12px;color:var(--mu)}
+.spim{position:relative;background:var(--card2);user-select:none;-webkit-user-select:none}
+.spim img{display:block;width:100%;max-height:75vh;min-height:200px;object-fit:cover}
+.sphb{position:absolute;left:50%;top:50%;color:#fff;opacity:0;transform:translate(-50%,-50%) scale(.3);pointer-events:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.sphb svg{width:96px;height:96px;fill:#fff;stroke:#fff}
+.sphb.go{animation:sphb .9s ease-out}
+@keyframes sphb{15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(.95)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.spac{display:flex;align-items:center;gap:8px;padding:6px 10px 0;font-size:14px;font-weight:700}
+.splk{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:var(--tx);cursor:pointer;padding:0}
+.splk svg{fill:none}.splk.on{color:#FF3B5C}.splk.on svg{fill:#FF3B5C;animation:splk .35s}
+@keyframes splk{50%{transform:scale(1.25)}}
+.spcap{margin:4px 14px 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.swk{margin:4px 12px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--acr),.22),rgba(229,72,77,.12));border:1px solid rgba(var(--acr),.35)}
+.swkh{display:flex;align-items:center;gap:10px}.swkh b{display:block;font-size:16px}.swkh small{font-size:12px;color:var(--mu)}
+.swki{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--ac);color:#fff}
+.swks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.swks span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:rgba(0,0,0,.18)}
+html.lt .swks span{background:rgba(255,255,255,.6)}
+.swks b{font-size:17px}.swks small{font-size:11px;color:var(--mu)}
+.swk ul{list-style:none;margin:8px 0 0;padding:0}
+.swk li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.swk li b{white-space:nowrap;color:var(--ac2)}
+.socmu{color:var(--mu);text-align:center;margin:26px 16px;font-size:14px}
+.socmu2{color:var(--mu);font-size:12.5px;margin:6px 0 0;line-height:1.45}
+.socerr{margin:10px 14px;padding:10px 12px;border-radius:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.35);color:#ff9a9a;font-size:13.5px}
+.socmsg{display:flex;align-items:flex-start;gap:8px;margin:10px 14px;padding:10px 12px;border-radius:12px;background:rgba(34,197,139,.12);border:1px solid rgba(34,197,139,.35);font-size:13.5px}
+.socmsg button{margin-left:auto;border:0;background:none;color:var(--mu);cursor:pointer}
+.socempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:30px 22px;color:var(--mu)}
+.socempty b{color:var(--tx);font-size:16px}.socempty p{margin:0 0 6px;font-size:14px;line-height:1.45}
+.socempty .b{width:100%;max-width:300px}
+.socmore{display:block;margin:14px auto;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:700;cursor:pointer}
+.spf{padding:16px 16px 6px}
+.spft{display:flex;align-items:center;gap:18px}
+.spft>.sav.xl{box-shadow:0 0 0 3px var(--line)}
+.spcs{display:flex;flex:1;justify-content:space-around}
+.spcn{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:var(--tx);cursor:pointer;padding:4px}
+.spcn:disabled{cursor:default;opacity:1}
+.spcn b{font-size:18px}.spcn small{font-size:12.5px;color:var(--mu)}
+.spnm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}.spnm b{font-size:16px}.spnm .tg{margin:0}
+.spbio{margin:6px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.spst{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0 0;font-size:12.5px;color:var(--mu)}
+.spbt{display:flex;gap:8px;margin-top:14px}.spbt .b{flex:1;height:40px;min-width:0;font-size:14px}
+.spg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+.spgt{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--card2);cursor:pointer;overflow:hidden}
+.spgt img{width:100%;height:100%;object-fit:cover;display:block}
+.spgw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;color:#fff;padding:6px;box-sizing:border-box;text-align:center}
+.spgw b{font-size:12.5px;line-height:1.15;overflow:hidden;max-height:2.4em}.spgw small{font-size:11px;opacity:.85}
+.spgb{position:absolute;top:6px;right:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.spgb svg{width:18px;height:18px}
+.sul{display:flex;flex-direction:column}
+.sur{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.sur .b.sm{height:34px;padding:0 12px;font-size:13px;min-width:0;flex:none}
+.socsr{padding:12px 14px 4px}
+.socsr input,.socfm textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--tx);font:500 15px Urbanist,system-ui,sans-serif}
+.socsr input{height:44px;padding:0 14px}
+.socfm{padding:14px}
+.socfm textarea{padding:12px 14px;resize:none;line-height:1.4}
+.socfm label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}.socfm label small{color:var(--mu);font-weight:600}
+.socsl{display:block;margin:18px 14px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.socfm .socsl{margin:18px 0 6px}
+.socfm .prsh{margin-top:14px}
+.snpk{display:flex;gap:8px;margin:12px 0 0}
+.snpk .b{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;min-width:0;cursor:pointer}
+.snpk .b.on{border-color:var(--ac);color:var(--ac2)}
+.snim{position:relative;border-radius:16px;overflow:hidden;margin-bottom:6px}
+.snim img{display:block;width:100%;max-height:52vh;object-fit:cover}
+.snim .socib{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff}
+.snwl{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:260px;overflow-y:auto}
+.snwl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--tx);cursor:pointer;text-align:left}
+.snwl small{color:var(--mu);font-size:12px}
+.snpub{width:100%;margin-top:16px}
+.snst{position:relative;margin:14px auto 0;width:min(62vw,250px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.snst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snsx{position:relative;margin:0;padding:14px;color:#fff;font-size:19px;font-weight:800;text-align:center;line-height:1.3;word-break:break-word;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.snsx.ov,.svtx.ov{align-self:end;margin-bottom:18%;background:rgba(0,0,0,.45);border-radius:12px;font-size:16px;padding:8px 12px}
+.snbg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.snbg button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.snbg button.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--bg) inset}
+.ssh{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:rgba(0,0,0,.5);animation:socfade .15s}
+@keyframes socfade{from{opacity:0}}
+.sshb{width:100%;max-height:80vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));animation:socup .2s ease-out}
+@keyframes socup{from{transform:translateY(40px)}}
+.sshh{margin:8px 16px 8px;font-weight:800;font-size:16px;text-align:center}
+.sshb>button{display:flex;align-items:center;gap:10px;width:100%;padding:14px 18px;border:0;border-top:1px solid var(--line);background:none;color:var(--tx);font-size:15.5px;font-weight:700;text-align:left;cursor:pointer}
+.sshb>button.red{color:#FF5C6C}
+.sshb>button.ssx{justify-content:center;color:var(--mu)}
+#socsv{position:fixed;inset:0;z-index:9500;background:#000;color:#fff;font-family:Urbanist,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.svbg{position:absolute;inset:0;display:grid;place-items:center}
+.svbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.svtx{position:relative;margin:0 24px;font-size:26px;font-weight:800;text-align:center;line-height:1.3;word-break:break-word;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.svtop{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 20px;background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.svpr{display:flex;gap:4px}.svpr i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.svpr b{display:block;height:100%;background:#fff}
+.svhd{display:flex;align-items:center;gap:2px;margin-top:8px}.svhd .socib{color:#fff}
+.svu{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:none;color:#fff;cursor:pointer;padding:0;text-align:left}
+.svu .sav{width:34px;height:34px;font-size:14px}.svu b{font-size:14.5px}.svu small{font-size:12.5px;opacity:.75}
+.svvw{position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 14px Urbanist,system-ui,sans-serif;cursor:pointer}
+.svsh{position:absolute;left:0;right:0;bottom:0;display:none;max-height:70vh;overflow-y:auto;background:#17151f;border-radius:22px 22px 0 0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.svsh.on{display:block}
+.svsh p{margin:6px 18px;font-size:14.5px}.svsh button{display:block;width:100%;padding:14px 18px;border:0;border-top:1px solid #2B2640;background:none;color:#fff;font:700 15px Urbanist,system-ui,sans-serif;text-align:left;cursor:pointer}.svsh button.red{color:#FF5C6C}
+.svvl .sur{padding:6px 18px}.svvl .spu{color:#fff}
+@media (prefers-reduced-motion:reduce){#soc,.sshb,.ssh,.sphb.go,.splk.on svg{animation:none!important}}
+@media (min-width:700px){#soc{align-items:center}#soc>.soch,#soc>.socb,#soc>.socn{width:100%;max-width:620px;box-sizing:border-box}#soc>.socb{border-left:1px solid var(--line);border-right:1px solid var(--line)}.sshb{max-width:620px;margin:0 auto}}
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -2864,8 +3001,785 @@ function clAct(a, v) {
     qrOpen("app");
   else if (a == "sbduel")
     duelOpen(v);
+  else if (a == "sbsoc")
+    socGo(v);
   else return 0;
   return 1;
+}
+/* =====================================================================
+   Evo Social : profil public, abonnements, publications, likes, stories
+   (tables soc_* et dossier « evo-social » : voir supabase/evo_social.sql)
+   ===================================================================== */
+const SOC_B = "evo-social", SOCBG = ["linear-gradient(135deg,#7B5CFF,#E5484D)", "linear-gradient(135deg,#F2B50F,#E5484D)", "linear-gradient(135deg,#22C58B,#06C2E8)", "linear-gradient(135deg,#0B0A13,#3a2d7a)", "linear-gradient(135deg,#FF6FA5,#A08BFF)", "linear-gradient(135deg,#FF8A3D,#F2B50F)", "linear-gradient(135deg,#1E3A8A,#06C2E8)", "linear-gradient(135deg,#111,#444)"], SOCR = [["inapproprie", "Contenu choquant ou inapproprié"], ["harcelement", "Harcèlement ou insultes"], ["spam", "Spam ou arnaque"], ["mineur", "Met en danger un mineur"], ["autre", "Autre raison"]];
+var SOC = { st: [], P: {}, feed: null, fmore: 0, fl: 0, stor: null, sl: 0, slt: 0, urls: {}, sheet: null, sv: null, q: "", qr: null, qt: 0, nw: null, req: null, msg: "", err: "", busy: 0, L: {}, gp: {}, blk: null }, SOCD = null;
+function socSync() {
+  const u = CL && CL.uid;
+  SOC.uid != u && (Object.assign(SOC, { uid: u, P: {}, feed: null, stor: null, slt: 0, req: null, gp: {}, blk: null, urls: {}, purged: 0, q: "", qr: null, msg: "", err: "" }), SOCD = null);
+}
+const socOn = () => !!(CL && !CL.lost && !CLU.need && CL.ps && (socSync(), 1)), socTop = () => SOC.st[SOC.st.length - 1] || { v: "feed" };
+const socIc = {
+  back: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 2.9 1.5-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  home: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  user: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  dumb: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+  txt: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 6h14M12 6v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+function socAv(p, cls) {
+  const me = p && CL && p.id == CL.uid, u = me && S.ppt ? S.ppt : p && p.ph;
+  return `<span class="sav${cls ? " " + cls : ""}">${u && PHRX.test(u) && u.length < 6e4 ? `<img src="${u}" alt="">` : esc(((p && p.pseudo) || "?")[0].toUpperCase())}</span>`;
+}
+const socAgo = (t) => {
+  const s = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 1e3));
+  return s < 60 ? "à l’instant" : s < 3600 ? Math.round(s / 60) + " min" : s < 86400 ? Math.round(s / 3600) + " h" : s < 7 * 86400 ? Math.round(s / 86400) + " j" : new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+}, socN = (n) => (+n || 0).toLocaleString("fr-FR"), socRid = () => [...crypto.getRandomValues(new Uint8Array(10))].map((b) => b.toString(16).padStart(2, "0")).join("");
+function socErr(e) {
+  const m = JSON.stringify(e || "");
+  return /rate_limit/.test(m) ? "Tu as beaucoup publié aujourd’hui. Réessaie demain." : /blocked/.test(m) ? "Action impossible avec ce compte." : /Bucket not found|soc_|evo_soc|PGRST202|42P01|404/.test(m) ? "Le volet social n’est pas encore activé sur le serveur (fichier evo_social.sql à lancer dans Supabase)." : clErr(e);
+}
+
+/* ---------- accès au serveur ---------- */
+async function socRpc(fn, b) {
+  return CL.demo ? socDemo(fn, b || {}) : sbF("/rest/v1/rpc/" + fn, { m: "POST", b: b || {} });
+}
+async function socDo(op, x) {
+  if (CL.demo) return socDemoDo(op, x);
+  const me = CL.uid, P = (path, b, pr) => sbF("/rest/v1/" + path, { m: "POST", h: { Prefer: pr || "return=minimal" }, b }), D = (path) => sbF("/rest/v1/" + path, { m: "DELETE", h: { Prefer: "return=minimal" } });
+  switch (op) {
+    case "like": return P("soc_likes?on_conflict=post_id,user_id", { post_id: x }, "resolution=ignore-duplicates,return=minimal");
+    case "unlike": return D("soc_likes?post_id=eq." + x + "&user_id=eq." + me);
+    case "follow": return P("soc_follows?on_conflict=follower,followee", { followee: x }, "resolution=ignore-duplicates,return=minimal");
+    case "unfollow": return D("soc_follows?follower=eq." + me + "&followee=eq." + x);
+    case "rmfollower": return D("soc_follows?follower=eq." + x + "&followee=eq." + me);
+    case "accept": return sbF("/rest/v1/soc_follows?follower=eq." + x + "&followee=eq." + me, { m: "PATCH", h: { Prefer: "return=minimal" }, b: { status: "accepted" } });
+    case "block": return P("soc_blocks?on_conflict=blocker,blocked", { blocked: x }, "resolution=ignore-duplicates,return=minimal");
+    case "unblock": return D("soc_blocks?blocker=eq." + me + "&blocked=eq." + x);
+    case "blocked": {
+      const r = await sbF("/rest/v1/soc_blocks?select=blocked&blocker=eq." + me);
+      return r && r.length ? socRpc("evo_soc_cards", { ids: r.map((z) => z.blocked) }).catch(() => r.map((z) => ({ id: z.blocked, pseudo: "?" }))) : [];
+    }
+    case "report": return P("soc_reports", x);
+    case "post": return (await P("soc_posts", x, "return=representation"))[0];
+    case "story": return (await P("soc_stories", x, "return=representation"))[0];
+    case "delpost":
+    case "delstory":
+      await D((op == "delpost" ? "soc_posts" : "soc_stories") + "?id=eq." + x.id + "&user_id=eq." + me);
+      return x.img && socRmFiles([x.img]);
+    case "view": return P("soc_story_views?on_conflict=story_id,viewer", { story_id: x }, "resolution=ignore-duplicates,return=minimal");
+    case "prof": return sbF("/rest/v1/profiles?id=eq." + me, { m: "PATCH", h: { Prefer: "return=minimal" }, b: x });
+  }
+}
+async function socUp(blob) {
+  const path = CL.uid + "/" + socRid() + ".jpg";
+  if (CL.demo) return SOCD.img[path] = await new Promise((ok) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result), r.readAsDataURL(blob);
+  }), path;
+  Date.now() > (CL.exp || 0) - 6e4 && await clRefresh();
+  const r = await fetch(SB_URL + "/storage/v1/object/" + SOC_B + "/" + path, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + CL.at, "Content-Type": "image/jpeg", "x-upsert": "false", "cache-control": "max-age=31536000" }, body: blob });
+  if (!r.ok) throw { msg: "Envoi de la photo impossible (" + r.status + ") " + (await r.text().catch(() => "")).slice(0, 120) };
+  return path;
+}
+function socRmFiles(paths) {
+  return CL.demo || !paths.length ? 0 : sbF("/storage/v1/object/" + SOC_B, { m: "DELETE", b: { prefixes: paths } }).catch(() => 0);
+}
+async function socSign(paths) {
+  const now = Date.now(), need = [...new Set(paths)].filter((p) => p && (!SOC.urls[p] || SOC.urls[p].e < now)), pend = SOC.pend || (SOC.pend = {}), wait = need.filter((p) => pend[p]).map((p) => pend[p]), go = need.filter((p) => !pend[p]);
+  if (!need.length) return;
+  if (CL.demo) return need.forEach((p) => SOC.urls[p] = { u: SOCD.img[p] || "", e: 9e15 });
+  if (go.length) {
+    const pr = sbF("/storage/v1/object/sign/" + SOC_B, { m: "POST", b: { expiresIn: 3600, paths: go } }).catch(() => []).then((r) => {
+      (r || []).forEach((x) => {
+        const u = x && (x.signedURL || x.signedUrl);
+        u && (SOC.urls[x.path] = { u: /^https?:/.test(u) ? u : SB_URL + (/^\/storage\//.test(u) ? "" : "/storage/v1") + u, e: now + 3e6 });
+      }), go.forEach((p) => delete pend[p]);
+    });
+    go.forEach((p) => pend[p] = pr), wait.push(pr);
+  }
+  await Promise.all(wait);
+}
+async function socHyd(root) {
+  const L = [...(root || document).querySelectorAll("img[data-sp]")].filter((i) => !i.getAttribute("src"));
+  if (!L.length) return;
+  await socSign(L.map((i) => i.dataset.sp)), L.forEach((i) => {
+    const u = SOC.urls[i.dataset.sp];
+    u && u.u && (i.src = u.u);
+  });
+}
+function socImg(f, M) {
+  return new Promise((ok, ko) => {
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = async () => {
+      const k = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k), c.height = Math.round(im.height * k), c.getContext("2d").drawImage(im, 0, 0, c.width, c.height), URL.revokeObjectURL(u);
+      let q = 0.82, b = null;
+      for (let i = 0; i < 5; i++) {
+        if (b = await new Promise((r) => c.toBlob(r, "image/jpeg", q)), b && b.size <= 3e5) break;
+        q -= 0.12;
+      }
+      b ? ok(b) : ko(0);
+    }, im.onerror = () => {
+      URL.revokeObjectURL(u), ko(0);
+    }, im.src = u;
+  });
+}
+
+/* ---------- chargements ---------- */
+async function socLoadStories(force) {
+  if (!socOn() || SOC.sl || !force && SOC.stor && Date.now() - SOC.slt < 6e4) return;
+  SOC.sl = 1;
+  try {
+    SOC.stor = await socRpc("evo_soc_stories") || [], SOC.slt = Date.now(), SOC.serr = "";
+    if (!CL.demo && !SOC.purged) {
+      SOC.purged = 1;
+      const old = await sbF("/rest/v1/soc_stories?select=id,img&user_id=eq." + CL.uid + "&expires_at=lt." + new Date().toISOString()).catch(() => []);
+      old && old.length && (await socRmFiles(old.filter((s) => s.img).map((s) => s.img)), await sbF("/rest/v1/soc_stories?id=in.(" + old.map((s) => s.id).join(",") + ")", { m: "DELETE", h: { Prefer: "return=minimal" } }).catch(() => 0));
+    }
+  } catch (e) {
+    SOC.stor = SOC.stor || [], SOC.serr = socErr(e), SOC.slt = Date.now();
+  }
+  SOC.sl = 0;
+}
+function socGroups() {
+  const G = {}, me = CL && CL.uid;
+  (SOC.stor || []).forEach((s) => {
+    (G[s.user_id] = G[s.user_id] || { uid: s.user_id, pseudo: s.pseudo, ph: s.ph, items: [] }).items.push(s);
+  });
+  const L = Object.values(G).map((g) => (g.seen = g.items.every((s) => s.seen), g.last = Math.max(...g.items.map((s) => new Date(s.created_at).getTime())), g));
+  return L.sort((a, b) => (a.uid == me ? -1 : b.uid == me ? 1 : 0) || a.seen - b.seen || b.last - a.last);
+}
+async function socLoadFeed(more) {
+  if (SOC.fl) return;
+  SOC.fl = 1, SOC.err = "", socR();
+  try {
+    const last = more && SOC.feed && SOC.feed.length ? SOC.feed[SOC.feed.length - 1].created_at : null, r = await socRpc("evo_soc_posts", { p: null, before: last }) || [];
+    SOC.feed = more ? (SOC.feed || []).concat(r) : r, SOC.fmore = r.length >= 24;
+  } catch (e) {
+    SOC.feed = SOC.feed || [], SOC.err = socErr(e);
+  }
+  SOC.fl = 0, socR();
+}
+async function socLoadProf(id) {
+  SOC.L[id] = 1, socR();
+  try {
+    const [p, posts] = await Promise.all([socRpc("evo_soc_profile", { p: id }), socRpc("evo_soc_posts", { p: id, before: null }).catch(() => [])]);
+    SOC.P[id] = p ? Object.assign(p, { list: posts || [] }) : { gone: 1 };
+  } catch (e) {
+    SOC.P[id] = { err: socErr(e) };
+  }
+  delete SOC.L[id], socR();
+}
+async function socLoadReq() {
+  try {
+    SOC.req = await socRpc("evo_soc_requests") || [];
+  } catch {
+    SOC.req = SOC.req || [];
+  }
+  socR();
+}
+
+/* ---------- ouverture / navigation ---------- */
+function socGo(v) {
+  if (!socOn()) return S.tab = "profil", render(), setTimeout(() => {
+    const c = document.querySelector(".clc");
+    c && c.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 60);
+  v = String(v || "feed");
+  if (v.startsWith("story:")) return socStoryOpen(v.slice(6));
+  if (v == "addstory") return socOpen({ v: "new", k: "story" });
+  if (v == "me") return socOpen({ v: "prof", id: CL.uid });
+  socOpen({ v: "feed" });
+}
+function socOpen(view) {
+  let o = document.getElementById("soc");
+  if (!o) {
+    o = document.createElement("div"), o.id = "soc", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", "Evo Social"), document.body.appendChild(o), document.documentElement.classList.add("socon"), SOC.st = [];
+    o.addEventListener("click", socClick), o.addEventListener("input", socInput), o.addEventListener("change", socChange);
+    if (!CL.demo && S.age && +S.age < 18 && !S.socI) {
+      S.socI = 1, save(), socDo("prof", { is_private: !0 }).then(() => SOC.P[CL.uid] && (SOC.P[CL.uid].private = !0, socR())).catch(() => 0), SOC.msg = "Comme tu as moins de 18 ans, ton compte est privé : tu choisis qui peut te suivre. Tu peux changer ça dans Modifier le profil.";
+    } else S.socI || (S.socI = 1, save());
+  }
+  SOC.sheet = null, SOC.st.push(view), socEnter(view), socR(1);
+}
+function socEnter(v) {
+  v.v == "feed" && (SOC.feed == null && socLoadFeed(), socLoadStories(1).then(socR), SOC.req == null && socLoadReq());
+  v.v == "prof" && !SOC.P[v.id] && !SOC.L[v.id] && socLoadProf(v.id);
+  v.v == "me" && socLoadReq();
+}
+function socBack() {
+  if (SOC.sheet) return SOC.sheet = null, socR();
+  SOC.st.pop(), SOC.err = "", SOC.st.length ? socR(1) : socClose();
+}
+function socClose() {
+  const o = document.getElementById("soc");
+  o && o.remove(), document.documentElement.classList.remove("socon"), SOC.st = [], SOC.sheet = null, SOC.nw && SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw = null, S.step == "home" && S.tab == "accueil" && render();
+}
+function socTab(v) {
+  SOC.err = "", SOC.msg = "";
+  if (v == "add") return SOC.sheet = { k: "add" }, socR();
+  const t = v == "me" ? { v: "prof", id: CL.uid } : { v };
+  SOC.st = [t], socEnter(t), socR(1);
+}
+
+/* ---------- affichage ---------- */
+function socR(top) {
+  const o = document.getElementById("soc");
+  if (!o) return;
+  const b0 = o.querySelector(".socb"), y = b0 ? b0.scrollTop : 0, t = socTop(), ae = document.activeElement, fid = ae && o.contains(ae) && ae.id, sel = fid && ae.selectionStart;
+  o.innerHTML = `<div class="soch">${socHead(t)}</div><div class="socb">${SOC.msg ? `<p class="socmsg" role="status">${esc(SOC.msg)}<button data-s="msgx" aria-label="Fermer">✕</button></p>` : ""}${socBody(t)}</div>${t.v == "new" ? "" : socNav(t)}${SOC.sheet ? socSheet() : ""}`;
+  const b = o.querySelector(".socb");
+  b && (b.scrollTop = top ? 0 : y);
+  if (fid) {
+    const n = document.getElementById(fid);
+    n && (n.focus(), sel != null && n.setSelectionRange && n.setSelectionRange(sel, sel));
+  }
+  socHyd(o);
+}
+function socHead(t) {
+  const back = SOC.st.length > 1 ? `<button class="socib" data-s="back" aria-label="Retour">${socIc.back}</button>` : `<button class="socib" data-s="close" aria-label="Fermer Evo Social">${socIc.x}</button>`;
+  if (t.v == "feed") return `${back}<h2 class="soclg">Evo <span>Social</span></h2><button class="socib" data-s="tab" data-v="reqs" aria-label="Demandes d’abonnement">${socIc.heart}${SOC.req && SOC.req.length ? `<i class="socdot">${SOC.req.length}</i>` : ""}</button>`;
+  if (t.v == "prof") {
+    const p = SOC.P[t.id], me = t.id == CL.uid;
+    return `${back}<h2>${p && p.pseudo ? esc(p.pseudo) : ""}${p && p.private ? ` <span class="soclk">${socIc.lock}</span>` : ""}</h2>${me ? `<button class="socib" data-s="edit" aria-label="Modifier le profil">${socIc.dots}</button>` : p && p.pseudo ? `<button class="socib" data-s="umenu" data-v="${esc(t.id)}" aria-label="Options">${socIc.dots}</button>` : "<span class='socib'></span>"}`;
+  }
+  const T = { search: "Rechercher", new: t.k == "story" ? "Nouvelle story" : "Nouvelle publication", list: t.k == "followers" ? "Abonnés" : "Abonnements", post: "Publication", edit: "Modifier le profil", me: "Demandes d’abonnement" };
+  return `${back}<h2>${T[t.v] || ""}</h2><span class="socib"></span>`;
+}
+function socNav(t) {
+  const on = (k) => t.v == k || k == "me" && t.v == "prof" && t.id == CL.uid ? " on" : "";
+  return `<nav class="socn" aria-label="Navigation Evo Social"><button class="${on("feed")}" data-s="tab" data-v="feed" aria-label="Fil">${socIc.home}</button><button class="${on("search")}" data-s="tab" data-v="search" aria-label="Rechercher">${socIc.search}</button><button data-s="tab" data-v="add" aria-label="Publier">${socIc.plus}</button><button class="${on("me")}" data-s="tab" data-v="me" aria-label="Mon profil">${socAv({ id: CL.uid, pseudo: CL.ps }, "sm")}</button></nav>`;
+}
+function socBody(t) {
+  return t.v == "feed" ? socFeedH() : t.v == "prof" ? socProfH(t.id) : t.v == "search" ? socSearchH() : t.v == "new" ? socNewH() : t.v == "list" ? socListH(t) : t.v == "post" ? socPostOne(t.id) : t.v == "edit" ? socEditH() : t.v == "me" ? socReqH() : "";
+}
+function socRing(g, big) {
+  const me = g.uid == CL.uid;
+  return `<button class="sst${g.seen ? " seen" : ""}${big ? " big" : ""}" data-${big ? "a" : "s"}="${big ? "sbsoc" : "story"}" data-v="${big ? "story:" : ""}${esc(g.uid)}" aria-label="Story de ${esc(me ? "toi" : g.pseudo)}"><span class="sring">${socAv({ id: g.uid, pseudo: g.pseudo, ph: g.ph })}</span><small>${me ? "Ta story" : esc((g.pseudo || "?").slice(0, 10))}</small></button>`;
+}
+function socStripH(big) {
+  const G = socGroups(), mine = G.find((g) => g.uid == CL.uid), A = big ? 'data-a="sbsoc" data-v="addstory"' : 'data-s="newstory"';
+  return `<div class="sstr" role="list">${mine ? "" : `<button class="sst add${big ? " big" : ""}" ${A} aria-label="Ajouter une story"><span class="sring none">${socAv({ id: CL.uid, pseudo: CL.ps })}<i>+</i></span><small>Ta story</small></button>`}${G.map((g) => socRing(g, big)).join("")}${big ? `<button class="sst big fd" data-a="sbsoc" data-v="feed" aria-label="Ouvrir le fil Evo Social"><span class="sring none"><span class="sav">${socIc.home}</span></span><small>Fil</small></button>` : ""}</div>`;
+}
+function socBarH() {
+  if (!socOn()) return "";
+  return (!SOC.stor || Date.now() - SOC.slt > 6e4) && !SOC.sl && setTimeout(() => socLoadStories().then(() => S.step == "home" && S.tab == "accueil" && !document.getElementById("soc") && render()), 0), `<div class="card socbar"><div class="row dh"><span>Evo Social</span><button class="frall" data-a="sbsoc" data-v="feed">Fil ›</button></div>${socStripH(1)}</div>`;
+}
+function socWk(w) {
+  if (!w) return "";
+  const ex = (w.ex || []).slice(0, 8);
+  return `<div class="swk"><div class="swkh"><span class="swki">${socIc.dumb}</span><span><b>${esc(w.w || "Séance")}</b><small>${esc(w.d || "")}</small></span></div><div class="swks"><span><b>${socN(w.n)}</b><small>séries</small></span><span><b>${socN(w.vol)}</b><small>kg soulevés</small></span><span><b>${(w.ex || []).length}</b><small>exercices</small></span></div>${ex.length ? `<ul>${ex.map((x) => `<li><span>${esc(x.n)}</span>${w.hk || !x.k ? x.r ? `<b>${x.r} rép.</b>` : "" : `<b>${(+x.k).toLocaleString("fr-FR")} kg × ${x.r}</b>`}</li>`).join("")}</ul>` : ""}</div>`;
+}
+function socPostH(p, solo) {
+  const me = p.user_id == CL.uid;
+  return `<article class="spo" data-id="${esc(p.id)}"><header><button class="spu" data-s="prof" data-v="${esc(p.user_id)}">${socAv({ id: p.user_id, pseudo: p.pseudo, ph: p.ph })}<span><b>${esc(p.pseudo)}</b><small>Niv. ${p.level || 1} · ${socAgo(p.created_at)}</small></span></button><button class="socib" data-s="pmenu" data-v="${esc(p.id)}" aria-label="Options de la publication">${socIc.dots}</button></header>${p.img ? `<div class="spim" data-s="dbl" data-v="${esc(p.id)}"><img data-sp="${esc(p.img)}" alt="Photo publiée par ${esc(p.pseudo)}" loading="lazy"><i class="sphb" aria-hidden="true">${socIc.heart}</i></div>` : ""}${socWk(p.workout)}<div class="spac"><button class="splk${p.liked ? " on" : ""}" data-s="like" data-v="${esc(p.id)}" aria-pressed="${p.liked ? "true" : "false"}" aria-label="J’aime">${socIc.heart}</button><span>${p.likes ? socN(p.likes) + " j’aime" : me ? "" : "Sois le premier à aimer"}</span></div>${p.caption ? `<p class="spcap"><b>${esc(p.pseudo)}</b> ${esc(p.caption)}</p>` : ""}</article>`;
+}
+function socFeedH() {
+  const F = SOC.feed;
+  return `${socStripH(0)}${SOC.serr && !SOC.err ? `<p class="socerr">${esc(SOC.serr)}</p>` : ""}${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}${F == null ? '<p class="socmu">Chargement…</p>' : F.length ? F.map((p) => socPostH(p)).join("") + (SOC.fmore ? `<button class="socmore" data-s="more"${SOC.fl ? " disabled" : ""}>${SOC.fl ? "Chargement…" : "Voir plus"}</button>` : '<p class="socmu">Tu as tout vu 🎉</p>') : `<div class="socempty"><b>Ton fil est vide</b><p>Abonne-toi à d’autres membres d’Evo pour voir leurs séances et leurs photos ici.</p><button class="b p" data-s="tab" data-v="search">Trouver des gens</button><button class="b g" data-s="tab" data-v="add">Publier ma première séance</button></div>`}`;
+}
+function socFollowBtn(p) {
+  if (p.i_blocked) return `<button class="b g" data-s="unblock" data-v="${esc(p.id)}">Débloquer</button>`;
+  return p.me_status == "accepted" ? `<button class="b g" data-s="unfollow" data-v="${esc(p.id)}">Abonné ✓</button>` : p.me_status == "pending" ? `<button class="b g" data-s="unfollow" data-v="${esc(p.id)}">Demande envoyée</button>` : `<button class="b p" data-s="follow" data-v="${esc(p.id)}">${p.follows_me ? "S’abonner en retour" : "S’abonner"}</button>`;
+}
+function socProfH(id) {
+  const p = SOC.P[id], me = id == CL.uid;
+  if (!p) return '<p class="socmu">Chargement…</p>';
+  if (p.err) return `<p class="socerr">${esc(p.err)}</p>`;
+  if (p.gone) return '<div class="socempty"><b>Profil introuvable</b><p>Ce compte n’existe plus ou n’est pas disponible.</p></div>';
+  const G = socGroups().find((g) => g.uid == id), cs = p.can_see, L = p.list || [], cnt = (k, n, l) => `<button class="spcn" ${cs ? `data-s="list" data-v="${esc(id)}|${k}"` : "disabled"}><b>${socN(n)}</b><small>${l}</small></button>`;
+  return `<div class="spf"><div class="spft">${G ? `<button class="sst big" data-s="story" data-v="${esc(id)}" aria-label="Voir sa story"><span class="sring${G.seen ? " seen" : ""}">${socAv(p, "xl")}</span></button>` : socAv(p, "xl")}<div class="spcs"><span class="spcn"><b>${socN(p.posts)}</b><small>publications</small></span>${cnt("followers", p.followers, "abonnés")}${cnt("following", p.following, "abonnements")}</div></div>
+ <p class="spnm"><b>${esc(p.pseudo)}</b><span class="tg">Niv. ${p.level || 1}${p.title ? " · " + esc(p.title) : ""}</span></p>${p.bio ? `<p class="spbio">${esc(p.bio)}</p>` : me ? '<p class="spbio socmu2">Ajoute une bio pour te présenter.</p>' : ""}
+ <p class="spst"><span>🏋️ ${socN(p.sessions)} séances</span><span>🔥 ${socN(p.streak)} de série</span>${p.follows_me && !me ? "<span>Te suit</span>" : ""}</p>
+ <div class="spbt">${me ? '<button class="b g" data-s="edit">Modifier le profil</button><button class="b g" data-s="tab" data-v="add">Publier</button>' : socFollowBtn(p)}</div></div>
+ ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}
+ ${!cs ? `<div class="socempty">${socIc.lock}<b>${p.i_blocked ? "Tu as bloqué ce compte" : "Ce compte est privé"}</b><p>${p.i_blocked ? "Débloque-le pour revoir son contenu." : "Abonne-toi pour voir ses publications et ses stories."}</p></div>` : L.length ? `<div class="spg">${L.map((x) => `<button class="spgt" data-s="post" data-v="${esc(x.id)}" aria-label="Publication du ${new Date(x.created_at).toLocaleDateString("fr-FR")}">${x.img ? `<img data-sp="${esc(x.img)}" alt="" loading="lazy">` : `<span class="spgw" style="background:${SOCBG[(x.id.charCodeAt(0) || 0) % 7]}">${socIc.dumb}<b>${esc((x.workout && x.workout.w) || "Séance")}</b><small>${socN(x.workout && x.workout.vol)} kg</small></span>`}${x.img && x.workout ? `<i class="spgb">${socIc.dumb}</i>` : ""}</button>`).join("")}</div>` : `<div class="socempty"><b>Aucune publication</b>${me ? '<p>Partage une séance ou une photo : tes abonnés la verront dans leur fil.</p>' : ""}</div>`}`;
+}
+function socFindPost(id) {
+  if (SOC.feed) for (const p of SOC.feed) if (p.id == id) return p;
+  for (const k in SOC.P) for (const p of SOC.P[k].list || []) if (p.id == id) return p;
+  return null;
+}
+function socPostOne(id) {
+  const p = socFindPost(id);
+  return p ? socPostH(p, 1) : '<p class="socmu">Publication introuvable.</p>';
+}
+function socListH(t) {
+  const k = t.id + "|" + t.k, L = SOC.gp[k];
+  L === void 0 && (SOC.gp[k] = null, socRpc("evo_soc_list", { p: t.id, k: t.k }).then((r) => {
+    SOC.gp[k] = r || [], socR();
+  }).catch((e) => {
+    SOC.gp[k] = [], SOC.err = socErr(e), socR();
+  }));
+  return L ? L.length ? `<div class="sul">${L.map((u) => socUserRow(u, t.id == CL.uid && t.k == "followers" ? `<button class="b g sm" data-s="rmfollower" data-v="${esc(u.id)}">Retirer</button>` : "")).join("")}</div>` : '<p class="socmu">Personne pour l’instant.</p>' : '<p class="socmu">Chargement…</p>';
+}
+function socUserRow(u, extra) {
+  return `<div class="sur"><button class="spu" data-s="prof" data-v="${esc(u.id)}">${socAv(u)}<span><b>${esc(u.pseudo)}</b><small>Niv. ${u.level || 1}</small></span></button>${extra || ""}</div>`;
+}
+function socSearchH() {
+  const fr = (CLU.fr || []).filter((f) => f.st == "accepted");
+  return `<div class="socsr"><input id="socq" type="search" placeholder="Rechercher un pseudo" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" value="${esc(SOC.q)}" aria-label="Rechercher un pseudo"></div><div id="socqr">${socQR()}</div>${SOC.q.trim().length < 2 && fr.length ? `<p class="socsl">Tes amis Evo</p><div class="sul">${fr.map((f) => socUserRow({ id: f.id, pseudo: f.p.pseudo, level: f.p.level, ph: f.p.stats && f.p.stats.ph })).join("")}</div>` : ""}`;
+}
+function socQR() {
+  const q = SOC.q.trim();
+  return q.length < 2 ? "" : SOC.qr == null ? '<p class="socmu">Recherche…</p>' : SOC.qr.length ? `<div class="sul">${SOC.qr.map((u) => socUserRow(u)).join("")}</div>` : `<p class="socmu">Aucun pseudo ne commence par « ${esc(q)} ».</p>`;
+}
+function socSearch() {
+  const q = SOC.q.trim(), n = ++SOC.qt;
+  if (SOC.qr = null, q.length < 2) return socPaintQ();
+  socPaintQ(), setTimeout(async () => {
+    if (n != SOC.qt) return;
+    try {
+      const r = await socRpc("evo_soc_search", { q });
+      n == SOC.qt && (SOC.qr = r || []);
+    } catch (e) {
+      n == SOC.qt && (SOC.qr = [], SOC.err = socErr(e));
+    }
+    n == SOC.qt && socPaintQ();
+  }, 280);
+}
+function socPaintQ() {
+  const d = document.getElementById("socqr");
+  d ? (d.innerHTML = socQR(), socHyd(d)) : socR();
+}
+function socEditH() {
+  const p = SOC.P[CL.uid] || {}, e = SOC.ed || (SOC.ed = { bio: p.bio || "" });
+  SOC.blk == null && (SOC.blk = [], socDo("blocked").then((r) => {
+    SOC.blk = r || [], socR();
+  }).catch(() => 0));
+  return `<div class="socfm"><label for="socbio">Bio <small>(${(e.bio || "").length}/150)</small></label><textarea id="socbio" maxlength="150" rows="3" placeholder="Ex. : Prise de masse en cours 💪 3 séances par semaine">${esc(e.bio || "")}</textarea>
+ <div class="prsh"><span><b>Compte privé</b><small>Seuls les abonnés que tu acceptes voient tes publications et tes stories. Ton pseudo, ta photo et ta bio restent visibles.</small></span><button class="tgl${p.private ? " on" : ""}" data-s="priv" role="switch" aria-checked="${p.private ? "true" : "false"}" aria-label="Compte privé"></button></div>
+ <p class="socmu2" style="margin:10px 0 0">Ta photo de profil et ton pseudo se changent dans l’appli (Profil).</p>
+ ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}<button class="b p" style="width:100%;margin-top:14px" data-s="savebio"${SOC.busy ? " disabled" : ""}>${SOC.busy ? "Enregistrement…" : "Enregistrer"}</button>
+ <p class="socsl">Demandes d’abonnement</p>${SOC.req && SOC.req.length ? `<button class="qrib" data-s="tab" data-v="reqs"><span>${SOC.req.length} demande${SOC.req.length > 1 ? "s" : ""} en attente</span><b>Voir ›</b></button>` : '<p class="socmu2">Aucune demande en attente.</p>'}
+ <p class="socsl">Comptes bloqués</p>${SOC.blk && SOC.blk.length ? `<div class="sul">${SOC.blk.map((u) => socUserRow(u, `<button class="b g sm" data-s="unblock" data-v="${esc(u.id)}">Débloquer</button>`)).join("")}</div>` : '<p class="socmu2">Aucun compte bloqué.</p>'}
+ <p class="socmu2" style="margin-top:16px">Bon à savoir : une personne bloquée ne voit plus ton profil, tes publications ni tes stories, et ne peut plus s’abonner. Elle n’est pas prévenue.</p></div>`;
+}
+function socReqH() {
+  const R = SOC.req;
+  return R == null ? '<p class="socmu">Chargement…</p>' : R.length ? `<div class="sul">${R.map((u) => socUserRow(u, `<button class="b g sm" data-s="decline" data-v="${esc(u.id)}">Refuser</button><button class="b p sm" data-s="accept" data-v="${esc(u.id)}">Accepter</button>`)).join("")}</div>` : '<div class="socempty"><b>Aucune demande</b><p>Quand ton compte est privé, les demandes d’abonnement arrivent ici.</p></div>';
+}
+function socNewH() {
+  const n = SOC.nw || (SOC.nw = { k: socTop().k || "post", cap: "", hk: 0, bg: 0, txt: "", wk: null }), H = (S.hist || []).filter((h) => h.n > 0 && !h.demo).slice(-12).reverse();
+  if (n.k == "story") return `<div class="snst" style="background:${n.prev ? "#000" : SOCBG[n.bg]}">${n.prev ? `<img src="${n.prev}" alt="Aperçu de la story">` : ""}${n.txt || !n.prev ? `<p class="snsx${n.prev ? " ov" : ""}">${esc(n.txt) || "Écris quelque chose…"}</p>` : ""}</div>
+ <div class="socfm"><textarea id="soctxt" maxlength="200" rows="2" placeholder="${n.prev ? "Ajoute un texte (facultatif)" : "Ton message du jour"}">${esc(n.txt)}</textarea>${n.prev ? "" : `<div class="snbg" role="radiogroup" aria-label="Couleur de fond">${SOCBG.map((g, i) => `<button style="background:${g}" class="${n.bg == i ? "on" : ""}" data-s="bg" data-v="${i}" role="radio" aria-checked="${n.bg == i}" aria-label="Fond ${i + 1}"></button>`).join("")}</div>`}
+ <div class="snpk"><label class="b g">${socIc.cam}<span>${n.prev ? "Changer la photo" : "Ajouter une photo"}</span><input type="file" accept="image/*" id="socfile" hidden></label>${n.prev ? '<button class="b g" data-s="rmimg">Retirer la photo</button>' : ""}</div>
+ ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}<button class="b p snpub" data-s="publish"${SOC.busy || !n.prev && !n.txt.trim() ? " disabled" : ""}>${SOC.busy ? "Publication…" : "Partager ma story"}</button><p class="socmu2">Visible 24 h par ${(SOC.P[CL.uid] || {}).private ? "tes abonnés" : "tes abonnés et les visiteurs de ton profil"}, puis effacée.</p></div>`;
+  const w = n.wk != null ? H[n.wk] : null;
+  return `<div class="socfm">${n.prev ? `<div class="snim"><img src="${n.prev}" alt="Aperçu de la photo"><button class="socib" data-s="rmimg" aria-label="Retirer la photo">${socIc.x}</button></div>` : ""}
+ ${w ? socWk(socWkOf(w, n.hk)) + `<div class="prsh"><span><b>Montrer mes charges</b><small>Sinon, seules les répétitions sont affichées.</small></span><button class="tgl${n.hk ? "" : " on"}" data-s="hk" role="switch" aria-checked="${n.hk ? "false" : "true"}" aria-label="Montrer mes charges"></button></div><button class="cllk" data-s="wk" data-v="">Retirer la séance</button>` : ""}
+ <div class="snpk"><label class="b g">${socIc.cam}<span>${n.prev ? "Changer la photo" : "Photo"}</span><input type="file" accept="image/*" id="socfile" hidden></label>${w ? "" : `<button class="b g${n.pk ? " on" : ""}" data-s="pickwk">${socIc.dumb}<span>Une séance</span></button>`}</div>
+ ${n.pk && !w ? H.length ? `<div class="snwl">${H.map((h, i) => `<button data-s="wk" data-v="${i}"><b>${esc(h.w)}</b><small>${esc(h.d)} · ${h.n} séries · ${socN(Math.round(h.vol || 0))} kg</small></button>`).join("")}</div>` : '<p class="socmu2">Termine une séance pour pouvoir la partager.</p>' : ""}
+ <label for="soccap" class="socsl">Légende</label><textarea id="soccap" maxlength="500" rows="3" placeholder="Raconte ta séance…">${esc(n.cap)}</textarea>
+ ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}<button class="b p snpub" data-s="publish"${SOC.busy || !n.prev && !w ? " disabled" : ""}>${SOC.busy ? "Publication…" : "Publier"}</button><p class="socmu2">${(SOC.P[CL.uid] || {}).private ? "Compte privé : seuls tes abonnés verront cette publication." : "Ton compte est public : tout membre d’Evo peut voir cette publication."}</p></div>`;
+}
+function socWkOf(h, hk) {
+  return { w: String(h.w || "Séance").slice(0, 60), d: h.d, n: h.n, vol: Math.round(h.vol || 0), ex: (h.ex || []).slice(0, 12).map((x) => ({ n: String(x.n).slice(0, 60), k: hk ? 0 : x.k, r: x.r })), ...hk ? { hk: 1 } : {} };
+}
+function socSheet() {
+  const s = SOC.sheet, it = (lbl, a, v, red) => `<button class="${red ? "red" : ""}" data-s="${a}" data-v="${esc(v || "")}">${lbl}</button>`;
+  let h = "";
+  if (s.k == "add") h = `<p class="sshh">Créer</p>${it(`${socIc.dumb} Publication (photo ou séance)`, "newpost")}${it(`${socIc.cam} Story (24 h)`, "newstory")}`;
+  else if (s.k == "post") {
+    const p = socFindPost(s.id), me = p && p.user_id == CL.uid;
+    h = me ? it("Supprimer la publication", "delpost", s.id, 1) : it("Signaler la publication", "report", "p|" + s.id, 1) + it("Voir le profil", "prof", p && p.user_id);
+  } else if (s.k == "user") {
+    const p = SOC.P[s.id] || {};
+    h = (p.follows_me ? it("Retirer de mes abonnés", "rmfollower", s.id) : "") + it("Signaler ce compte", "report", "u|" + s.id, 1) + (p.i_blocked ? it("Débloquer", "unblock", s.id) : it("Bloquer", "block", s.id, 1));
+  } else if (s.k == "report") h = `<p class="sshh">Pourquoi signales-tu ce contenu ?</p><p class="socmu2" style="padding:0 16px">Le signalement est anonyme. L’équipe Evo le vérifie.</p>${SOCR.map((r) => it(r[1], "rep", r[0])).join("")}`;
+  else if (s.k == "block") h = `<p class="sshh">Bloquer ${esc((SOC.P[s.id] || {}).pseudo || "")} ?</p><p class="socmu2" style="padding:0 16px">Cette personne ne pourra plus voir ton profil, tes publications ni tes stories, et vos abonnements seront retirés. Elle ne sera pas prévenue.</p>${it("Bloquer", "blockok", s.id, 1)}`;
+  else if (s.k == "del") h = `<p class="sshh">Supprimer cette ${s.st ? "story" : "publication"} ?</p>${it("Supprimer", s.st ? "delstoryok" : "delpostok", s.id, 1)}`;
+  else if (s.k == "viewers") h = `<p class="sshh">Vu par ${s.L ? s.L.length : "…"}</p><div class="sul" style="padding:0 12px">${s.L ? s.L.map((u) => socUserRow(u)).join("") || '<p class="socmu">Personne pour l’instant.</p>' : '<p class="socmu">Chargement…</p>'}</div>`;
+  else if (s.k == "done") h = `<p class="sshh">${esc(s.t)}</p>`;
+  return `<div class="ssh" data-s="shx"><div class="sshb" role="menu">${h}<button class="ssx" data-s="shx">${s.k == "done" ? "OK" : "Annuler"}</button></div></div>`;
+}
+
+/* ---------- actions ---------- */
+function socPatchPost(id, f) {
+  const P = [];
+  SOC.feed && SOC.feed.forEach((p) => p.id == id && P.push(p));
+  for (const k in SOC.P) (SOC.P[k].list || []).forEach((p) => p.id == id && P.push(p));
+  P.forEach(f);
+}
+async function socLike(id, force) {
+  const p = socFindPost(id);
+  if (!p || force && p.liked) return;
+  const on = !p.liked;
+  socPatchPost(id, (x) => (x.liked = on, x.likes = Math.max(0, (+x.likes || 0) + (on ? 1 : -1)))), socR();
+  try {
+    await socDo(on ? "like" : "unlike", id);
+  } catch (e) {
+    socPatchPost(id, (x) => (x.liked = !on, x.likes = Math.max(0, (+x.likes || 0) + (on ? -1 : 1)))), SOC.err = socErr(e), socR();
+  }
+}
+async function socFollow(id, on) {
+  const p = SOC.P[id];
+  try {
+    await socDo(on ? "follow" : "unfollow", id), SOC.feed = null, SOC.slt = 0;
+  } catch (e) {
+    SOC.err = socErr(e);
+  }
+  p && socLoadProf(id), socR();
+}
+async function socPublish() {
+  const n = SOC.nw;
+  if (!n || SOC.busy) return;
+  SOC.busy = 1, SOC.err = "", socR();
+  try {
+    const img = n.f ? await socUp(n.f) : null;
+    if (n.k == "story") await socDo("story", { img, txt: n.txt.trim().slice(0, 200), bg: n.bg }), SOC.slt = 0, await socLoadStories(1);
+    else {
+      const H = (S.hist || []).filter((h) => h.n > 0 && !h.demo).slice(-12).reverse(), w = n.wk != null && H[n.wk] ? socWkOf(H[n.wk], n.hk) : null;
+      await socDo("post", { kind: img ? "photo" : "seance", img, caption: n.cap.trim().slice(0, 500), workout: w }), SOC.feed = null, delete SOC.P[CL.uid];
+    }
+    const k = n.k;
+    n.prev && URL.revokeObjectURL(n.prev), SOC.nw = null, SOC.busy = 0, SOC.st = [{ v: "feed" }], socEnter(SOC.st[0]), SOC.msg = k == "story" ? "Ta story est en ligne pour 24 h ✨" : "Publication partagée 💪", socR(1);
+  } catch (e) {
+    SOC.busy = 0, SOC.err = socErr(e), socR();
+  }
+}
+async function socClick(e) {
+  const t = e.target.closest("[data-s]");
+  if (!t || !document.getElementById("soc").contains(t)) return;
+  const a = t.dataset.s, v = t.dataset.v;
+  if (a == "shx" && t.classList.contains("ssh") && e.target != t) return;
+  if (a != "msgx" && a != "shx" && SOC.msg && !/^(like|dbl)$/.test(a)) SOC.msg = "";
+  switch (a) {
+    case "close": return socClose();
+    case "back": return SOC.ed = null, socBack();
+    case "tab": return v == "reqs" ? (SOC.st.push({ v: "me" }), socLoadReq(), socR(1)) : (SOC.ed = null, socTab(v));
+    case "msgx": return SOC.msg = "", socR();
+    case "shx": return SOC.sheet = null, socR();
+    case "more": return socLoadFeed(1);
+    case "prof": return SOC.sheet = null, v && socOpen({ v: "prof", id: v });
+    case "post": return socOpen({ v: "post", id: v });
+    case "list": {
+      const [id, k] = v.split("|");
+      return delete SOC.gp[id + "|" + k], socOpen({ v: "list", id, k });
+    }
+    case "story": return socStoryOpen(v);
+    case "newpost":
+    case "newstory":
+      return SOC.sheet = null, SOC.nw = null, SOC.err = "", socOpen({ v: "new", k: a == "newpost" ? "post" : "story" });
+    case "like": return socLike(v);
+    case "dbl": {
+      const n = Date.now();
+      if (SOC._dt && SOC._dt.v == v && n - SOC._dt.t < 350) {
+        SOC._dt = null;
+        const h = t.querySelector(".sphb");
+        h && (h.classList.remove("go"), void h.offsetWidth, h.classList.add("go")), socLike(v, 1);
+      } else SOC._dt = { v, t: n };
+      return;
+    }
+    case "follow": return socFollow(v, 1);
+    case "unfollow": return socFollow(v, 0);
+    case "pmenu": return SOC.sheet = { k: "post", id: v }, socR();
+    case "umenu": return SOC.sheet = { k: "user", id: v }, socR();
+    case "report": {
+      const [k, id] = v.split("|"), p = k == "p" ? socFindPost(id) : null;
+      return SOC.sheet = { k: "report", rep: k == "p" ? { target_user: p && p.user_id, post_id: id } : k == "s" ? { target_user: SOC.sv && SOC.sv.cur && SOC.sv.cur.user_id, story_id: id } : { target_user: id } }, socR();
+    }
+    case "rep": {
+      const r = SOC.sheet && SOC.sheet.rep;
+      if (!r || !r.target_user) return SOC.sheet = null, socR();
+      try {
+        await socDo("report", Object.assign({ reason: v }, r)), SOC.sheet = { k: "done", t: "Merci, ton signalement a été envoyé. Tu peux aussi bloquer ce compte." };
+      } catch (e2) {
+        SOC.sheet = null, SOC.err = socErr(e2);
+      }
+      return socR();
+    }
+    case "block": return SOC.sheet = { k: "block", id: v }, socR();
+    case "blockok":
+      try {
+        await socDo("block", v), SOC.feed = null, SOC.slt = 0, socLoadStories(1);
+      } catch (e2) {
+        SOC.err = socErr(e2);
+      }
+      return SOC.sheet = null, SOC.blk = null, socLoadProf(v);
+    case "unblock":
+      try {
+        await socDo("unblock", v);
+      } catch (e2) {
+        SOC.err = socErr(e2);
+      }
+      return SOC.sheet = null, SOC.blk = null, SOC.P[v] && socLoadProf(v), socR();
+    case "rmfollower":
+      try {
+        await socDo("rmfollower", v);
+      } catch (e2) {
+        SOC.err = socErr(e2);
+      }
+      for (const k in SOC.gp) SOC.gp[k] && (SOC.gp[k] = SOC.gp[k].filter((u) => u.id != v));
+      return SOC.sheet = null, delete SOC.P[CL.uid], SOC.P[v] && socLoadProf(v), socR();
+    case "accept":
+    case "decline":
+      try {
+        await socDo(a == "accept" ? "accept" : "rmfollower", v);
+      } catch (e2) {
+        SOC.err = socErr(e2);
+      }
+      return SOC.req = (SOC.req || []).filter((u) => u.id != v), delete SOC.P[CL.uid], socR();
+    case "delpost": return SOC.sheet = { k: "del", id: v }, socR();
+    case "delpostok": {
+      const p = socFindPost(v);
+      try {
+        p && await socDo("delpost", p), SOC.feed && (SOC.feed = SOC.feed.filter((x) => x.id != v));
+        for (const k in SOC.P) SOC.P[k].list && (SOC.P[k].list = SOC.P[k].list.filter((x) => x.id != v), k == CL.uid && (SOC.P[k].posts = Math.max(0, SOC.P[k].posts - 1)));
+      } catch (e2) {
+        SOC.err = socErr(e2);
+      }
+      return SOC.sheet = null, socTop().v == "post" && SOC.st.pop(), socR();
+    }
+    case "edit": return SOC.ed = null, SOC.blk = null, SOC.P[CL.uid] || socLoadProf(CL.uid), socLoadReq(), socOpen({ v: "edit" });
+    case "priv": {
+      const p = SOC.P[CL.uid];
+      if (!p) return;
+      const on = !p.private;
+      p.private = on, socR();
+      try {
+        await socDo("prof", { is_private: on }), SOC.msg = on ? "Ton compte est maintenant privé." : "Ton compte est maintenant public. Les demandes en attente ont été acceptées.";
+      } catch (e2) {
+        p.private = !on, SOC.err = socErr(e2);
+      }
+      return socR();
+    }
+    case "savebio": {
+      const b = (SOC.ed && SOC.ed.bio || "").replace(/\s+/g, " ").trim().slice(0, 150);
+      SOC.busy = 1, socR();
+      try {
+        await socDo("prof", { bio: b }), SOC.P[CL.uid] && (SOC.P[CL.uid].bio = b), SOC.busy = 0, SOC.ed = null, SOC.msg = "Profil enregistré.", socBack();
+      } catch (e2) {
+        SOC.busy = 0, SOC.err = socErr(e2), socR();
+      }
+      return;
+    }
+    case "bg": return SOC.nw.bg = +v, socR();
+    case "hk": return SOC.nw.hk = SOC.nw.hk ? 0 : 1, socR();
+    case "pickwk": return SOC.nw.pk = !SOC.nw.pk, socR();
+    case "wk": return SOC.nw.wk = v === "" ? null : +v, SOC.nw.pk = 0, socR();
+    case "rmimg": return SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw.prev = SOC.nw.f = null, socR();
+    case "publish": return socPublish();
+  }
+}
+function socInput(e) {
+  const t = e.target;
+  t.id == "socq" ? (SOC.q = t.value, socSearch()) : t.id == "socbio" ? (SOC.ed = SOC.ed || {}, SOC.ed.bio = t.value, (t.previousElementSibling || {}).innerHTML = `Bio <small>(${t.value.length}/150)</small>`) : t.id == "soccap" ? SOC.nw && (SOC.nw.cap = t.value) : t.id == "soctxt" && SOC.nw && (SOC.nw.txt = t.value, (() => {
+    const p = document.querySelector(".snsx"), b = document.querySelector(".snpub");
+    p ? p.textContent = t.value || "Écris quelque chose…" : t.value && socR(), b && (b.disabled = !!SOC.busy || !SOC.nw.prev && !t.value.trim());
+  })());
+}
+async function socChange(e) {
+  const t = e.target;
+  if (t.id != "socfile" || !t.files || !t.files[0] || !SOC.nw) return;
+  try {
+    const b = await socImg(t.files[0], SOC.nw.k == "story" ? 1280 : 1080);
+    SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw.f = b, SOC.nw.prev = URL.createObjectURL(b), SOC.err = "";
+  } catch {
+    SOC.err = "Cette image ne peut pas être lue. Essaie une autre photo.";
+  }
+  socR();
+}
+
+/* ---------- lecteur de stories ---------- */
+async function socStoryOpen(uid) {
+  if (!SOC.stor) await socLoadStories(1);
+  const G = socGroups(), g = G.findIndex((x) => x.uid == uid);
+  if (g < 0) return uid == CL.uid ? socOpen({ v: "new", k: "story" }) : 0;
+  socStoryClose(1), SOC.sv = { G, g, i: Math.max(0, G[g].items.findIndex((s) => !s.seen)), t0: 0, el: 0, pz: 0 };
+  const o = document.createElement("div");
+  o.id = "socsv", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", "Story"), document.body.appendChild(o), document.documentElement.classList.add("socon");
+  o.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-s]");
+    if (b) {
+      const a = b.dataset.s;
+      return a == "svx" ? socStoryClose() : a == "svmenu" ? (SOC.sv.pz = 1, socSvMenu()) : a == "svprof" ? (socStoryClose(), socOpen({ v: "prof", id: SOC.sv_last })) : a == "svview" ? socSvViewers() : 0;
+    }
+    if (e.target.closest(".svsh")) return;
+    const x = e.clientX / innerWidth;
+    socSvStep(x < 0.3 ? -1 : 1);
+  }), o.addEventListener("pointerdown", (e) => {
+    e.target.closest("button,.svsh") || (SOC.sv && (SOC.sv.hold = 1));
+  }), o.addEventListener("pointerup", () => SOC.sv && (SOC.sv.hold = 0)), o.addEventListener("pointercancel", () => SOC.sv && (SOC.sv.hold = 0));
+  socSvShow(), socSvTick();
+}
+function socSvShow() {
+  const v = SOC.sv, o = document.getElementById("socsv");
+  if (!v || !o) return;
+  const g = v.G[v.g], s = g.items[v.i], me = g.uid == CL.uid;
+  v.cur = s, v.el = 0, v.t0 = performance.now(), SOC.sv_last = g.uid;
+  o.innerHTML = `<div class="svbg" style="background:${s.img ? "#000" : SOCBG[s.bg || 0]}">${s.img ? `<img data-sp="${esc(s.img)}" alt="Story de ${esc(g.pseudo)}">` : ""}${s.txt ? `<p class="svtx${s.img ? " ov" : ""}">${esc(s.txt)}</p>` : ""}</div><div class="svtop"><div class="svpr">${g.items.map((x, i) => `<i><b style="width:${i < v.i ? 100 : 0}%"></b></i>`).join("")}</div><div class="svhd"><button class="svu" data-s="svprof">${socAv({ id: g.uid, pseudo: g.pseudo, ph: g.ph })}<b>${esc(me ? "Ta story" : g.pseudo)}</b><small>${socAgo(s.created_at)}</small></button><button class="socib" data-s="svmenu" aria-label="Options de la story">${socIc.dots}</button><button class="socib" data-s="svx" aria-label="Fermer">${socIc.x}</button></div></div>${me ? `<button class="svvw" data-s="svview">${socIc.eye}<span>Vu par…</span></button>` : ""}<div class="svsh"></div>`;
+  socHyd(o), !me && !s.seen && (s.seen = !0, socDo("view", s.id).catch(() => 0));
+}
+function socSvTick() {
+  const v = SOC.sv;
+  if (!v) return;
+  const n = performance.now(), dt = n - (v.lt || n);
+  v.lt = n, !v.hold && !v.pz && !document.hidden && (v.el += dt);
+  const b = document.querySelectorAll("#socsv .svpr i b")[v.i];
+  b && (b.style.width = Math.min(100, v.el / 50) + "%"), v.el >= 5e3 ? socSvStep(1) : 0, SOC.sv && (v.raf = requestAnimationFrame(socSvTick));
+}
+function socSvStep(d) {
+  const v = SOC.sv;
+  if (!v || v.pz) return v && v.pz && (v.pz = 0, socSvSheet("")), void 0;
+  let i = v.i + d, g = v.g;
+  if (i < 0) {
+    if (g == 0) return v.el = 0;
+    g--, i = v.G[g].items.length - 1;
+  } else if (i >= v.G[g].items.length) {
+    if (g + 1 >= v.G.length) return socStoryClose();
+    g++, i = 0;
+  }
+  v.g = g, v.i = i, socSvShow();
+}
+function socSvSheet(h) {
+  const d = document.querySelector("#socsv .svsh");
+  d && (d.innerHTML = h, d.classList.toggle("on", !!h), h && d.querySelectorAll("[data-sv]").forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const a = b.dataset.sv, s = SOC.sv && SOC.sv.cur;
+    if (a == "x") return SOC.sv.pz = 0, socSvSheet("");
+    if (a == "del") return socDo("delstory", s).then(() => (SOC.stor = (SOC.stor || []).filter((x) => x.id != s.id), socStoryClose())).catch((er) => socSvSheet(`<p>${esc(socErr(er))}</p><button data-sv="x">OK</button>`));
+    if (a == "rep") return socSvSheet(`<p><b>Pourquoi signales-tu cette story ?</b></p>${SOCR.map((r) => `<button data-sv="r:${r[0]}">${r[1]}</button>`).join("")}<button data-sv="x">Annuler</button>`);
+    if (a.startsWith("r:")) return socDo("report", { reason: a.slice(2), target_user: s.user_id, story_id: s.id }).then(() => socSvSheet('<p>Merci, ton signalement a été envoyé.</p><button data-sv="x">OK</button>')).catch((er) => socSvSheet(`<p>${esc(socErr(er))}</p><button data-sv="x">OK</button>`));
+  })));
+}
+function socSvMenu() {
+  const s = SOC.sv.cur, me = s.user_id == CL.uid;
+  socSvSheet(me ? '<button data-sv="del" class="red">Supprimer cette story</button><button data-sv="x">Annuler</button>' : '<button data-sv="rep" class="red">Signaler la story</button><button data-sv="x">Annuler</button>');
+}
+async function socSvViewers() {
+  const s = SOC.sv.cur;
+  SOC.sv.pz = 1, socSvSheet('<p><b>Vu par…</b></p><p>Chargement…</p>');
+  try {
+    const L = await socRpc("evo_soc_viewers", { s: s.id }) || [];
+    socSvSheet(`<p><b>Vu par ${L.length}</b></p><div class="svvl">${L.map((u) => `<div class="sur"><span class="spu">${socAv(u)}<span><b>${esc(u.pseudo)}</b></span></span></div>`).join("") || "<p>Personne pour l’instant.</p>"}</div><button data-sv="x">Fermer</button>`);
+  } catch (e) {
+    socSvSheet(`<p>${esc(socErr(e))}</p><button data-sv="x">OK</button>`);
+  }
+}
+function socStoryClose(keep) {
+  const o = document.getElementById("socsv");
+  SOC.sv && cancelAnimationFrame(SOC.sv.raf), SOC.sv = null, o && o.remove(), keep || (document.getElementById("soc") ? socR() : (document.documentElement.classList.remove("socon"), S.step == "home" && S.tab == "accueil" && render()));
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key == "Escape") document.getElementById("socsv") ? socStoryClose() : document.getElementById("soc") && socBack();
+  else if (SOC.sv && (e.key == "ArrowRight" || e.key == "ArrowLeft")) socSvStep(e.key == "ArrowRight" ? 1 : -1);
+});
+
+/* ---------- mode démo (sans serveur) ---------- */
+function socDemoImg(c1, c2, em, w, h) {
+  try {
+    const c = document.createElement("canvas");
+    c.width = w || 720, c.height = h || 720;
+    const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, c.width, c.height);
+    g.addColorStop(0, c1), g.addColorStop(1, c2), x.fillStyle = g, x.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < 9; i++) x.fillStyle = "rgba(255,255,255," + (0.04 + i % 3 * 0.03) + ")", x.beginPath(), x.arc((i * 137) % c.width, (i * 211) % c.height, 60 + i * 18, 0, 7), x.fill();
+    return x.font = Math.round(c.width * 0.34) + "px serif", x.textAlign = "center", x.textBaseline = "middle", x.fillText(em, c.width / 2, c.height / 2 + 10), c.toDataURL("image/jpeg", 0.8);
+  } catch {
+    return "";
+  }
+}
+function socDemoInit() {
+  if (SOCD) return SOCD;
+  const fr = clDemoFr(), U = {}, H = 36e5, ago = (h) => new Date(Date.now() - h * H).toISOString();
+  fr.forEach((f) => U[f.id] = { id: f.id, pseudo: f.p.pseudo, level: f.p.level, title: f.p.title, ph: f.p.stats.ph || "", bio: "", private: !1, sessions: f.p.sessions, streak: f.p.streak, week: f.p.week_sessions });
+  U.d1.bio = "Coach du dimanche 🏋️ Objectif 140 kg au squat", U.d2.bio = "Muscu + course à pied. Toujours partante pour un duel 💪", U.d4.private = !0, U.d6 = { id: "d6", pseudo: "Nina.run", level: 6, title: xpTitle(6), ph: clDemoPh("#06C2E8", "🏃"), bio: "Fractionné le mardi, jambes le jeudi.", private: !1, sessions: 41, streak: 6, week: 3 };
+  const me = { id: "demo", pseudo: CL.ps, level: xpLv(xpTot()).L, title: xpTitle(xpLv(xpTot()).L), ph: S.ppt || "", bio: "", private: !1, sessions: S.hist.length, streak: 0, week: 0 };
+  U.demo = me;
+  const img = {}, P = (id, u, h, kind, i, cap, w, lk) => (i && (img[u + "/" + id + ".jpg"] = i), { id, user_id: u, kind, img: i ? u + "/" + id + ".jpg" : null, caption: cap, workout: w || null, created_at: ago(h), likes: lk, liked: !1 });
+  const D = {
+    U, img, me: "demo",
+    F: { demo: { d1: "accepted", d2: "accepted", d6: "accepted" }, d1: { demo: "accepted" }, d2: { demo: "accepted" }, d3: { demo: "accepted" } },
+    B: {},
+    posts: [
+      P("p1", "d1", 2, "photo", socDemoImg("#ff9d5c", "#7B5CFF", "🏋️"), "Nouveau record au développé couché aujourd’hui ! 100 kg propres 🔥", { w: "Push lourd", d: "aujourd’hui", n: 18, vol: 9240, ex: [{ n: "Développé couché", k: 100, r: 1 }, { n: "Développé militaire", k: 55, r: 6 }, { n: "Dips lestés", k: 20, r: 8 }] }, 14),
+      P("p2", "d6", 5, "seance", null, "Fractionné bouclé malgré la pluie 🌧️", { w: "Cardio fractionné", d: "aujourd’hui", n: 8, vol: 0, ex: [{ n: "Course", k: 0, r: 30 }, { n: "Gainage", k: 0, r: 3 }] }, 6),
+      P("p3", "d2", 26, "photo", socDemoImg("#f6a6c8", "#06C2E8", "💪"), "Séance dos avec Lucas_fit, on a tout donné.", null, 21),
+      P("p4", "d1", 50, "seance", null, "Jambes. Je ne sens plus rien.", { w: "Jambes", d: "avant-hier", n: 20, vol: 12850, ex: [{ n: "Squat", k: 120, r: 5 }, { n: "Presse à cuisses", k: 220, r: 10 }, { n: "Fentes marchées", k: 24, r: 12 }] }, 9),
+      P("p5", "d6", 80, "photo", socDemoImg("#22C58B", "#0B0A13", "🥗"), "Meal prep du dimanche ✅", null, 4),
+      P("p6", "d4", 30, "photo", socDemoImg("#7fd1b9", "#1E3A8A", "🔥"), "Compte privé", null, 3)
+    ],
+    stories: [
+      { id: "s1", user_id: "d1", img: "d1/s1.jpg", txt: "Jour de jambes 🦵", bg: 0, created_at: ago(1), seen: !1 },
+      { id: "s2", user_id: "d1", img: null, txt: "Qui vient s’entraîner ce soir ? 18 h à la salle", bg: 1, created_at: ago(0.5), seen: !1 },
+      { id: "s3", user_id: "d2", img: "d2/s3.jpg", txt: "", bg: 0, created_at: ago(3), seen: !1 },
+      { id: "s4", user_id: "d6", img: null, txt: "10 km en 52 min 🏃‍♀️ record perso !", bg: 2, created_at: ago(6), seen: !0 }
+    ],
+    L: { p1: ["d2", "d6"], p3: ["d1"] }, V: {}
+  };
+  return img["d1/s1.jpg"] = socDemoImg("#E5484D", "#F2B50F", "🦵", 540, 960), img["d2/s3.jpg"] = socDemoImg("#A08BFF", "#FF6FA5", "🍑", 540, 960), SOCD = D;
+}
+function socDemoCan(v, o) {
+  const D = SOCD, u = D.U[o];
+  return v == o || u && !D.B[v + ">" + o] && !D.B[o + ">" + v] && (!u.private || (D.F[v] || {})[o] == "accepted");
+}
+function socDemo(fn, b) {
+  const D = socDemoInit(), me = D.me, card = (u) => ({ id: u.id, pseudo: u.pseudo, level: u.level, ph: u.ph }), U = D.U;
+  U.demo.pseudo = CL.ps, U.demo.ph = S.ppt || "";
+  const fol = (a, c) => (D.F[a] || {})[c], cnt = (f) => Object.keys(U).filter(f).length, post = (p) => Object.assign({}, p, { pseudo: U[p.user_id].pseudo, level: U[p.user_id].level, ph: U[p.user_id].ph, liked: !!(D.L[p.id] || []).includes(me), likes: p.likes + (D.L[p.id] || []).filter((x) => x == me).length });
+  switch (fn) {
+    case "evo_soc_profile": {
+      const u = U[b.p];
+      if (!u || D.B[b.p + ">" + me]) return null;
+      return Object.assign({}, u, { posts: D.posts.filter((p) => p.user_id == u.id).length, followers: cnt((k) => fol(k, u.id) == "accepted") + (u.id == me ? 0 : 37 + u.level * 5), following: cnt((k) => fol(u.id, k) == "accepted") + (u.id == me ? 0 : 20 + u.level * 3), me_status: fol(me, u.id) || null, follows_me: fol(u.id, me) == "accepted", i_blocked: !!D.B[me + ">" + u.id], can_see: socDemoCan(me, u.id) });
+    }
+    case "evo_soc_posts": {
+      let L = D.posts.filter((p) => socDemoCan(me, p.user_id) && (b.p ? p.user_id == b.p : p.user_id == me || fol(me, p.user_id) == "accepted"));
+      return b.before && (L = L.filter((p) => p.created_at < b.before)), L.sort((x, y) => y.created_at < x.created_at ? -1 : 1).slice(0, 24).map(post);
+    }
+    case "evo_soc_stories": return D.stories.filter((s) => Date.now() - new Date(s.created_at) < 864e5 && socDemoCan(me, s.user_id) && (s.user_id == me || fol(me, s.user_id) == "accepted")).map((s) => Object.assign({}, s, { pseudo: U[s.user_id].pseudo, ph: U[s.user_id].ph })).sort((x, y) => x.created_at < y.created_at ? -1 : 1);
+    case "evo_soc_search": {
+      const q = String(b.q || "").trim().toLowerCase();
+      return Object.values(U).filter((u) => u.id != me && u.pseudo.toLowerCase().startsWith(q) && !D.B[u.id + ">" + me]).map(card);
+    }
+    case "evo_soc_list": return socDemoCan(me, b.p) ? Object.values(U).filter((u) => b.k == "followers" ? fol(u.id, b.p) == "accepted" : fol(b.p, u.id) == "accepted").map(card) : [];
+    case "evo_soc_requests": return Object.values(U).filter((u) => fol(u.id, me) == "pending").map(card);
+    case "evo_soc_viewers": return (D.V[b.s] || []).map((id) => card(U[id]));
+    case "evo_soc_cards": return (b.ids || []).filter((id) => U[id]).map((id) => card(U[id]));
+  }
+  return [];
+}
+function socDemoDo(op, x) {
+  const D = socDemoInit(), me = D.me, F = (a) => D.F[a] = D.F[a] || {};
+  switch (op) {
+    case "like": return (D.L[x] = D.L[x] || []).includes(me) || D.L[x].push(me);
+    case "unlike": return D.L[x] = (D.L[x] || []).filter((u) => u != me);
+    case "follow":
+      if (D.B[me + ">" + x] || D.B[x + ">" + me]) throw { message: "blocked" };
+      return F(me)[x] || (F(me)[x] = D.U[x] && D.U[x].private ? "pending" : "accepted");
+    case "unfollow": return delete F(me)[x];
+    case "rmfollower": return delete F(x)[me];
+    case "accept": return F(x)[me] = "accepted";
+    case "block": return D.B[me + ">" + x] = 1, delete F(me)[x], delete F(x)[me];
+    case "unblock": return delete D.B[me + ">" + x];
+    case "blocked": return Object.keys(D.B).filter((k) => k.startsWith(me + ">")).map((k) => D.U[k.split(">")[1]]).filter(Boolean).map((u) => ({ id: u.id, pseudo: u.pseudo, level: u.level, ph: u.ph }));
+    case "report": return 1;
+    case "post": {
+      const p = Object.assign({ id: "p" + Date.now(), user_id: me, created_at: new Date().toISOString(), likes: 0, liked: !1 }, x);
+      return D.posts.unshift(p), p;
+    }
+    case "story": {
+      const s = Object.assign({ id: "s" + Date.now(), user_id: me, created_at: new Date().toISOString(), seen: !0 }, x);
+      return D.stories.push(s), D.V[s.id] = ["d1", "d2"], s;
+    }
+    case "delpost": return D.posts = D.posts.filter((p) => p.id != x.id);
+    case "delstory": return D.stories = D.stories.filter((s) => s.id != x.id);
+    case "view": {
+      const s = D.stories.find((z) => z.id == x);
+      return s && (s.seen = !0);
+    }
+    case "prof": {
+      const u = D.U[me];
+      x.bio != null && (u.bio = x.bio), x.is_private != null && (u.private = x.is_private, !x.is_private && Object.keys(D.F).forEach((k) => D.F[k][me] == "pending" && (D.F[k][me] = "accepted")));
+      return 1;
+    }
+  }
 }
 document.addEventListener("input", (e) => {
   const fe = e.target && e.target.dataset && e.target.dataset.fe;
@@ -4264,7 +5178,7 @@ function home() {
   const ses = S.cur ? `<div class="card"><div class="row"><div><h3>Séance en cours</h3><span class="mu">${esc(S.cur.w)} · ${exTxt()}</span></div><button class="sm" data-a="resume">Reprendre</button></div>` + (S.qc ? '<div style="margin-top:12px"><span class="mu">Abandonner cette séance ? Les séries saisies seront perdues.</span><div style="display:flex;gap:8px;margin-top:8px"><button class="chip" style="flex:1" data-a="noqc">Annuler</button><button class="chip on" style="flex:1" data-a="abandon">Abandonner</button></div></div>' : '<button class="add" style="height:36px" data-a="qc">Abandonner la séance</button>') + "</div>" : "", pend = S.pend && S.cur ? `<div class="card" role="alert"><p style="margin:0">Une séance « ${esc(S.cur.w)} » est en cours. L’abandonner pour ouvrir « ${esc(S.pend)} » ?</p><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" style="flex:1" data-a="pendno">Garder</button><button class="chip on" style="flex:1" data-a="pendok">Abandonner et ouvrir</button></div></div>` : "", td = (/* @__PURE__ */ new Date()).toLocaleDateString("fr-FR"), today = S.hist.filter((x) => x.d == td);
   if (S.tab == "accueil") {
     const names = Object.keys(WK), last = S.hist.length ? S.hist[S.hist.length - 1].w : null, next = names[(names.indexOf(last) + 1) % names.length], vol = today.reduce((a, x) => a + x.vol, 0), sets = today.reduce((a, x) => a + x.n, 0), wk = S.hist.filter((x) => x.t > Date.now() - 6048e5).length, t = target(), e = eaten();
-    h = `${grtH()}${instBanH()}${frH()}
+    h = `${grtH()}${instBanH()}${socBarH()}${frH()}
   ${xpH()}${sesH()}${friendsCard()}<div class="hmg">${shopH()}${colH()}</div>
   ${factH()}`;
   }
@@ -4291,7 +5205,7 @@ function home() {
   return S.tab == "profil" && (h = `${(() => {
     const f = frameH(xpLv(xpTot()).L), m = f.match(/^<div class="avw" style="([^"]*)"/);
     return m ? ptPh("frame", "avw", m[1], f) : f;
-  })()}<h2 style="text-align:center" data-a="cr7">Mon profil</h2>${amiCard()}${crH()}<button class="cfgo" data-a="cwo" data-v="all" style="margin:12px 0"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#A08BFF"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#A08BFF" opacity=".6"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#A08BFF" opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#A08BFF" opacity=".35"/></svg><span>Mes objets</span><b>Collection ›</b></button>
+  })()}<h2 style="text-align:center" data-a="cr7">Mon profil</h2>${amiCard()}${crH()}<button class="cfgo" data-a="cwo" data-v="all" style="margin:12px 0"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#A08BFF"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#A08BFF" opacity=".6"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#A08BFF" opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#A08BFF" opacity=".35"/></svg><span>Mes objets</span><b>Collection ›</b></button>${socOn() ? `<button class="qrib" data-a="sbsoc" data-v="me" style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Mon profil public</span><b>Evo Social ›</b></button>` : ""}
   <div class="card"><div class="kv"><span class="mu">Prénom</span><b>${S.nm ? esc(S.nm) : "—"} <button class="crp" data-a="nmedit" style="min-width:0;height:28px;font-size:12px;margin-left:6px">Modifier</button></b></div><div class="kv"><span class="mu">Genre</span><b>${S.g == "M" ? "Homme" : "Femme"}</b></div><div class="kv"><span class="mu">Âge</span><b>${S.age} ans</b></div><div class="kv"><span class="mu">Poids</span><b>${S.weight} kg</b></div><div class="kv"><span class="mu">Taille</span><b>${S.height} cm</b></div><div class="kv"><span class="mu">Niveau</span><b>${S.lvl}</b></div><div class="kv"><span class="mu">Niveau Evo</span><b>${xpLv(xpTot()).L} · ${xpTitle(xpLv(xpTot()).L)}</b></div><div class="kv"><span class="mu">Objectifs</span><b style="text-align:right;max-width:60%">${S.goals.join(", ") || "–"}</b></div></div>
   ${instEnv().sa ? "" : `<button class="qrib" data-a="inst"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Installer Evo sur mon téléphone</span><b>Guide ›</b></button>`}<button class="qrib" data-a="avis"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Donner mon avis</span><b>Bug, idée ›</b></button><button class="qrib" data-a="sbinv">${QRIC}<span>${clT("Inviter des potes sur Evo", "Invite friends to Evo")}</span><b>QR code ›</b></button>
   <div class="card stg"><h3>Réglages</h3><p class="mu" style="margin:2px 0 0">Personnalise ton application.</p>
@@ -5611,6 +6525,7 @@ function crSk(str, id) {
 }
 const TOUR = [
   ["accueil", null, "Bienvenue sur Evo", "Salut, moi c’est Axo, ton coach. En deux minutes, je te fais le tour de l’appli. Touche Suivant pour avancer.", "Welcome to Evo", "Hi, I’m Axo, your coach. In two minutes I’ll show you around. Tap Next to continue.", "content"],
+  ["accueil", ".socbar,.card:has([data-a=frgo])", "Evo Social", "Avec ton compte Evo, la rangée Evo Social en haut de l’Accueil montre les stories de tes abonnements : elles durent 24 h. Touche Fil pour partager tes séances et tes photos, liker et visiter les profils publics. Ton profil public est aussi dans Profil, et tu peux le passer en privé.", "Evo Social", "With your Evo account, the Evo Social row at the top of Home shows stories from people you follow: they last 24 h. Tap Feed to share your sessions and photos, like posts and visit public profiles. Your public profile is also in Profile, and you can make it private.", "amoureux", "accueil"],
   ["accueil", ".hmsn", "Ta prochaine séance", "Lance-la en un bouton depuis l’Accueil. Enchaîne tes séances à moins de 3 jours d’écart pour gagner jusqu’à +50 % d’XP.", "Your next session", "Start it in one tap from Home. Train less than 3 days apart to earn up to +50% XP.", "motive", "accueil"],
   ["accueil", "#frcard,.card:has([data-a=frgo])", "Tes amis", "Juste sous ta séance : le classement entre amis. Crée ton compte Evo dans Profil pour ajouter tes potes et vous comparer.", "Your friends", "Right under your session: the friends leaderboard. Create your Evo account in Profile to add friends and compare.", "cool", "accueil"],
   ["accueil", ".cwsc", "Boutique et Collection", "Tes scoops ouvrent des pots dans la Boutique. Dans Collection, tu m’habilles et tu équipes tes fonds animés.", "Shop and Collection", "Your credits open jars in the Shop. In Collection, dress me up and equip your animated backgrounds.", "amoureux", "accueil"],
