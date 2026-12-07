@@ -372,6 +372,8 @@ html{-webkit-text-size-adjust:100%}#app{overflow-x:clip;min-height:100vh;min-hei
 .cyh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cyh b{font-size:26px;font-weight:800;letter-spacing:-.5px;min-width:64px;text-align:center}.cyh button{width:30px;height:30px;border-radius:50%;background:var(--card2);color:var(--tx);font-size:18px;line-height:1;border:0}.cyh .mu{margin-left:auto;font-size:15px}
 .caly{padding:16px 9px}.caly .cyh,.caly .cyl{margin-inline:5px}.cym,.cyg{display:grid;column-gap:1.5px}.cym{font-size:10.5px;color:var(--mu,#a7a1c2);height:13px;margin-bottom:4px}.cym span{white-space:nowrap}.cyg{grid-template-rows:repeat(7,auto);grid-auto-flow:column;row-gap:1.5px}
 .cyg i{display:block;height:0;padding-bottom:100%}.cyl i{display:block;width:12px;height:12px}.cyg i,.cyl i{border-radius:1.5px;background:rgba(var(--acr),.13)}.cyg i:not([class]){background:none}.cyg i.y1,.cyl i.y1{background:var(--ac)}.cyg i.yf{background:none;box-shadow:inset 0 0 0 1px var(--line)}.cyg i.yt{box-shadow:0 0 0 1.5px var(--ac2)}
+.cvs{display:flex;gap:6px;margin-top:10px}.cvd{display:grid;grid-template-rows:14px repeat(7,minmax(0,1fr));row-gap:3px;font-size:9.5px;color:var(--mu)}.cvd b{font-weight:600;display:flex;align-items:center;line-height:0;min-height:0}.cvw{flex:1;min-width:0}
+.caly .cym,.caly .cyg{column-gap:3px}.caly .cyg{row-gap:3px}.caly .cyg i{border-radius:3px}
 .cyl{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12.5px}.cyl span{display:flex;align-items:center;gap:6px}
 .colh{display:flex;align-items:center;gap:8px}.colh>:first-child{margin-right:auto}.colh{justify-content:flex-start!important}.colb{flex:none;width:30px;height:30px;margin:-4px -6px -4px 0;border-radius:50%;border:0;background:none;color:var(--mu,#a7a1c2);display:grid;place-items:center;cursor:pointer}.colb svg{transition:transform .2s}.card.cld>.colh .colb svg{transform:rotate(-90deg)}.card.cld>:not(.colh):not(.cat):not(.cab){display:none!important}.cal:not(.cld)>.cat{display:none}.cal.cld>.cat{margin:0;min-height:26px}.cab{position:absolute;top:14px;right:16px;margin:0}.cal.cld .cab{top:50%;transform:translateY(-50%)}.cal.cld .cvt{margin-bottom:0}.card.cld .cab svg{transform:rotate(-90deg)}.card.cld{padding-bottom:14px}
 .dmb{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);font-size:12.5px;line-height:1.35}.dmb span{flex:1}.dmb b{display:block;color:#ffb020}
@@ -4259,8 +4261,8 @@ function home() {
   if (S.tab == "accueil") {
     const names = Object.keys(WK), last = S.hist.length ? S.hist[S.hist.length - 1].w : null, next = names[(names.indexOf(last) + 1) % names.length], vol = today.reduce((a, x) => a + x.vol, 0), sets = today.reduce((a, x) => a + x.n, 0), wk = S.hist.filter((x) => x.t > Date.now() - 6048e5).length, t = target(), e = eaten();
     h = `${grtH()}${instBanH()}${frH()}
-  ${xpH()}${sesH()}<div class="hmg">${shopH()}${colH()}</div>
-  ${friendsCard()}${factH()}`;
+  ${xpH()}${sesH()}${friendsCard()}<div class="hmg">${shopH()}${colH()}</div>
+  ${factH()}`;
   }
   if (S.tab == "prog" && (h = '<h2>Programme</h2><p class="mu">Choisis une séance à lancer. Double-clique sur un titre pour le renommer.</p>' + Object.keys(WK).map((w) => {
     const cu = !(S.cur && S.cur.w == w);
@@ -5177,14 +5179,17 @@ function calY() {
     const d = new Date(x.t);
     d.getFullYear() == Y && (n++, days.add(dk(d)));
   });
-  const j1 = new Date(Y, 0, 1), off = (j1.getDay() + 6) % 7, nd = Math.round((new Date(Y + 1, 0, 1) - j1) / 864e5), wk = Math.ceil((off + nd) / 7);
-  let g = "<i></i>".repeat(off), ml = "";
-  for (let i = 0; i < nd; i++) {
-    const d = new Date(Y, 0, 1 + i), k = dk(d), on = days.has(k);
-    d.getDate() == 1 && (ml += `<span style="grid-column:${(off + i) / 7 + 1 | 0}">${MC[d.getMonth()]}</span>`), g += `<i class="${on ? "y1" : k > tk ? "yf" : "y0"}${k == tk ? " yt" : ""}" title="${d.getDate()} ${MOIS[d.getMonth()]}${on ? " : séance" : ""}"></i>`;
-  }
-  const gc = `grid-template-columns:repeat(${wk},minmax(0,1fr))`;
-  return `<div class="cal caly">${calTg()}<div class="cyh"><button data-a="cy" data-v="-1" aria-label="Année précédente">‹</button><b>${Y}</b><button data-a="cy" data-v="1" aria-label="Année suivante">›</button><span class="mu">${n} séance${n > 1 ? "s" : ""}</span></div><div class="cym" style="${gc}">${ml}</div><div class="cyg" style="${gc}" role="img" aria-label="${days.size} jours d’entraînement en ${Y}">${g}</div><div class="cyl"><span><i class="y0"></i>Repos</span><span><i class="y1"></i>Entraîné</span><span class="mu" style="margin-left:auto">${days.size} jour${days.size > 1 ? "s" : ""} à la salle</span></div></div>`;
+  const seg = ([m0, m1]) => {
+    const f = new Date(Y, m0, 1), off = (f.getDay() + 6) % 7, nd = Math.round((new Date(Y, m1 + 1, 1) - f) / 864e5), wk = Math.ceil((off + nd) / 7);
+    let g = "<i></i>".repeat(off), ml = "";
+    for (let i = 0; i < nd; i++) {
+      const d = new Date(Y, m0, 1 + i), k = dk(d), on = days.has(k);
+      d.getDate() == 1 && (ml += `<span style="grid-column:${(off + i) / 7 + 1 | 0}">${MC[d.getMonth()]}</span>`), g += `<i class="${on ? "y1" : k > tk ? "yf" : "y0"}${k == tk ? " yt" : ""}" title="${d.getDate()} ${MOIS[d.getMonth()]}${on ? " : séance" : ""}"></i>`;
+    }
+    const gc = `grid-template-columns:repeat(${wk},minmax(0,1fr))`;
+    return `<div class="cvs"><div class="cvd" aria-hidden="true"><span></span><b>L</b><b></b><b>M</b><b></b><b>V</b><b></b><b>D</b></div><div class="cvw"><div class="cym" style="${gc}">${ml}</div><div class="cyg" style="${gc}">${g}</div></div></div>`;
+  };
+  return `<div class="cal caly">${calTg()}<div class="cyh"><button data-a="cy" data-v="-1" aria-label="Année précédente">‹</button><b>${Y}</b><button data-a="cy" data-v="1" aria-label="Année suivante">›</button><span class="mu">${n} séance${n > 1 ? "s" : ""}</span></div><div class="cvx" role="img" aria-label="${days.size} jours d’entraînement en ${Y}">${seg([0, 5])}${seg([6, 11])}</div><div class="cyl"><span><i class="y0"></i>Repos</span><span><i class="y1"></i>Entraîné</span><span class="mu" style="margin-left:auto">${days.size} jour${days.size > 1 ? "s" : ""} à la salle</span></div></div>`;
 }
 function calH() {
   if (S.cv == "y") return calY();
