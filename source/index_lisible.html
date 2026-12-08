@@ -108,7 +108,7 @@ h1,h2{font-family:inherit;font-weight:800;letter-spacing:-.3px}.main h2{font-siz
 .plus{width:40px;height:40px;border-radius:50%;background:none;border:1.5px solid var(--ac);color:var(--ac2);font-size:24px;font-weight:600;line-height:1;padding:0}
 .prog{height:10px;border-radius:5px;background:var(--card2);overflow:hidden;margin:12px 0 6px}
 .prog i{display:block;height:100%;background:var(--ac);border-radius:5px}
-.meal{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;margin-top:12px}
+.meal{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;margin-top:12px}.mfbt{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}.mfbt .b{height:46px;width:100%}.mfmsg{margin:10px 0 0;text-align:center}.mfav{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.mfhd b{font-size:16px}.mfhd .chip{height:30px;padding:0 12px;font-size:13px}.li .mfadd{background:var(--ac);color:#fff;border-radius:50%;font-size:22px;line-height:1;font-weight:700;flex:none}.li .mfst{color:var(--ac2);font-size:19px;margin-left:auto}.li .mfst+button{margin-left:0}
 .meal input{height:44px;border-radius:10px;border:1.5px solid transparent;background:var(--card2);padding:0 12px;width:100%;min-width:0}
 .meal input:focus{border-color:var(--ac)}
 .li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);gap:10px}
@@ -443,7 +443,7 @@ input,textarea,select{font-size:max(16px,calc(16px / var(--z,1)))!important}
 .rrs{display:block;width:100%;margin-top:6px;height:36px;border:0;border-top:1px solid var(--line);background:none;color:var(--ac2);font:700 13px Urbanist,system-ui,sans-serif;cursor:pointer}
 .rrs:disabled{opacity:.35;cursor:default}
 .rdp2.ni{animation:none}
-.brand{margin:0 0 4px}.hcr{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 11px;border-radius:99px;background:#12172f;border:2px solid #b7a2ff;color:#e4dcff;font-weight:800;font-size:17px}.hcr b{font-size:17px;font-weight:800;letter-spacing:0;color:#e4dcff}.hcr:active{transform:scale(.96)}.gch{margin-left:auto;max-width:56%;font-size:12px;color:var(--mu);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{margin:0 0 4px}.hcr{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 11px;border-radius:99px;background:#12172f;border:2px solid #b7a2ff;color:#e4dcff;font-weight:800;font-size:17px}.hcr b{font-size:17px;font-weight:800;letter-spacing:0;color:#e4dcff}.hcr:active{transform:scale(.96)}.tscp{display:flex;justify-content:flex-end;height:0;position:relative;z-index:3;margin:0 17px 0 0}.tscp>.hcr{margin-top:18px}.brand .hcr{margin-left:auto}.gch{max-width:56%;font-size:12px;color:var(--mu);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xph{margin-top:12px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card) 70%)}.xtop{display:flex;align-items:center;gap:14px}.xm{width:104px;height:104px;flex:none;border-radius:28px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);display:grid;place-items:center}
 .xm svg{width:104px;height:104px;display:block;overflow:visible;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}.xk{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mu);font-weight:700}.evb{height:12px;border-radius:8px;background:var(--bg);overflow:hidden;margin-top:14px;border:1px solid var(--line)}.evb i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:left;animation:xg .9s .15s cubic-bezier(.3,1,.4,1) both}@keyframes xg{from{transform:scaleX(0)}}.xr{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:9px;flex-wrap:wrap}
 #lvu.v2 .lvk{margin:0 0 18px;animation:lvup .5s ease-out .15s both}
@@ -767,9 +767,9 @@ html.socon,html.socon body{overflow:hidden}
 .socbar .sstr{padding:8px 0 2px;margin:0 -2px}
 .sst{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:68px;border:0;background:none;color:var(--tx);cursor:pointer;padding:0}
 .sst small{font-size:11.5px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
-.sring{position:relative;display:grid;place-items:center;padding:5px;border-radius:50%;background:conic-gradient(from 210deg,#F2B50F,#E5484D,#A855F7,#7B5CFF,#F2B50F)}
+.sring{position:relative;display:grid;place-items:center;padding:5px;border-radius:50%;background:conic-gradient(from 200deg,#fff,#d9ceff,#A08BFF,#7B5CFF,#5B3FE0,#7B5CFF,#A08BFF,#d9ceff,#fff)}
 .sring>.sav{width:56px;height:56px;font-size:22px;box-shadow:0 0 0 2.5px var(--bg)}
-.sring.xl>.sav,.sst.big .sring>.sav.xl{width:84px;height:84px}
+.sring.xl>.sav,.sst.big .sring>.sav.xl{width:84px;height:84px}.sstr .sst.add{height:auto;min-height:0;border:0;background:none;padding:0;margin:0;font:inherit;color:var(--tx)}.sst.big .sring.none{padding:0}.sst.big .sring.none>.sav{width:66px;height:66px;font-size:24px}
 .card .sring>.sav{box-shadow:0 0 0 2.5px var(--card)}
 .sst.seen .sring,.sring.seen{background:rgba(154,160,174,.45)}
 .sring.none{background:none}.sring.none>.sav{box-shadow:none}
@@ -820,7 +820,7 @@ html.lt .swks span{background:rgba(255,255,255,.6)}
 .spnm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}.spnm b{font-size:16px}.spnm .tg{margin:0}
 .spbio{margin:6px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .spst{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0 0;font-size:12.5px;color:var(--mu)}
-.spbt{display:flex;gap:8px;margin-top:14px}.spbt .b{flex:1;height:40px;min-width:0;font-size:14px}
+.spbt{display:flex;gap:8px;margin-top:14px}.spf3 .sfr{position:relative;width:136px;height:136px}.spf3 .sfr .avw{zoom:var(--pfs,.62)}.sfav{padding:0;border:0;cursor:default}.sfav .sav{width:100%;height:100%;font-size:34px;box-shadow:none}.sfst{cursor:pointer;box-shadow:0 0 0 3px #A08BFF}.sfst.seen{box-shadow:0 0 0 3px rgba(154,160,174,.6)}.spf3 .spfm{font-size:11px;font-weight:600;color:var(--mu);margin-left:4px}.spf3 .pfst{cursor:default}.spf3 button.pfst{cursor:pointer}.pfbt.spbt3{grid-template-columns:1fr 1fr}.sprc{flex:1;min-width:0}.spps{display:block;font-size:17px;font-weight:800;margin:0 0 4px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spf2 .spcs{justify-content:space-between}.spf2 .spcn{padding:4px 2px;min-width:0}.spxd{margin-top:14px}.spst2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.spst2 span{display:flex;flex-direction:column;align-items:center;background:rgba(var(--acr),.1);border-radius:14px;padding:8px 4px}.spst2 b{font-size:17px;font-weight:800}.spst2 small{font-size:11.5px;color:var(--mu)}.spfm{margin:8px 0 0;font-size:12.5px;color:var(--mu);text-align:center}.spbt .b{flex:1;height:40px;min-width:0;font-size:14px}
 .spg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
 .spgt{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--card2);cursor:pointer;overflow:hidden}
 .spgt img{width:100%;height:100%;object-fit:cover;display:block}
@@ -879,6 +879,69 @@ html.lt .swks span{background:rgba(255,255,255,.6)}
 .svsh p{margin:6px 18px;font-size:14.5px}.svsh button{display:block;width:100%;padding:14px 18px;border:0;border-top:1px solid #2B2640;background:none;color:#fff;font:700 15px Urbanist,system-ui,sans-serif;text-align:left;cursor:pointer}.svsh button.red{color:#FF5C6C}
 .svvl .sur{padding:6px 18px}.svvl .spu{color:#fff}
 @media (prefers-reduced-motion:reduce){#soc,.sshb,.ssh,.sphb.go,.splk.on svg{animation:none!important}}
+.btc{max-height:86vh;overflow-y:auto;text-align:left}.btc h2{margin:6px 0 4px;text-align:center}.btc>.mu{text-align:center;margin:0 0 6px;font-size:13.5px}
+.bti{display:grid;place-items:center;width:56px;height:56px;margin:0 auto;border-radius:18px;background:linear-gradient(135deg,#E5484D,var(--ac));color:#fff}.bti svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btsl{margin:16px 0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.btl{display:flex;flex-direction:column;gap:8px}
+.btr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:16px;background:var(--card2);color:var(--tx);text-align:left;border:1px solid var(--line)}
+.btrt{display:flex;flex-direction:column;flex:1;min-width:0}.btrt b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btrt small{font-size:12px;color:var(--mu)}
+.btr em{font-style:normal;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#E5484D,var(--ac));border-radius:12px;padding:6px 12px}
+.hmbt{color:#FF6B6B}
+/* Evo Social : messages privés */
+.hmhi{display:flex;align-items:center;gap:10px}.hmhit{flex:1;min-width:0}.hmdm{width:44px;height:44px;border-radius:14px}.hmdm svg{width:24px;height:24px}
+.pfmn{position:relative}.pfmn .socdot{top:-5px;right:-5px}
+.sav.dmxs{width:26px;height:26px;font-size:11px}.sav.dmnil{background:none}
+.dmhu{gap:8px}.sav.dmav{width:32px;height:32px;font-size:13px}.dmpoh .sav.dmav{width:24px;height:24px;font-size:11px}.dmhu small{font-size:11.5px}
+.dmih{display:flex;align-items:center;justify-content:space-between;margin:12px 14px 4px}.dmih b{font-size:16px}.dmih .cllk{margin:0;font-weight:700}
+.dmr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 14px;border:0;background:none;color:var(--tx);text-align:left;cursor:pointer;font:inherit}
+.dmr:active{background:var(--card2)}.dmr .sav{width:52px;height:52px;font-size:20px}
+.dmrt{display:flex;flex-direction:column;flex:1;min-width:0}.dmrt b{font-size:14.5px;font-weight:600}
+.dmrt small{display:flex;min-width:0;font-size:13px;color:var(--mu)}.dmrt small span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dmrt em{font-style:normal;flex:none;white-space:nowrap}
+.dmr.dmun b,.dmr.dmun small{font-weight:800;color:var(--tx)}
+.dmdot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--ac)}
+.dmrqi{margin:12px 16px 6px;text-align:center}
+.socempty>svg{width:56px;height:56px;padding:14px;border:2px solid var(--tx);border-radius:50%;color:var(--tx)}
+.dmint{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 16px 18px;text-align:center}.dmint b{font-size:17px;margin-top:6px}.dmint small{color:var(--mu);font-size:13px}.dmint .b{margin-top:10px;height:34px;padding:0 16px;font-size:13px}
+.dmts{margin:14px 0 6px;text-align:center;font-size:11.5px;font-weight:700;color:var(--mu)}
+.dmm{display:flex;align-items:flex-end;gap:6px;padding:0 12px;margin-top:2px}
+.dmm.dmf{margin-top:8px}.dmm.me{justify-content:flex-end}
+.dmbu{position:relative;max-width:74%;padding:9px 13px;border-radius:20px;background:var(--card2);color:var(--tx);font-size:15px;line-height:1.35;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:break-word;white-space:pre-wrap}
+.dmm.me .dmbu{background:linear-gradient(135deg,var(--ac),#9b5cff);color:#fff}
+.dmm:not(.me):not(.dml) .dmbu{border-bottom-left-radius:6px}.dmm:not(.me):not(.dmf) .dmbu{border-top-left-radius:6px}
+.dmm.me:not(.dml) .dmbu{border-bottom-right-radius:6px}.dmm.me:not(.dmf) .dmbu{border-top-right-radius:6px}
+.dmbu a{color:inherit;text-decoration:underline}
+.dmm.dmtmp .dmbu{opacity:.6}.dmm.dmfail .dmbu{opacity:.5;outline:1.5px solid #E5484D}
+.dmm.dmkheart .dmbu,.dmm.dmkpost .dmbu{background:none!important;padding:0}
+.dmhe{font-size:44px;line-height:1.1}
+.dmm.dml .dmbu:has(.dmlk){margin-bottom:12px}
+.dmlk{position:absolute;bottom:-12px;left:8px;font-style:normal;font-size:11px;background:var(--card);border:2px solid var(--bg);border-radius:12px;padding:1px 4px;line-height:1.2}
+.dmm.me .dmlk{left:auto;right:8px}
+.dmm:not(.dml) .dmbu:has(.dmlk){margin-bottom:12px}
+.dmpo{display:flex;flex-direction:column;width:220px;max-width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--tx);padding:0;text-align:left;cursor:pointer;font:inherit}
+.dmpoh{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:13px}
+.dmpo>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--card2)}
+.dmpo .spgw{aspect-ratio:1;height:auto}
+.dmpoc{padding:8px 10px;font-size:12.5px;color:var(--mu);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.dmpo.gone{flex-direction:row;align-items:center;gap:8px;padding:12px;width:auto;color:var(--mu);font-size:13px;cursor:default}
+.dmm.dmkpost .dmtx{display:block;margin-top:4px;padding:9px 13px;border-radius:20px;background:var(--card2)}
+.dmm.me.dmkpost .dmtx{background:linear-gradient(135deg,var(--ac),#9b5cff);color:#fff}
+.dmvu{margin:3px 14px 0;text-align:right;font-size:11.5px;color:var(--mu)}
+.dmst{text-align:center;margin:18px 22px}
+.dmfl{display:block;margin:4px 12px 0 auto;border:0;background:none;color:#ff8a8a;font:600 12px Urbanist,system-ui,sans-serif;cursor:pointer}
+.dmc{display:flex;align-items:flex-end;gap:8px;margin:6px 10px calc(8px + env(safe-area-inset-bottom,0px));padding:5px 5px 5px 16px;border:1.5px solid var(--line);border-radius:24px;background:var(--card)}
+.dmc textarea{flex:1;min-width:0;max-height:120px;padding:8px 0;border:0;background:none;color:var(--tx);font:500 15.5px/1.35 Urbanist,system-ui,sans-serif;resize:none;outline:none}
+.dmsd{flex:none;min-width:38px;height:38px;padding:0 10px;border:0;border-radius:19px;background:none;color:var(--ac2);font:800 15px Urbanist,system-ui,sans-serif;cursor:pointer;font-size:22px}
+.dmsd.on{font-size:15px}
+.dmrq{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.dmrq p{margin:0 0 10px;font-size:13.5px;line-height:1.4;text-align:center;color:var(--mu)}.dmrq p b{color:var(--tx)}
+.dmrq div{display:flex;gap:8px}.dmrq .b{flex:1;height:40px;min-width:0;font-size:14px}.dmrq .b.g{background:var(--card2);color:var(--tx);border:1px solid var(--line)}.dmrq .b.red{color:#FF5C6C}
+.dmsht{font-size:13px;color:var(--mu);font-weight:700}
+.dmshg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 12px 10px}
+.dmshg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:0;border-radius:14px;background:none;color:var(--tx);cursor:pointer;font:inherit}
+.dmshg .sav{width:56px;height:56px;font-size:22px}.dmshg small{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmshg em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--ac);border-radius:10px;padding:3px 10px}
+.dmshg button:disabled em{background:var(--card2);color:var(--mu)}
+@media (min-width:700px){#soc>.dmc{width:calc(100% - 20px);max-width:600px;box-sizing:border-box}#soc>.dmrq{width:100%;max-width:620px;box-sizing:border-box}}
 @media (min-width:700px){#soc{align-items:center}#soc>.soch,#soc>.socb,#soc>.socn{width:100%;max-width:620px;box-sizing:border-box}#soc>.socb{border-left:1px solid var(--line);border-right:1px solid var(--line)}.sshb{max-width:620px;margin:0 auto}}
 </style></head>
 <body><div id="app"></div>
@@ -1694,12 +1757,41 @@ function hmXp() {
   const v = xpLv(xpTot()), p = Math.min(100, Math.max(0, (v.t - v.a) / (v.b - v.a) * 100));
   return `<div class="card hmxp"><div class="hmxt"><span class="hmxl">Niv. ${v.L}</span><b>${esc(xpTitle(v.L))}</b><span class="mu">${fr(v.t - v.a)} / ${fr(v.b - v.a)} XP</span></div><div class="hmxb" role="progressbar" aria-label="XP" aria-valuenow="${v.t - v.a}" aria-valuemax="${v.b - v.a}"><i style="width:${p.toFixed(1)}%"></i>${hmCur(p)}</div><div class="hmxf"><span>Niv. ${v.L}</span><span class="mu">Niveau ${v.L + 1} dans ${fr(v.b - v.t)} XP</span><span>Niv. ${v.L + 1}</span></div></div>`;
 }
+/* Accueil : bouton Bataille (épées croisées) → défier un ami */
+const BATI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L7.5 4.6 15 12L12 15 4.6 7.5ZM10 16.5L16.5 10M14 15.5L17.8 19.3M16.6 20.6L20.6 16.6M20 4L16.5 4.6 9 12L12 15 19.4 7.5ZM14 16.5L7.5 10M10 15.5L6.2 19.3M7.4 20.6L3.4 16.6"/></svg>';
+function batN() {
+  return CL && typeof CHS != "undefined" && CHS.l ? CHS.l.filter((c) => c.status == "pending" && !c.mine).length : 0;
+}
+function batOpen() {
+  const F = (CLU.fr || []).filter((f) => f.st == "accepted");
+  qrClose();
+  const o = document.createElement("div");
+  o.id = "qro", o.className = "qro", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", "Bataille");
+  const ch = (() => {
+    try {
+      return chStrip();
+    } catch {
+      return "";
+    }
+  })();
+  o.innerHTML = `<div class="qrc btc"><button class="qrx" data-q="x" aria-label="Fermer">✕</button><span class="bti">${BATI}</span><h2>Bataille</h2><p class="mu">Défie un ami : comparez vos séances, votre volume et vos records, ou lancez un défi.</p>${ch ? `<p class="btsl">Défis en cours</p>${ch}` : ""}${F.length ? `<p class="btsl">Choisis ton adversaire</p><div class="btl">${F.map((f) => {
+    const p = f.p || {};
+    return `<button class="btr" data-a="sbduel" data-v="${esc(f.id)}"><span class="clav">${avIn(p, 0)}</span><span class="btrt"><b>${esc(p.pseudo || "?")}</b><small>Niv. ${p.level || 1}${p.week_sessions != null ? " · " + p.week_sessions + " séance" + (p.week_sessions > 1 ? "s" : "") + " cette semaine" : ""}</small></span><em>Défier</em></button>`;
+  }).join("")}</div>` : `<p class="mu" style="margin-top:14px">${CL ? "Ajoute des amis pour pouvoir les défier." : "Crée ton compte Evo pour ajouter des amis et les défier."}</p><button class="b p" style="width:100%;margin-top:10px" data-a="${CL ? "frp" : "pmenu"}"${CL ? "" : ' data-v="acc"'}>${CL ? "Ajouter un ami" : "Créer mon compte"}</button>`}</div>`;
+  o.addEventListener("click", (e) => {
+    const q = e.target.closest("[data-q]"), a = e.target.closest("[data-a]");
+    (e.target == o || q && q.dataset.q == "x" || a && a.dataset.a != "sbduel") && qrClose();
+  }), document.body.appendChild(o), requestAnimationFrame(() => o.classList.add("on"));
+  const x = o.querySelector(".qrx");
+  x && x.focus();
+}
 function hmHi() {
   const d = (/* @__PURE__ */ new Date()).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), n = (S.nm || "").trim();
-  return `<div class="hmhi"><small>${esc(d)}</small><h1>${n ? "Salut " + esc(n) : "Salut"}</h1></div>`;
+  const inc = CL && CLU.fr ? CLU.fr.filter((f) => f.st != "accepted" && !f.out).length : 0;
+  return `<div class="hmhi"><div class="hmhit"><small>${esc(d)}</small><h1>${n ? "Salut " + esc(n) : "Salut"}</h1></div><span class="hmic"><button class="pfmn hmdm" data-a="frp" aria-label="Amis">${FRAM}${inc ? `<i class="hmdot">${inc}</i>` : ""}</button><button class="pfmn hmdm hmbt" data-a="sbbat" aria-label="Bataille : défier un ami">${BATI}${batN() ? `<i class="socdot">${batN()}</i>` : ""}</button></span></div>`;
 }
 function grtH() {
-  return `<div class="brand"><button class="hcr" data-a="cwo" data-v="shop" aria-label="Scoops : ouvrir la boutique">${SCP(20)}<b>${crCred()}</b></button><button class="gch" data-a="ngp" aria-label="Objectif : ${esc(ngl())}. Modifier">Objectif : ${esc(ngl() || "te dépasser")}<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button></div>`;
+  return `<div class="brand"><button class="gch" data-a="ngp" aria-label="Objectif : ${esc(ngl())}. Modifier">Objectif : ${esc(ngl() || "te dépasser")}<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button class="hcr" data-a="cwo" data-v="shop" aria-label="Scoops : ouvrir la boutique">${SCP(20)}<b>${crCred()}</b></button></div>`;
 }
 const IC_BAR = '<svg viewBox="0 0 28 14" aria-hidden="true"><rect x="1" y="6" width="26" height="2" rx="1"/><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="22" y="2" width="3" height="10" rx="1"/><rect x="6.5" y="3.5" width="2" height="7" rx="1"/><rect x="19.5" y="3.5" width="2" height="7" rx="1"/></svg>', IC_DB = '<svg viewBox="0 0 28 14" aria-hidden="true"><rect x="8" y="6" width="12" height="2" rx="1"/><rect x="4" y="2.5" width="4" height="9" rx="1.5"/><rect x="20" y="2.5" width="4" height="9" rx="1.5"/></svg>', IC_SMITH = '<svg viewBox="0 0 28 14" aria-hidden="true"><rect x="2" y="0" width="2" height="14" rx="1"/><rect x="24" y="0" width="2" height="14" rx="1"/><rect x="1" y="6" width="26" height="2" rx="1"/><rect x="6" y="3" width="3" height="8" rx="1"/><rect x="19" y="3" width="3" height="8" rx="1"/></svg>', D_EQ = { id: "eq", l: "Matériel", o: [["bar", "Barre", IC_BAR], ["db", "Haltères", IC_DB]] }, D_EQX = { bar: "Barre : tu charges plus lourd et le mouvement est plus stable. Idéal pour progresser en force.", db: "Haltères : plus d’amplitude, et chaque côté travaille seul, ce qui corrige les déséquilibres. Prévois une charge un peu plus légère." }, D_INC = { id: "inc", l: "Inclinaison", o: [["inc", "Incliné"], ["plat", "Plat"], ["dec", "Décliné"]] }, D_INCX = { inc: "Incliné (banc à 30-45°) : cible surtout le haut des pectoraux et fait davantage travailler l’avant des épaules.", plat: "Plat : travaille l’ensemble des pectoraux. C’est la version où tu es le plus fort.", dec: "Décliné (tête plus basse que les hanches) : met l’accent sur le bas des pectoraux, avec moins de contrainte pour les épaules." }, V1 = (id, l, lb, opts) => ({ lb, d: [{ id, l, o: opts.map((o) => [o[0], o[1], o[4]]) }], x: { [id]: Object.fromEntries(opts.map((o) => [o[0], o[2]])) }, c: Object.fromEntries(opts.map((o) => [o[0], o[3]])) }), EQB = (lb, bar2, db) => ({ lb, d: [D_EQ], x: { eq: D_EQX }, c: { bar: bar2, db } }), VFAM = [
   { lb: "Développé couché", d: [{ id: "eq", l: "Matériel", o: [...D_EQ.o, ["smith", "Smith", IC_SMITH]] }, D_INC], x: { eq: { ...D_EQX, smith: "Smith : la barre est guidée sur des rails. Plus de sécurité sans pareur et tu te concentres sur les pectoraux, mais les muscles stabilisateurs travaillent moins." }, inc: D_INCX }, c: {
@@ -1952,6 +2044,7 @@ S = Object.assign(def(), S && typeof S == "object" ? S : {});
 S.hist && S.hist.length && !S.xpv2 && (S._xpOld = S.hist.reduce((a, x) => a + (x && x.n > 0 ? Math.round((x.n * 10 + 50) * (x.m || 1)) : 0), 0));
 S.xpv2 = 1;
 S.meals = S.meals || {};
+S.mfav = S.mfav || [];
 S.f2 == "Vaste latéral" && (S.f2 = "Chef latéral");
 ["prog", "suivi", "accueil", "nutri", "profil"].includes(S.tab) || (S.tab = "accueil");
 const DEF = Object.keys(WK), ORIG = JSON.parse(JSON.stringify(WK));
@@ -3021,6 +3114,8 @@ function clAct(a, v) {
     qrScan();
   else if (a == "sbinv")
     qrOpen("app");
+  else if (a == "sbbat")
+    batOpen();
   else if (a == "sbduel")
     duelOpen(v);
   else if (a == "sbsoc")
@@ -3214,6 +3309,8 @@ function socGo(v) {
     c && c.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 60);
   v = String(v || "feed");
+  if (v == "dm") return socOpen({ v: "inbox" });
+  if (v.startsWith("dm:")) return dmWith(v.slice(3));
   if (v.startsWith("story:")) return socStoryOpen(v.slice(6));
   if (v == "addstory") return socOpen({ v: "new", k: "story" });
   if (v == "addpost") return socOpen({ v: "new", k: "post" });
@@ -3225,7 +3322,7 @@ function socOpen(view) {
   let o = document.getElementById("soc");
   if (!o) {
     o = document.createElement("div"), o.id = "soc", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", "Evo Social"), document.body.appendChild(o), document.documentElement.classList.add("socon"), SOC.st = [];
-    o.addEventListener("click", socClick), o.addEventListener("input", socInput), o.addEventListener("change", socChange);
+    o.addEventListener("click", socClick), o.addEventListener("input", socInput), o.addEventListener("change", socChange), o.addEventListener("keydown", dmKey), o.addEventListener("scroll", dmScrollEv, !0), o.addEventListener("pointerdown", dmPd), o.addEventListener("contextmenu", dmCtx);
     if (!CL.demo && S.age && +S.age < 18 && !S.socI) {
       S.socI = 1, save(), socDo("prof", { is_private: !0 }).then(() => SOC.P[CL.uid] && (SOC.P[CL.uid].private = !0, socR())).catch(() => 0), SOC.msg = "Comme tu as moins de 18 ans, ton compte est privé : tu choisis qui peut te suivre. Tu peux changer ça dans Modifier le profil.";
     } else S.socI || (S.socI = 1, save());
@@ -3236,14 +3333,15 @@ function socEnter(v) {
   v.v == "feed" && (SOC.feed == null && socLoadFeed(), socLoadStories(1).then(socR), SOC.req == null && socLoadReq());
   v.v == "prof" && !SOC.P[v.id] && !SOC.L[v.id] && socLoadProf(v.id);
   v.v == "me" && socLoadReq();
+  /^(inbox|dmreq|chat)$/.test(v.v) ? dmEnter(v) : dmLive();
 }
 function socBack() {
   if (SOC.sheet) return SOC.sheet = null, socR();
-  SOC.st.pop(), SOC.err = "", SOC.st.length ? socR(1) : socClose();
+  SOC.st.pop(), SOC.err = "", SOC.st.length ? (socR(1), /^(inbox|dmreq|chat)$/.test(socTop().v) && dmEnter(socTop())) : socClose();
 }
 function socClose() {
   const o = document.getElementById("soc");
-  o && o.remove(), document.documentElement.classList.remove("socon"), SOC.st = [], SOC.sheet = null, SOC.nw && SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw = null, S.step == "home" && S.tab == "accueil" && render();
+  dmStop(), o && o.remove(), document.documentElement.classList.remove("socon"), SOC.st = [], SOC.sheet = null, SOC.nw && SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw = null, S.step == "home" && S.tab == "accueil" && render();
 }
 function socTab(v) {
   SOC.err = "", SOC.msg = "";
@@ -3257,9 +3355,9 @@ function socR(top) {
   const o = document.getElementById("soc");
   if (!o) return;
   const b0 = o.querySelector(".socb"), y = b0 ? b0.scrollTop : 0, t = socTop(), ae = document.activeElement, fid = ae && o.contains(ae) && ae.id, sel = fid && ae.selectionStart;
-  o.innerHTML = `<div class="soch">${socHead(t)}</div><div class="socb">${SOC.msg ? `<p class="socmsg" role="status">${esc(SOC.msg)}<button data-s="msgx" aria-label="Fermer">✕</button></p>` : ""}${socBody(t)}</div>${t.v == "new" ? "" : socNav(t)}${SOC.sheet ? socSheet() : ""}`;
+  o.innerHTML = `<div class="soch">${socHead(t)}</div><div class="socb">${SOC.msg ? `<p class="socmsg" role="status">${esc(SOC.msg)}<button data-s="msgx" aria-label="Fermer">✕</button></p>` : ""}${socBody(t)}</div>${t.v == "chat" ? dmComposer(t) : t.v == "new" || t.v == "dmnew" ? "" : socNav(t)}${SOC.sheet ? socSheet() : ""}`;
   const b = o.querySelector(".socb");
-  b && (b.scrollTop = top ? 0 : y);
+  b && (b.scrollTop = top ? 0 : y), t.v == "chat" && top && dmScroll(b, 1);
   if (fid) {
     const n = document.getElementById(fid);
     n && (n.focus(), sel != null && n.setSelectionRange && n.setSelectionRange(sel, sel));
@@ -3268,7 +3366,8 @@ function socR(top) {
 }
 function socHead(t) {
   const back = SOC.st.length > 1 ? `<button class="socib" data-s="back" aria-label="Retour">${socIc.back}</button>` : `<button class="socib" data-s="close" aria-label="Fermer Evo Social">${socIc.x}</button>`;
-  if (t.v == "feed") return `${back}<h2 class="soclg">Evo <span>Social</span></h2><button class="socib" data-s="tab" data-v="reqs" aria-label="Demandes d’abonnement">${socIc.heart}${SOC.req && SOC.req.length ? `<i class="socdot">${SOC.req.length}</i>` : ""}</button>`;
+  if (/^(inbox|dmreq|chat|dmnew)$/.test(t.v)) return dmHead(t, back);
+  if (t.v == "feed") return `${back}<span class="socib"></span><h2 class="soclg">Evo <span>Social</span></h2><button class="socib" data-s="tab" data-v="reqs" aria-label="Demandes d’abonnement">${socIc.heart}${SOC.req && SOC.req.length ? `<i class="socdot">${SOC.req.length}</i>` : ""}</button><button class="socib" data-s="dmgo" aria-label="Messages">${socIc.send}${dmBadge()}</button>`;
   if (t.v == "prof") {
     const p = SOC.P[t.id], me = t.id == CL.uid;
     return `${back}<h2>${p && p.pseudo ? esc(p.pseudo) : ""}${p && p.private ? ` <span class="soclk">${socIc.lock}</span>` : ""}</h2>${me ? `<button class="socib" data-s="edit" aria-label="Modifier le profil">${socIc.dots}</button>` : p && p.pseudo ? `<button class="socib" data-s="umenu" data-v="${esc(t.id)}" aria-label="Options">${socIc.dots}</button>` : "<span class='socib'></span>"}`;
@@ -3281,7 +3380,7 @@ function socNav(t) {
   return `<nav class="socn" aria-label="Navigation Evo Social"><button class="${on("feed")}" data-s="tab" data-v="feed" aria-label="Fil">${socIc.home}</button><button class="${on("search")}" data-s="tab" data-v="search" aria-label="Rechercher">${socIc.search}</button><button data-s="tab" data-v="add" aria-label="Publier">${socIc.plus}</button><button class="${on("me")}" data-s="tab" data-v="me" aria-label="Mon profil">${socAv({ id: CL.uid, pseudo: CL.ps }, "sm")}</button></nav>`;
 }
 function socBody(t) {
-  return t.v == "feed" ? socFeedH() : t.v == "prof" ? socProfH(t.id) : t.v == "search" ? socSearchH() : t.v == "new" ? socNewH() : t.v == "list" ? socListH(t) : t.v == "post" ? socPostOne(t.id) : t.v == "edit" ? socEditH() : t.v == "me" ? socReqH() : "";
+  return t.v == "inbox" ? dmInboxH() : t.v == "dmreq" ? dmReqH() : t.v == "dmnew" ? dmNewH() : t.v == "chat" ? dmChatH(t) : t.v == "feed" ? socFeedH() : t.v == "prof" ? socProfH(t.id) : t.v == "search" ? socSearchH() : t.v == "new" ? socNewH() : t.v == "list" ? socListH(t) : t.v == "post" ? socPostOne(t.id) : t.v == "edit" ? socEditH() : t.v == "me" ? socReqH() : "";
 }
 function socRing(g, big) {
   const me = g.uid == CL.uid;
@@ -3302,7 +3401,7 @@ function socWk(w) {
 }
 function socPostH(p, solo) {
   const me = p.user_id == CL.uid;
-  return `<article class="spo" data-id="${esc(p.id)}"><header><button class="spu" data-s="prof" data-v="${esc(p.user_id)}">${socAv({ id: p.user_id, pseudo: p.pseudo, ph: p.ph })}<span><b>${esc(p.pseudo)}</b><small>Niv. ${p.level || 1} · ${socAgo(p.created_at)}</small></span></button><button class="socib" data-s="pmenu" data-v="${esc(p.id)}" aria-label="Options de la publication">${socIc.dots}</button></header>${p.img ? `<div class="spim" data-s="dbl" data-v="${esc(p.id)}"><img data-sp="${esc(p.img)}" alt="Photo publiée par ${esc(p.pseudo)}" loading="lazy"><i class="sphb" aria-hidden="true">${socIc.heart}</i></div>` : ""}${socWk(p.workout)}<div class="spac"><button class="splk${p.liked ? " on" : ""}" data-s="like" data-v="${esc(p.id)}" aria-pressed="${p.liked ? "true" : "false"}" aria-label="J’aime">${socIc.heart}</button><span>${p.likes ? socN(p.likes) + " j’aime" : me ? "" : "Sois le premier à aimer"}</span></div>${p.caption ? `<p class="spcap"><b>${esc(p.pseudo)}</b> ${esc(p.caption)}</p>` : ""}</article>`;
+  return `<article class="spo" data-id="${esc(p.id)}"><header><button class="spu" data-s="prof" data-v="${esc(p.user_id)}">${socAv({ id: p.user_id, pseudo: p.pseudo, ph: p.ph })}<span><b>${esc(p.pseudo)}</b><small>Niv. ${p.level || 1} · ${socAgo(p.created_at)}</small></span></button><button class="socib" data-s="pmenu" data-v="${esc(p.id)}" aria-label="Options de la publication">${socIc.dots}</button></header>${p.img ? `<div class="spim" data-s="dbl" data-v="${esc(p.id)}"><img data-sp="${esc(p.img)}" alt="Photo publiée par ${esc(p.pseudo)}" loading="lazy"><i class="sphb" aria-hidden="true">${socIc.heart}</i></div>` : ""}${socWk(p.workout)}<div class="spac"><button class="splk${p.liked ? " on" : ""}" data-s="like" data-v="${esc(p.id)}" aria-pressed="${p.liked ? "true" : "false"}" aria-label="J’aime">${socIc.heart}</button><button class="splk" data-s="dmshare" data-v="${esc(p.id)}" aria-label="Envoyer en message">${socIc.send}</button><span>${p.likes ? socN(p.likes) + " j’aime" : me ? "" : "Sois le premier à aimer"}</span></div>${p.caption ? `<p class="spcap"><b>${esc(p.pseudo)}</b> ${esc(p.caption)}</p>` : ""}</article>`;
 }
 function socFeedH() {
   const F = SOC.feed;
@@ -3312,16 +3411,23 @@ function socFollowBtn(p) {
   if (p.i_blocked) return `<button class="b g" data-s="unblock" data-v="${esc(p.id)}">Débloquer</button>`;
   return p.me_status == "accepted" ? `<button class="b g" data-s="unfollow" data-v="${esc(p.id)}">Abonné ✓</button>` : p.me_status == "pending" ? `<button class="b g" data-s="unfollow" data-v="${esc(p.id)}">Demande envoyée</button>` : `<button class="b p" data-s="follow" data-v="${esc(p.id)}">${p.follows_me ? "S’abonner en retour" : "S’abonner"}</button>`;
 }
+function socFrH(p, G) {
+  const f = frameH(p.level || 1), m = f.match(/^<div class="avw" style="width:([\d.]+)px;height:([\d.]+)px"/), av = (st) => `<${G ? `button data-s="story" data-v="${esc(p.id)}" aria-label="Voir sa story"` : "span"} class="ava sfav${G ? " sfst" + (G.seen ? " seen" : "") : ""}" style="${st}">${socAv(p)}</${G ? "button" : "span"}>`;
+  let h = f.replace(/<button class="ava ppb"[^>]*?style="([^"]*)"[^>]*>[\s\S]*?<span class="ppc">[\s\S]*?<\/span><\/button>/, (_, st) => av(st)).replace(/<button class="ppx"[\s\S]*?<\/button>/, "");
+  return m ? `<div class="sfr" style="${Math.max(+m[1], +m[2]) > 200 ? "left:-28px;top:-72px" : "left:-8px;top:-32px"};--pfs:${Math.min(1.05, 210 / Math.max(+m[1], +m[2])).toFixed(3)}">${h}</div>` : h;
+}
 function socProfH(id) {
   const p = SOC.P[id], me = id == CL.uid;
   if (!p) return '<p class="socmu">Chargement…</p>';
   if (p.err) return `<p class="socerr">${esc(p.err)}</p>`;
   if (p.gone) return '<div class="socempty"><b>Profil introuvable</b><p>Ce compte n’existe plus ou n’est pas disponible.</p></div>';
   const G = socGroups().find((g) => g.uid == id), cs = p.can_see, L = p.list || [], cnt = (k, n, l) => `<button class="spcn" ${cs ? `data-s="list" data-v="${esc(id)}|${k}"` : "disabled"}><b>${socN(n)}</b><small>${l}</small></button>`;
-  return `<div class="spf"><div class="spft">${G ? `<button class="sst big" data-s="story" data-v="${esc(id)}" aria-label="Voir sa story"><span class="sring${G.seen ? " seen" : ""}">${socAv(p, "xl")}</span></button>` : socAv(p, "xl")}<div class="spcs"><span class="spcn"><b>${socN(p.posts)}</b><small>publications</small></span>${cnt("followers", p.followers, "abonnés")}${cnt("following", p.following, "abonnements")}</div></div>
- <p class="spnm"><b>${esc(p.pseudo)}</b><span class="tg">Niv. ${p.level || 1}${p.title ? " · " + esc(p.title) : ""}</span></p>${p.bio ? `<p class="spbio">${esc(p.bio)}</p>` : me ? '<p class="spbio socmu2">Ajoute une bio pour te présenter.</p>' : ""}
- <p class="spst"><span>🏋️ ${socN(p.sessions)} séances</span><span>🔥 ${socN(p.streak)} de série</span>${p.follows_me && !me ? "<span>Te suit</span>" : ""}</p>
- <div class="spbt">${me ? '<button class="b g" data-s="edit">Modifier le profil</button><button class="b g" data-s="tab" data-v="add">Publier</button>' : socFollowBtn(p)}</div></div>
+  const Lv = p.level || 1, xa = xpAt(Lv), xb = xpAt(Lv + 1), hx = p.xp != null && +p.xp >= xa, xpp = hx ? Math.max(0, Math.min(100, (p.xp - xa) / (xb - xa) * 100)) : 0;
+  const st = (n, l, k) => `<${k && cs ? `button data-s="list" data-v="${esc(id)}|${k}"` : "span"} class="pfst"><b>${socN(n)}</b><small>${l}</small></${k && cs ? "button" : "span"}>`;
+  return `<div class="spf spf3"><div class="pfhd"><div class="pfav">${socFrH(p, G)}</div><div class="pfrc"><b class="pfps">${esc(p.pseudo)}${p.follows_me && !me ? ' <small class="spfm">Te suit</small>' : ""}</b><div class="pfsts">${st(p.sessions, "séances")}${st(p.streak, "série")}${st(p.followers, "abonnés", "followers")}</div></div></div>
+ <div class="pxd" role="${hx ? "progressbar" : "img"}" aria-label="Niveau ${Lv}"${hx ? ` aria-valuenow="${Math.round(xpp)}" aria-valuemax="100"` : ""}><span class="pxdl">${Lv}</span><div class="pxdb"><i style="width:${hx ? xpp.toFixed(1) : 0}%"></i></div><span class="pxdl nx">${Lv + 1}</span></div><p class="pxdt">${hx ? `Plus que <b>${fr(Math.max(0, xb - p.xp))} XP</b> avant le niveau ${Lv + 1}` : `Niveau ${Lv}${p.title ? ` · <b>${esc(p.title)}</b>` : ""}`}</p>
+ ${p.bio ? `<p class="pfbio">${esc(p.bio)}</p>` : me ? '<p class="pfbio socmu2">Ajoute une bio pour te présenter.</p>' : ""}
+ <div class="pfbt spbt3">${me ? '<button class="b g" data-s="edit">Modifier le profil</button><button class="b g" data-s="tab" data-v="add">Publier</button>' : socFollowBtn(p) + (p.i_blocked ? "" : `<button class="b g" data-s="dmto" data-v="${esc(id)}">Message</button>`)}</div></div>
  ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}
  ${!cs ? `<div class="socempty">${socIc.lock}<b>${p.i_blocked ? "Tu as bloqué ce compte" : "Ce compte est privé"}</b><p>${p.i_blocked ? "Débloque-le pour revoir son contenu." : "Abonne-toi pour voir ses publications et ses stories."}</p></div>` : L.length ? `<div class="spg">${L.map((x) => `<button class="spgt" data-s="post" data-v="${esc(x.id)}" aria-label="Publication du ${new Date(x.created_at).toLocaleDateString("fr-FR")}">${x.img ? `<img data-sp="${esc(x.img)}" alt="" loading="lazy">` : `<span class="spgw" style="background:${SOCBG[(x.id.charCodeAt(0) || 0) % 7]}">${socIc.dumb}<b>${esc((x.workout && x.workout.w) || "Séance")}</b><small>${socN(x.workout && x.workout.vol)} kg</small></span>`}${x.img && x.workout ? `<i class="spgb">${socIc.dumb}</i>` : ""}</button>`).join("")}</div>` : `<div class="socempty"><b>Aucune publication</b>${me ? '<p>Partage une séance ou une photo : tes abonnés la verront dans leur fil.</p>' : ""}</div>`}`;
 }
@@ -3408,7 +3514,7 @@ function socWkOf(h, hk) {
 }
 function socSheet() {
   const s = SOC.sheet, it = (lbl, a, v, red) => `<button class="${red ? "red" : ""}" data-s="${a}" data-v="${esc(v || "")}">${lbl}</button>`;
-  let h = "";
+  let h = /^dm/.test(s.k) ? dmSheet(s) : "";
   if (s.k == "add") h = `<p class="sshh">Créer</p>${it(`${socIc.dumb} Publication (photo ou séance)`, "newpost")}${it(`${socIc.cam} Story (24 h)`, "newstory")}`;
   else if (s.k == "post") {
     const p = socFindPost(s.id), me = p && p.user_id == CL.uid;
@@ -3474,6 +3580,7 @@ async function socClick(e) {
   const a = t.dataset.s, v = t.dataset.v;
   if (a == "shx" && t.classList.contains("ssh") && e.target != t) return;
   if (a != "msgx" && a != "shx" && SOC.msg && !/^(like|dbl)$/.test(a)) SOC.msg = "";
+  if (/^dm/.test(a) || a == "post2") return dmClick(a, v, t, e);
   switch (a) {
     case "close": return socClose();
     case "back": return SOC.ed = null, socBack();
@@ -3526,7 +3633,7 @@ async function socClick(e) {
       } catch (e2) {
         SOC.err = socErr(e2);
       }
-      return SOC.sheet = null, SOC.blk = null, socLoadProf(v);
+      return SOC.sheet = null, SOC.blk = null, DM.inbox = null, socTop().v == "chat" && (SOC.st.pop(), SOC.st.length || SOC.st.push({ v: "inbox" }), socEnter(socTop())), socLoadProf(v);
     case "unblock":
       try {
         await socDo("unblock", v);
@@ -3593,6 +3700,7 @@ async function socClick(e) {
   }
 }
 function socInput(e) {
+  if (dmInput(e)) return;
   const t = e.target;
   t.id == "socq" ? (SOC.q = t.value, socSearch()) : t.id == "socbio" ? (SOC.ed = SOC.ed || {}, SOC.ed.bio = t.value, (t.previousElementSibling || {}).innerHTML = `Bio <small>(${t.value.length}/150)</small>`) : t.id == "soccap" ? SOC.nw && (SOC.nw.cap = t.value) : t.id == "soctxt" && SOC.nw && (SOC.nw.txt = t.value, (() => {
     const p = document.querySelector(".snsx"), b = document.querySelector(".snpub");
@@ -3712,7 +3820,7 @@ function socDemoImg(c1, c2, em, w, h) {
 function socDemoInit() {
   if (SOCD) return SOCD;
   const fr = clDemoFr(), U = {}, H = 36e5, ago = (h) => new Date(Date.now() - h * H).toISOString();
-  fr.forEach((f) => U[f.id] = { id: f.id, pseudo: f.p.pseudo, level: f.p.level, title: f.p.title, ph: f.p.stats.ph || "", bio: "", private: !1, sessions: f.p.sessions, streak: f.p.streak, week: f.p.week_sessions });
+  fr.forEach((f) => U[f.id] = { id: f.id, pseudo: f.p.pseudo, level: f.p.level, title: f.p.title, ph: f.p.stats.ph || "", bio: "", private: !1, sessions: f.p.sessions, streak: f.p.streak, week: f.p.week_sessions, xp: f.p.xp });
   U.d1.bio = "Coach du dimanche 🏋️ Objectif 140 kg au squat", U.d2.bio = "Muscu + course à pied. Toujours partante pour un duel 💪", U.d4.private = !0, U.d6 = { id: "d6", pseudo: "Nina.run", level: 6, title: xpTitle(6), ph: clDemoPh("#06C2E8", "🏃"), bio: "Fractionné le mardi, jambes le jeudi.", private: !1, sessions: 41, streak: 6, week: 3 };
   const me = { id: "demo", pseudo: CL.ps, level: xpLv(xpTot()).L, title: xpTitle(xpLv(xpTot()).L), ph: S.ppt || "", bio: "", private: !1, sessions: S.hist.length, streak: 0, week: 0 };
   U.demo = me;
@@ -3805,6 +3913,580 @@ function socDemoDo(op, x) {
     }
   }
 }
+/* =====================================================================
+   Evo Social : messages privés (conversations à deux, façon Instagram)
+   (tables soc_convs / soc_conv_users / soc_msgs : voir supabase/evo_messages.sql)
+   ===================================================================== */
+socIc.send = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 3.5L10.2 13.8M21.5 3.5l-6.6 17.2-4.7-6.9-7.2-3.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+socIc.pen = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>';
+const DM = { inbox: null, il: 0, C: {}, dr: {}, q: "", qr: null, qt: 0, n: 0, r: 0, ut: 0, ul: 0, ws: null, wj: 0, pt: 0, stick: 1, lp: 0, uid: null };
+const dmErr = (e) => {
+  const m = JSON.stringify(e || "");
+  return /request_limit/.test(m) ? "Tu as déjà envoyé 3 messages : attends que cette personne accepte ta demande." : /rate_limit/.test(m) ? "Tu as envoyé beaucoup de messages aujourd’hui. Réessaie demain." : /blocked/.test(m) ? "Tu ne peux pas écrire à ce compte." : /bad_target/.test(m) ? "Ce compte n’est pas disponible." : /bad_post/.test(m) ? "Cette publication n’est plus disponible." : /evo_dm|soc_msgs|soc_conv|PGRST202|42P01/.test(m) ? "Les messages ne sont pas encore activés sur le serveur (fichier evo_messages.sql à lancer dans Supabase)." : socErr(e);
+};
+function dmSync() {
+  const u = CL && CL.uid;
+  DM.uid != u && (dmStop(), Object.assign(DM, { uid: u, inbox: null, C: {}, dr: {}, q: "", qr: null, n: 0, r: 0, ut: 0 }));
+}
+async function dmRpc(fn, b) {
+  return CL.demo ? dmDemo(fn, b || {}) : sbF("/rest/v1/rpc/" + fn, { m: "POST", b: b || {} });
+}
+/* pastille du nombre de conversations non lues (Profil, en-tête du fil) */
+function dmUnread(force) {
+  if (!socOn() || DM.ul || !force && Date.now() - DM.ut < 45e3) return;
+  DM.ul = 1, dmSync();
+  dmRpc("evo_dm_unread").then((r) => {
+    const n = r && +r.n || 0, q = r && +r.r || 0, ch = n != DM.n || q != DM.r;
+    DM.n = n, DM.r = q, DM.ut = Date.now(), DM.ul = 0;
+    ch && (document.getElementById("soc") ? socR() : S.step == "home" && (S.tab == "accueil" || S.tab == "profil" && !S.pm) && render());
+  }).catch(() => (DM.ul = 0, DM.ut = Date.now()));
+}
+function dmBadge() {
+  socOn() && dmUnread();
+  const n = DM.n + DM.r;
+  return n ? `<i class="socdot">${n > 9 ? "9+" : n}</i>` : "";
+}
+/* ---------- chargements ---------- */
+async function dmLoadInbox() {
+  if (DM.il) return;
+  DM.il = 1, dmSync();
+  try {
+    DM.inbox = await dmRpc("evo_dm_inbox") || [], DM.err = "";
+    DM.n = DM.inbox.filter((c) => c.status == "ok" && +c.unread > 0).length, DM.r = DM.inbox.filter((c) => c.status == "request").length, DM.ut = Date.now();
+  } catch (e) {
+    DM.inbox = DM.inbox || [], DM.err = dmErr(e);
+  }
+  DM.il = 0, dmPaint();
+}
+function dmConv(c) {
+  return DM.C[c] || (DM.C[c] = { msgs: null, more: 0, l: 0, st: "ok", ost: "ok", oread: null, err: "" });
+}
+async function dmLoadChat(t, older) {
+  const C = dmConv(t.c);
+  if (C.l) return;
+  C.l = 1;
+  try {
+    const before = older && C.msgs && C.msgs.length ? C.msgs[0].created_at : null, r = await dmRpc("evo_dm_msgs", { c: t.c, before });
+    if (!r) throw { msg: "bad_target" };
+    const L = (r.msgs || []).slice().reverse();
+    C.st = r.status || "ok", C.ost = r.other_status || "ok", C.oread = r.other_read, C.err = "";
+    if (older) C.msgs = L.concat(C.msgs || []);
+    else {
+      const pend = (C.msgs || []).filter((m) => m.tmp), ids = new Set(L.map((m) => m.id));
+      C.msgs = L.concat(pend.filter((m) => !ids.has(m.id)));
+      C.more = (r.msgs || []).length >= 40;
+    }
+    older && (C.more = (r.msgs || []).length >= 40);
+    C.st == "ok" && dmRead(t.c);
+  } catch (e) {
+    C.msgs = C.msgs || [], C.err = dmErr(e);
+  }
+  C.l = 0, dmPaint(older ? 0 : 1);
+}
+function dmRead(c) {
+  const ib = DM.inbox && DM.inbox.find((x) => x.id == c);
+  ib && +ib.unread && (ib.unread = 0, DM.n = Math.max(0, DM.n - 1));
+  dmRpc("evo_dm_read", { c }).catch(() => 0);
+}
+/* ---------- temps réel (Supabase Realtime) + relève de secours ---------- */
+function dmLive() {
+  if (!document.getElementById("soc") || !socOn()) return dmStop();
+  clearTimeout(DM.pt);
+  const t = socTop(), joined = DM.ws && DM.wj;
+  DM.pt = setTimeout(() => {
+    const v = socTop();
+    v.v == "chat" ? dmLoadChat(v) : v.v == "inbox" || v.v == "dmreq" ? dmLoadInbox() : dmUnread(1);
+    dmLive();
+  }, t.v == "chat" ? joined ? 3e4 : 4e3 : t.v == "inbox" || t.v == "dmreq" ? joined ? 6e4 : 12e3 : 6e4);
+  CL.demo || DM.ws || dmWs();
+}
+function dmWs() {
+  if (CL.demo || DM.ws || typeof WebSocket == "undefined") return;
+  let ws;
+  try {
+    ws = new WebSocket(SB_URL.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(SB_KEY) + "&vsn=1.0.0");
+  } catch {
+    return;
+  }
+  DM.ws = ws, DM.wj = 0;
+  let ref = 0, hb = 0;
+  const tx = (topic, event, payload) => ws.readyState == 1 && ws.send(JSON.stringify({ topic, event, payload, ref: String(++ref) }));
+  ws.onopen = async () => {
+    Date.now() > (CL.exp || 0) - 6e4 && await clRefresh().catch(() => 0);
+    tx("realtime:evo-dm", "phx_join", { config: { broadcast: { self: !1 }, presence: { key: "" }, postgres_changes: [{ event: "*", schema: "public", table: "soc_msgs" }, { event: "UPDATE", schema: "public", table: "soc_conv_users" }], private: !1 }, access_token: CL.at });
+    hb = setInterval(() => {
+      tx("phoenix", "heartbeat", {}), DM.at != CL.at && (DM.at = CL.at, tx("realtime:evo-dm", "access_token", { access_token: CL.at }));
+    }, 25e3), DM.at = CL.at;
+  };
+  ws.onmessage = (ev) => {
+    let m;
+    try {
+      m = JSON.parse(ev.data);
+    } catch {
+      return;
+    }
+    if (m.event == "phx_reply" && m.topic == "realtime:evo-dm" && m.payload && m.payload.status == "ok") return DM.wj = 1;
+    if (m.event == "postgres_changes" && m.payload && m.payload.data) return dmOnChange(m.payload.data);
+    m.event == "phx_error" && (DM.wj = 0);
+  };
+  ws.onclose = () => {
+    clearInterval(hb), DM.ws == ws && (DM.ws = null, DM.wj = 0, document.getElementById("soc") && setTimeout(() => !DM.ws && document.getElementById("soc") && dmWs(), 5e3));
+  };
+  ws.onerror = () => 0;
+}
+function dmStop() {
+  clearTimeout(DM.pt), DM.pt = 0;
+  const w = DM.ws;
+  DM.ws = null, DM.wj = 0, w && w.close();
+}
+function dmOnChange(d) {
+  const r = d.record || {}, o = d.old_record || {}, t = socTop();
+  if (d.table == "soc_msgs") {
+    const c = r.conv_id || o.conv_id, C = c && DM.C[c];
+    if (d.type == "INSERT" && r.id) {
+      if (C && C.msgs && !C.msgs.some((m) => m.id == r.id)) {
+        const i = C.msgs.findIndex((m) => m.tmp && m.sender == r.sender && m.body == r.body && m.kind == r.kind);
+        i >= 0 ? C.msgs[i] = Object.assign(r, { post: C.msgs[i].post }) : C.msgs.push(r);
+        r.kind == "post" && !r.post && t.v == "chat" && t.c == c && setTimeout(() => dmLoadChat(t), 300);
+      }
+      r.sender != CL.uid && (t.v == "chat" && t.c == c ? C && C.st == "ok" && dmRead(c) : DM.ut = 0);
+    } else if (d.type == "UPDATE" && C && C.msgs) C.msgs.forEach((m) => m.id == r.id && (m.liked = r.liked));
+    else if (d.type == "DELETE") for (const k in DM.C) DM.C[k].msgs && (DM.C[k].msgs = DM.C[k].msgs.filter((m) => m.id != o.id));
+    t.v == "inbox" || t.v == "dmreq" ? dmLoadInbox() : t.v == "chat" ? dmPaint(t.c == c ? DM.stick : 0) : dmUnread(1);
+    return;
+  }
+  if (d.table == "soc_conv_users" && r.user_id && r.user_id != CL.uid) {
+    const C = DM.C[r.conv_id];
+    C && (C.oread = r.read_at, C.ost = r.status), t.v == "chat" && t.c == r.conv_id && dmPaint();
+  }
+}
+/* ---------- ouverture ---------- */
+async function dmWith(uid, card) {
+  if (!uid || uid == CL.uid) return;
+  dmSync();
+  const ib = DM.inbox && DM.inbox.find((x) => x.uid == uid), p = SOC.P[uid];
+  card = card || (ib ? { id: uid, pseudo: ib.pseudo, ph: ib.ph, level: ib.level } : p && p.pseudo ? { id: uid, pseudo: p.pseudo, ph: p.ph, level: p.level } : null);
+  if (ib) return socOpen({ v: "chat", c: ib.id, u: card });
+  SOC.busy = 1;
+  try {
+    const c = await dmRpc("evo_dm_open", { p: uid });
+    card || (card = ((await socRpc("evo_soc_cards", { ids: [uid] }).catch(() => [])) || [])[0] || { id: uid, pseudo: "?" });
+    SOC.busy = 0, SOC.sheet = null, document.getElementById("soc") ? socOpen({ v: "chat", c, u: card }) : socOpen({ v: "chat", c, u: card });
+  } catch (e) {
+    SOC.busy = 0, SOC.err = dmErr(e), socR();
+  }
+}
+function dmEnter(v) {
+  dmSync();
+  v.v == "inbox" || v.v == "dmreq" ? dmLoadInbox() : v.v == "chat" && (DM.stick = 1, dmLoadChat(v)), dmLive();
+}
+/* ---------- affichage ---------- */
+function dmHead(t, back) {
+  if (t.v == "chat") {
+    const u = t.u || {};
+    return `${back}<button class="spu dmhu" data-s="prof" data-v="${esc(u.id || "")}">${socAv(u, "dmav")}<span><b>${esc(u.pseudo || "")}</b><small>Niv. ${u.level || 1} · Voir le profil</small></span></button><button class="socib" data-s="dmmenu" aria-label="Options de la conversation">${socIc.dots}</button>`;
+  }
+  if (t.v == "inbox") return `${back}<h2>${esc(CL.ps || "Messages")}</h2><button class="socib" data-s="dmnew" aria-label="Nouveau message">${socIc.pen}</button>`;
+  return `${back}<h2>${t.v == "dmreq" ? "Demandes de messages" : "Nouveau message"}</h2><span class="socib"></span>`;
+}
+function dmPrev(c) {
+  const me = c.sender == CL.uid, t = c.kind == "heart" ? "❤️" : c.kind == "post" ? "a partagé une publication" : c.body || "";
+  return (me ? "Toi : " : c.kind == "post" ? esc(c.pseudo) + " " : "") + esc(t);
+}
+function dmRow(c) {
+  const un = +c.unread > 0 && c.status == "ok";
+  return `<button class="dmr${un ? " dmun" : ""}" data-s="dmopen" data-v="${esc(c.id)}">${socAv({ id: c.uid, pseudo: c.pseudo, ph: c.ph })}<span class="dmrt"><b>${esc(c.pseudo)}</b><small><span>${dmPrev(c)}</span><em> · ${socAgo(c.last_at)}</em></small></span>${un ? '<i class="dmdot" aria-label="Non lu"></i>' : ""}</button>`;
+}
+function dmInboxH() {
+  const I = DM.inbox, q = DM.q.trim().toLowerCase(), ok = (I || []).filter((c) => c.status == "ok" && (!q || c.pseudo.toLowerCase().includes(q))), rq = (I || []).filter((c) => c.status == "request");
+  return `<div class="socsr"><input id="dmq" type="search" placeholder="Rechercher" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" value="${esc(DM.q)}" aria-label="Rechercher une conversation"></div>
+ <div class="dmih"><b>Messages</b>${rq.length ? `<button class="cllk" data-s="dmreqs">Demandes (${rq.length})</button>` : '<span class="socmu2">Demandes</span>'}</div>
+ ${DM.err ? `<p class="socerr">${esc(DM.err)}</p>` : ""}
+ ${I == null ? '<p class="socmu">Chargement…</p>' : ok.length ? `<div class="sul">${ok.map(dmRow).join("")}</div>` : q ? `<p class="socmu">Aucune conversation avec « ${esc(DM.q.trim())} ».</p><button class="socmore" data-s="dmnew">Écrire à quelqu’un d’autre</button>` : `<div class="socempty">${socIc.send}<b>Tes messages</b><p>Envoie des messages privés à tes amis et aux membres d’Evo que tu suis.</p><button class="b p" data-s="dmnew">Envoyer un message</button></div>`}`;
+}
+function dmReqH() {
+  const rq = (DM.inbox || []).filter((c) => c.status == "request");
+  return `<p class="socmu2 dmrqi">Ces personnes ne font pas partie de tes abonnements. Elles ne sauront pas que tu as vu leur demande tant que tu ne l’as pas acceptée.</p>${DM.inbox == null ? '<p class="socmu">Chargement…</p>' : rq.length ? `<div class="sul">${rq.map(dmRow).join("")}</div>` : '<div class="socempty"><b>Aucune demande</b><p>Les messages des personnes que tu ne suis pas arrivent ici.</p></div>'}`;
+}
+function dmNewH() {
+  const fr = (CLU.fr || []).filter((f) => f.st == "accepted"), q = DM.q.trim(), row = (u) => `<div class="sur"><button class="spu" data-s="dmto" data-v="${esc(u.id)}">${socAv(u)}<span><b>${esc(u.pseudo)}</b><small>Niv. ${u.level || 1}</small></span></button></div>`;
+  return `<div class="socsr"><input id="dmq2" type="search" placeholder="À : rechercher un pseudo" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" value="${esc(DM.q)}" aria-label="Rechercher un pseudo"></div>${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}<div id="dmqr">${q.length < 2 ? "" : DM.qr == null ? '<p class="socmu">Recherche…</p>' : DM.qr.length ? `<div class="sul">${DM.qr.map(row).join("")}</div>` : `<p class="socmu">Aucun pseudo ne commence par « ${esc(q)} ».</p>`}</div>${q.length < 2 && fr.length ? `<p class="socsl">Suggestions</p><div class="sul">${fr.map((f) => row({ id: f.id, pseudo: f.p.pseudo, level: f.p.level, ph: f.p.stats && f.p.stats.ph })).join("")}</div>` : ""}`;
+}
+const dmDay = (d) => {
+  const t = new Date(d), n = new Date(), y = new Date(Date.now() - 864e5), hm = t.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  return t.toDateString() == n.toDateString() ? hm : t.toDateString() == y.toDateString() ? "Hier " + hm : Date.now() - t < 6 * 864e5 ? t.toLocaleDateString("fr-FR", { weekday: "long" }) + " " + hm : t.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + hm;
+};
+function dmPostH(m) {
+  const p = m.post;
+  if (!p) return `<div class="dmpo gone">${socIc.lock}<span>Publication indisponible</span></div>`;
+  return `<button class="dmpo" data-s="post2" data-v="${esc(p.id)}"><span class="dmpoh">${socAv({ id: p.user_id, pseudo: p.pseudo, ph: p.ph }, "dmav")}<b>${esc(p.pseudo)}</b></span>${p.img ? `<img data-sp="${esc(p.img)}" alt="Publication de ${esc(p.pseudo)}">` : `<span class="spgw" style="background:${SOCBG[(p.id.charCodeAt(0) || 0) % 7]}">${socIc.dumb}<b>${esc((p.workout && p.workout.w) || "Séance")}</b><small>${socN(p.workout && p.workout.vol)} kg</small></span>`}${p.caption ? `<small class="dmpoc">${esc(p.caption)}</small>` : ""}</button>`;
+}
+function dmChatH(t) {
+  const C = dmConv(t.c), u = t.u || {}, L = C.msgs, me = CL.uid;
+  if (L == null) return '<p class="socmu">Chargement…</p>';
+  let h = C.more ? `<button class="socmore" data-s="dmolder"${C.l ? " disabled" : ""}>${C.l ? "Chargement…" : "Messages précédents"}</button>` : `<div class="dmint">${socAv(u, "xl")}<b>${esc(u.pseudo || "")}</b><small>Niv. ${u.level || 1} · Evo Social</small><button class="b g sm" data-s="prof" data-v="${esc(u.id || "")}">Voir le profil</button></div>`;
+  let lastMine = -1;
+  L.forEach((m, i) => m.sender == me && !m.tmp && (lastMine = i));
+  L.forEach((m, i) => {
+    const p = L[i - 1], n = L[i + 1], mine = m.sender == me, gap = !p || new Date(m.created_at) - new Date(p.created_at) > 36e5;
+    gap && (h += `<p class="dmts">${dmDay(m.created_at)}</p>`);
+    const first = gap || p.sender != m.sender, last = !n || n.sender != m.sender || new Date(n.created_at) - new Date(m.created_at) > 36e5;
+    const inner = m.kind == "heart" ? '<span class="dmhe">❤️</span>' : m.kind == "post" ? dmPostH(m) + (m.body ? `<span class="dmtx">${esc(m.body)}</span>` : "") : `<span class="dmtx">${esc(m.body).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}</span>`;
+    h += `<div class="dmm${mine ? " me" : ""}${first ? " dmf" : ""}${last ? " dml" : ""}${m.tmp ? " dmtmp" : ""}${m.fail ? " dmfail" : ""}${m.kind != "txt" ? " dmk" + m.kind : ""}">${mine ? "" : last ? socAv(u, "dmxs") : '<span class="sav dmxs dmnil"></span>'}<div class="dmbu" data-s="dmtap" data-v="${esc(m.id)}">${inner}${m.liked ? '<i class="dmlk" aria-label="Aimé">❤️</i>' : ""}</div></div>`;
+    m.fail && (h += `<button class="dmfl" data-s="dmretry" data-v="${esc(m.id)}">Échec de l’envoi. Toucher pour réessayer</button>`);
+    i == lastMine && i == L.length - 1 - L.slice(i + 1).filter((z) => z.tmp).length && (h += `<p class="dmvu">${C.ost == "request" ? "Demande envoyée" : C.oread && new Date(C.oread) >= new Date(m.created_at) ? "Vu" : "Envoyé"}</p>`);
+  });
+  !L.length && (h += `<p class="socmu2 dmst">${C.st == "request" ? "" : "Dis bonjour à " + esc(u.pseudo || "") + " 👋"}</p>`);
+  C.ost == "request" && L.some((m) => m.sender == me) && (h += `<p class="socmu2 dmst">${esc(u.pseudo || "Cette personne")} ne te suit pas : ton message arrive dans ses demandes. Tu pourras en envoyer 3 au maximum tant qu’elle ne l’a pas acceptée.</p>`);
+  return h + (C.err ? `<p class="socerr">${esc(C.err)}</p>` : "");
+}
+function dmComposer(t) {
+  const C = dmConv(t.c), u = t.u || {};
+  if (C.st == "request") return `<div class="dmrq"><p><b>${esc(u.pseudo || "")}</b> veut t’envoyer un message. Accepter ? Cette personne pourra t’écrire et saura que tu as vu ses messages.</p><div><button class="b g sm red" data-s="dmblock">Bloquer</button><button class="b g sm" data-s="dmdecline">Supprimer</button><button class="b p sm" data-s="dmaccept">Accepter</button></div></div>`;
+  const d = DM.dr[t.c] || "";
+  return `<div class="dmc"><textarea id="dmtxt" rows="1" maxlength="1000" placeholder="Écris un message…" aria-label="Message">${esc(d)}</textarea><button class="dmsd${d.trim() ? " on" : ""}" data-s="dmsend" aria-label="${d.trim() ? "Envoyer" : "Envoyer un cœur"}">${d.trim() ? "Envoyer" : "❤️"}</button></div>`;
+}
+/* rafraîchit seulement la zone des messages (évite de fermer le clavier pendant la saisie) */
+function dmPaint(stick) {
+  const o = document.getElementById("soc"), t = socTop();
+  if (!o) return;
+  if (!/^(inbox|dmreq|chat|dmnew)$/.test(t.v)) return SOC.sheet || socR();
+  const b = o.querySelector(".socb");
+  if (t.v != "chat" || !b || !o.querySelector(".dmc,.dmrq")) return socR(), stick && dmScroll(o.querySelector(".socb"), 1);
+  const near = b.scrollHeight - b.scrollTop - b.clientHeight < 80, y0 = b.scrollHeight - b.scrollTop;
+  b.innerHTML = (SOC.msg ? `<p class="socmsg" role="status">${esc(SOC.msg)}<button data-s="msgx" aria-label="Fermer">✕</button></p>` : "") + dmChatH(t), socHyd(b);
+  const C = dmConv(t.c), cp = o.querySelector(".dmc,.dmrq"), want = C.st == "request" ? "dmrq" : "dmc";
+  cp && !cp.classList.contains(want) && cp.insertAdjacentHTML("afterend", dmComposer(t)) == void 0 && cp.remove();
+  stick || near ? dmScroll(b, 1) : stick === 0 && (b.scrollTop = b.scrollHeight - y0);
+}
+function dmScroll(b, on) {
+  if (!b || !on) return;
+  b.scrollTop = b.scrollHeight, requestAnimationFrame(() => b.scrollTop = b.scrollHeight), b.querySelectorAll("img").forEach((i) => i.complete || i.addEventListener("load", () => DM.stick && (b.scrollTop = b.scrollHeight), { once: !0 }));
+}
+function dmGrow(t) {
+  t.style.height = "auto", t.style.height = Math.min(120, t.scrollHeight) + "px";
+}
+/* ---------- actions ---------- */
+async function dmSend(t, kind, body, post) {
+  const C = dmConv(t.c), id = "tmp" + Date.now() + Math.random().toString(36).slice(2, 6), m = { id, tmp: 1, sender: CL.uid, kind, body: body || "", post_id: post || null, post: post && socFindPost(post) ? (() => {
+    const p = socFindPost(post);
+    return { id: p.id, user_id: p.user_id, img: p.img, caption: p.caption, workout: p.workout, pseudo: p.pseudo, ph: p.ph };
+  })() : null, created_at: new Date().toISOString(), liked: !1 };
+  (C.msgs || (C.msgs = [])).push(m), DM.stick = 1, C.err = "", socTop().c == t.c && dmPaint(1);
+  try {
+    const r = await dmRpc("evo_dm_send", { c: t.c, body: body || "", k: kind, post: post || null });
+    const i = C.msgs.findIndex((x) => x.id == id), dup = r && C.msgs.some((x) => x.id == r.id);
+    i >= 0 && (dup ? C.msgs.splice(i, 1) : C.msgs[i] = Object.assign({}, r, { post: m.post })), C.st = "ok";
+    const ib = DM.inbox && DM.inbox.find((x) => x.id == t.c);
+    ib ? Object.assign(ib, { kind, body: body || "", sender: CL.uid, last_at: r && r.created_at || m.created_at, status: "ok" }) : DM.inbox && (DM.inbox = null);
+  } catch (e) {
+    const x = C.msgs.find((z) => z.id == id);
+    x && (x.fail = 1, x.tmp = 0), C.err = dmErr(e);
+  }
+  socTop().c == t.c && dmPaint(1);
+}
+function dmSheet(s) {
+  const it = (lbl, a, v, red) => `<button class="${red ? "red" : ""}" data-s="${a}" data-v="${esc(v || "")}">${lbl}</button>`;
+  if (s.k == "dmmsg") {
+    const t = socTop(), C = dmConv(t.c), m = (C.msgs || []).find((x) => x.id == s.id);
+    if (!m) return "";
+    const mine = m.sender == CL.uid;
+    return `<p class="sshh dmsht">${dmDay(m.created_at)}</p>${mine ? "" : it(m.liked ? "Retirer le j’aime" : "J’aime ❤️", "dmlike", m.id)}${m.kind == "txt" ? it("Copier le texte", "dmcopy", m.id) : ""}${mine && !m.tmp ? it("Annuler l’envoi", "dmunsend", m.id, 1) : ""}${!mine ? it("Signaler", "report", "u|" + m.sender, 1) : ""}`;
+  }
+  if (s.k == "dmconv") {
+    const t = socTop(), u = t.u || {};
+    return `<p class="sshh">${esc(u.pseudo || "")}</p>${it("Voir le profil", "prof", u.id)}${it("Supprimer la conversation", "dmclear", "", 1)}${it("Signaler", "report", "u|" + u.id, 1)}${it("Bloquer", "block", u.id, 1)}`;
+  }
+  if (s.k == "dmclear") return `<p class="sshh">Supprimer la conversation ?</p><p class="socmu2" style="padding:0 16px">Elle disparaît seulement de ton côté : ${esc((socTop().u || {}).pseudo || "l’autre personne")} garde son historique.</p>${it("Supprimer", "dmclearok", "", 1)}`;
+  if (s.k == "dmshare") {
+    const I = (DM.inbox || []).filter((c) => c.status == "ok").slice(0, 12), seen = new Set(I.map((c) => c.uid)), fr = (CLU.fr || []).filter((f) => f.st == "accepted" && !seen.has(f.id)).slice(0, 12);
+    DM.inbox == null && !DM.il && dmLoadInbox().then(() => SOC.sheet && SOC.sheet.k == "dmshare" && socR());
+    const L = I.map((c) => ({ id: c.uid, pseudo: c.pseudo, ph: c.ph, level: c.level })).concat(fr.map((f) => ({ id: f.id, pseudo: f.p.pseudo, level: f.p.level, ph: f.p.stats && f.p.stats.ph })));
+    return `<p class="sshh">Envoyer à</p>${L.length ? `<div class="dmshg">${L.map((u) => `<button data-s="dmshto" data-v="${esc(u.id)}"${s.sent && s.sent[u.id] ? " disabled" : ""}>${socAv(u)}<small>${esc(u.pseudo)}</small><em>${s.sent && s.sent[u.id] ? "Envoyé ✓" : "Envoyer"}</em></button>`).join("")}</div>` : `<p class="socmu">${DM.inbox == null ? "Chargement…" : "Aucune conversation pour l’instant."}</p>`}`;
+  }
+  return "";
+}
+async function dmClick(a, v, t, e) {
+  const top = socTop();
+  if (DM.lp && (a == "dmtap" || a == "post2")) return DM.lp = 0;
+  switch (a) {
+    case "dmopen": {
+      const c = (DM.inbox || []).find((x) => x.id == v);
+      return c && socOpen({ v: "chat", c: c.id, u: { id: c.uid, pseudo: c.pseudo, ph: c.ph, level: c.level } });
+    }
+    case "dmnew": return DM.q = "", DM.qr = null, SOC.err = "", socOpen({ v: "dmnew" });
+    case "dmreqs": return socOpen({ v: "dmreq" });
+    case "dmgo": return socOpen({ v: "inbox" });
+    case "post2": {
+      if (socFindPost(v)) return socOpen({ v: "post", id: v });
+      let p = null;
+      for (const k in DM.C) (DM.C[k].msgs || []).forEach((m) => m.post && m.post.id == v && (p = m.post));
+      if (!p) return;
+      await socLoadProf(p.user_id);
+      return socFindPost(v) ? socOpen({ v: "post", id: v }) : socOpen({ v: "prof", id: p.user_id });
+    }
+    case "dmto": return dmWith(v);
+    case "dmolder": return dmLoadChat(top, 1);
+    case "dmmenu": return SOC.sheet = { k: "dmconv" }, socR();
+    case "dmsend": {
+      const ta = document.getElementById("dmtxt"), b = (DM.dr[top.c] || (ta && ta.value) || "").trim();
+      if (b) {
+        DM.dr[top.c] = "", ta && (ta.value = "", dmGrow(ta), ta.focus());
+        const sd = document.querySelector(".dmsd");
+        sd && (sd.classList.remove("on"), sd.textContent = "❤️");
+        return dmSend(top, "txt", b);
+      }
+      return dmSend(top, "heart", "");
+    }
+    case "dmtap": {
+      const n = Date.now();
+      if (DM._dt && DM._dt.v == v && n - DM._dt.t < 350) {
+        DM._dt = null, clearTimeout(DM._st);
+        const m = (dmConv(top.c).msgs || []).find((x) => x.id == v);
+        return m && m.sender != CL.uid && !m.liked && dmLike(top, m, 1);
+      }
+      DM._dt = { v, t: n }, clearTimeout(DM._st), DM._st = setTimeout(() => (SOC.sheet = { k: "dmmsg", id: v }, socR()), 360);
+      return;
+    }
+    case "dmlike": {
+      const m = (dmConv(top.c).msgs || []).find((x) => x.id == v);
+      return SOC.sheet = null, m && dmLike(top, m, !m.liked);
+    }
+    case "dmcopy": {
+      const m = (dmConv(top.c).msgs || []).find((x) => x.id == v);
+      try {
+        await navigator.clipboard.writeText(m.body);
+      } catch {}
+      return SOC.sheet = null, socR();
+    }
+    case "dmunsend": {
+      const C = dmConv(top.c);
+      C.msgs = (C.msgs || []).filter((x) => x.id != v), SOC.sheet = null, socR();
+      try {
+        await dmRpc("evo_dm_unsend", { m: v }), DM.inbox = null;
+      } catch (e2) {
+        C.err = dmErr(e2), dmLoadChat(top);
+      }
+      return;
+    }
+    case "dmretry": {
+      const C = dmConv(top.c), m = (C.msgs || []).find((x) => x.id == v);
+      return m && (C.msgs = C.msgs.filter((x) => x.id != v), dmSend(top, m.kind, m.body, m.post_id));
+    }
+    case "dmaccept":
+      try {
+        await dmRpc("evo_dm_accept", { c: top.c }), dmConv(top.c).st = "ok", DM.inbox = null, DM.ut = 0, dmRead(top.c);
+      } catch (e2) {
+        dmConv(top.c).err = dmErr(e2);
+      }
+      return socR();
+    case "dmdecline":
+    case "dmclearok":
+      try {
+        await dmRpc("evo_dm_clear", { c: top.c }), delete DM.C[top.c], DM.inbox = null, DM.ut = 0;
+      } catch (e2) {
+        return SOC.sheet = null, dmConv(top.c).err = dmErr(e2), socR();
+      }
+      return SOC.sheet = null, SOC.msg = a == "dmdecline" ? "Demande supprimée." : "Conversation supprimée.", socBack();
+    case "dmclear": return SOC.sheet = { k: "dmclear" }, socR();
+    case "dmblock": return SOC.sheet = { k: "block", id: (top.u || {}).id }, socR();
+    case "dmshare": return SOC.sheet = { k: "dmshare", id: v, sent: {} }, socR();
+    case "dmshto": {
+      const s = SOC.sheet;
+      if (!s || s.k != "dmshare") return;
+      s.sent[v] = 1, socR();
+      try {
+        const ib = DM.inbox && DM.inbox.find((x) => x.uid == v), c = ib ? ib.id : await dmRpc("evo_dm_open", { p: v });
+        await dmSend({ c }, "post", "", s.id), DM.inbox = null, DM.ut = 0;
+      } catch (e2) {
+        delete s.sent[v], SOC.err = dmErr(e2), socR();
+      }
+      return;
+    }
+  }
+}
+async function dmLike(t, m, on) {
+  m.liked = !!on, dmPaint();
+  try {
+    await dmRpc("evo_dm_like", { m: m.id, on_: !!on });
+  } catch (e) {
+    m.liked = !on, dmConv(t.c).err = dmErr(e), dmPaint();
+  }
+}
+function dmInput(e) {
+  const t = e.target;
+  if (t.id == "dmtxt") {
+    const top = socTop();
+    DM.dr[top.c] = t.value, dmGrow(t);
+    const b = document.querySelector(".dmsd"), on = !!t.value.trim();
+    b && b.classList.contains("on") != on && (b.classList.toggle("on", on), b.textContent = on ? "Envoyer" : "❤️", b.setAttribute("aria-label", on ? "Envoyer" : "Envoyer un cœur"));
+    return 1;
+  }
+  if (t.id == "dmq") {
+    DM.q = t.value;
+    const o = document.getElementById("soc"), b = o && o.querySelector(".socb");
+    if (b) {
+      const ae = t.selectionStart;
+      b.innerHTML = dmInboxH(), socHyd(b);
+      const n = document.getElementById("dmq");
+      n && (n.focus(), n.setSelectionRange(ae, ae));
+    }
+    return 1;
+  }
+  if (t.id == "dmq2") {
+    DM.q = t.value;
+    const q = DM.q.trim(), n = ++DM.qt, paint = () => {
+      const d = document.getElementById("dmqr"), o = document.getElementById("soc");
+      if (!d || !o) return;
+      const b = o.querySelector(".socb"), ae = t.selectionStart;
+      b.innerHTML = dmNewH(), socHyd(b);
+      const x = document.getElementById("dmq2");
+      x && (x.focus(), x.setSelectionRange(ae, ae));
+    };
+    if (DM.qr = null, q.length < 2) return paint(), 1;
+    paint(), setTimeout(async () => {
+      if (n != DM.qt) return;
+      try {
+        const r = await socRpc("evo_soc_search", { q });
+        n == DM.qt && (DM.qr = r || []);
+      } catch (e2) {
+        n == DM.qt && (DM.qr = [], SOC.err = socErr(e2));
+      }
+      n == DM.qt && paint();
+    }, 280);
+    return 1;
+  }
+  return 0;
+}
+/* appui long sur un message : menu (utile pour une publication partagée ou un cœur) */
+function dmPd(e) {
+  const b = e.target.closest && e.target.closest(".dmbu");
+  clearTimeout(DM._lt), DM.lp = 0;
+  if (!b) return;
+  const x = e.clientX, y = e.clientY, end = () => (clearTimeout(DM._lt), removeEventListener("pointerup", end), removeEventListener("pointercancel", end), removeEventListener("pointermove", mv)), mv = (ev) => Math.hypot(ev.clientX - x, ev.clientY - y) > 10 && end();
+  addEventListener("pointerup", end), addEventListener("pointercancel", end), addEventListener("pointermove", mv);
+  DM._lt = setTimeout(() => {
+    end(), DM.lp = 1, clearTimeout(DM._st), DM._dt = null, SOC.sheet = { k: "dmmsg", id: b.dataset.v }, socR(), navigator.vibrate && navigator.vibrate(12);
+    setTimeout(() => DM.lp = 0, 700);
+  }, 480);
+}
+function dmCtx(e) {
+  e.target.closest && e.target.closest(".dmbu") && e.preventDefault();
+}
+function dmKey(e) {
+  e.key == "Enter" && !e.shiftKey && e.target.id == "dmtxt" && !matchMedia("(pointer:coarse)").matches && (e.preventDefault(), dmClick("dmsend", "", e.target, e));
+}
+function dmScrollEv(e) {
+  const b = e.target;
+  b && b.classList && b.classList.contains("socb") && socTop().v == "chat" && (DM.stick = b.scrollHeight - b.scrollTop - b.clientHeight < 80);
+}
+/* ---------- démo (artefact) : fausses conversations ---------- */
+function dmDemoInit() {
+  const D = socDemoInit();
+  if (D.dm) return D.dm;
+  const now = Date.now(), at = (h) => new Date(now - h * 36e5).toISOString(), me = D.me, M = (c, s, h, body, x) => Object.assign({ id: "m" + Math.random().toString(36).slice(2, 10), conv_id: c, sender: s, kind: "txt", body, liked: !1, created_at: at(h), post_id: null }, x || {});
+  const Z = D.dm = {
+    C: {
+      c1: { o: "d1", st: "ok", ost: "ok", read: at(0.2), oread: at(0.3), cleared: "1970-01-01T00:00:00Z" },
+      c2: { o: "d2", st: "ok", ost: "ok", read: at(30), oread: at(26), cleared: "1970-01-01T00:00:00Z" },
+      c3: { o: "d6", st: "ok", ost: "ok", read: at(70), oread: at(70), cleared: "1970-01-01T00:00:00Z" },
+      c4: { o: "d3", st: "request", ost: "ok", read: "1970-01-01T00:00:00Z", oread: at(5), cleared: "1970-01-01T00:00:00Z" }
+    },
+    M: [
+      M("c1", "d1", 27, "Grosse séance hier, j’ai encore mal aux jambes 😅"),
+      M("c1", me, 26.9, "Haha normal avec ton volume ! Tu as fait combien au squat ?"),
+      M("c1", "d1", 26.8, "120 kg × 5, nouveau record 🔥", { liked: !0 }),
+      M("c1", me, 26.7, "Énorme 💪"),
+      M("c1", "d1", 2, "", { kind: "post", post_id: "p1" }),
+      M("c1", "d1", 1.98, "Regarde mon record au couché 👀"),
+      M("c1", me, 0.5, "Trop fort ! On s’entraîne ensemble jeudi ?"),
+      M("c1", "d1", 0.4, "Carrément, 18 h à la salle ?"),
+      M("c1", me, 0.3, "Parfait, à jeudi 👊"),
+      M("c2", me, 50, "Tu as testé le nouveau programme dos ?"),
+      M("c2", "d2", 49, "Oui ! Le rowing unilatéral change tout"),
+      M("c2", "d2", 3, "Tu viens au duel de squat samedi ?"),
+      M("c2", "d2", 2.9, "On est déjà 4 🏋️‍♀️"),
+      M("c3", "d6", 80, "Merci pour l’abonnement 🙌"),
+      M("c3", me, 72, "", { kind: "heart" }),
+      M("c4", "d3", 5, "Salut ! Tu peux me donner ton programme pecs ? 🙏")
+    ],
+    R: { d1: ["Ça marche 👍", "Haha oui 😄", "Je te dis ça demain", "💪💪"], d2: ["Trop bien !", "Je note 📝", "On en parle samedi ?"], d6: ["Merci 😊", "Bonne séance !"] }
+  };
+  return Z;
+}
+function dmDemoPost(id) {
+  const D = socDemoInit(), p = D.posts.find((x) => x.id == id);
+  if (!p || !socDemoCan(D.me, p.user_id)) return null;
+  const u = D.U[p.user_id];
+  return { id: p.id, user_id: p.user_id, img: p.img, caption: p.caption, workout: p.workout, pseudo: u.pseudo, ph: u.ph };
+}
+function dmDemoBump(c) {
+  setTimeout(() => {
+    const o = document.getElementById("soc");
+    if (!o) return;
+    const t = socTop();
+    t.v == "chat" && t.c == c ? dmLoadChat(t) : t.v == "inbox" ? dmLoadInbox() : (DM.ut = 0, dmUnread(1));
+  }, 0);
+}
+function dmDemo(fn, b) {
+  const D = socDemoInit(), Z = dmDemoInit(), me = D.me, U = D.U, card = (id) => U[id] || { id, pseudo: "?" }, ms = (c) => Z.M.filter((m) => m.conv_id == c && m.created_at > Z.C[c].cleared);
+  switch (fn) {
+    case "evo_dm_unread": {
+      let n = 0, r = 0;
+      for (const c in Z.C) {
+        const k = Z.C[c], un = ms(c).some((m) => m.sender != me && m.created_at > (k.read > k.cleared ? k.read : k.cleared));
+        un && !D.B[me + ">" + k.o] && (k.st == "ok" ? n++ : r++);
+      }
+      return { n, r };
+    }
+    case "evo_dm_inbox": return Object.keys(Z.C).map((c) => {
+      const k = Z.C[c], L = ms(c), l = L[L.length - 1], u = card(k.o), lim = k.read > k.cleared ? k.read : k.cleared;
+      return l && !D.B[me + ">" + k.o] ? { id: c, status: k.st, uid: u.id, pseudo: u.pseudo, level: u.level, ph: u.ph, kind: l.kind, body: l.body, sender: l.sender, last_at: l.created_at, other_read: k.oread, unread: L.filter((m) => m.sender != me && m.created_at > lim).length } : null;
+    }).filter(Boolean).sort((x, y) => x.last_at < y.last_at ? 1 : -1);
+    case "evo_dm_open": {
+      if (D.B[me + ">" + b.p] || D.B[b.p + ">" + me]) throw { message: "blocked" };
+      for (const c in Z.C) if (Z.C[c].o == b.p) return c;
+      const c = "c" + Date.now();
+      return Z.C[c] = { o: b.p, st: "ok", ost: (D.F[b.p] || {})[me] == "accepted" ? "ok" : "request", read: new Date().toISOString(), oread: "1970-01-01T00:00:00Z", cleared: "1970-01-01T00:00:00Z" }, c;
+    }
+    case "evo_dm_msgs": {
+      const k = Z.C[b.c];
+      if (!k) return null;
+      let L = ms(b.c).slice().reverse();
+      b.before && (L = L.filter((m) => m.created_at < b.before));
+      return { status: k.st, other_status: k.ost, other_read: k.oread, msgs: L.slice(0, 40).map((m) => Object.assign({}, m, { post: m.post_id ? dmDemoPost(m.post_id) : null })) };
+    }
+    case "evo_dm_read": return Z.C[b.c] && Z.C[b.c].st == "ok" && (Z.C[b.c].read = new Date().toISOString()), null;
+    case "evo_dm_accept": return Z.C[b.c] && (Z.C[b.c].st = "ok", Z.C[b.c].read = new Date().toISOString()), null;
+    case "evo_dm_clear": return Z.C[b.c] && (Z.C[b.c].cleared = Z.C[b.c].read = new Date().toISOString()), null;
+    case "evo_dm_like": {
+      const m = Z.M.find((x) => x.id == b.m && x.sender != me);
+      return m && (m.liked = !!b.on_), null;
+    }
+    case "evo_dm_unsend": return Z.M = Z.M.filter((x) => !(x.id == b.m && x.sender == me)), null;
+    case "evo_dm_send": {
+      const k = Z.C[b.c];
+      if (!k) throw { message: "not_member" };
+      if (D.B[me + ">" + k.o]) throw { message: "blocked" };
+      if (k.ost == "request" && Z.M.filter((m) => m.conv_id == b.c && m.sender == me).length >= 3) throw { message: "request_limit" };
+      const m = { id: "m" + Date.now() + Math.random().toString(36).slice(2, 6), conv_id: b.c, sender: me, kind: b.k || "txt", body: String(b.body || "").trim().slice(0, 1e3), liked: !1, created_at: new Date().toISOString(), post_id: b.k == "post" ? b.post : null };
+      Z.M.push(m), k.st = "ok", k.read = m.created_at;
+      const R = Z.R[k.o];
+      if (R && k.ost == "ok" && !Z.busy) {
+        Z.busy = 1;
+        setTimeout(() => (k.oread = new Date().toISOString(), dmDemoBump(b.c)), 900);
+        setTimeout(() => {
+          Z.busy = 0;
+          const r = b.k == "heart" ? "❤️" : R[(Z.ri = (Z.ri || 0) + 1) % R.length];
+          Z.M.push({ id: "m" + Date.now(), conv_id: b.c, sender: k.o, kind: r == "❤️" ? "heart" : "txt", body: r == "❤️" ? "" : r, liked: !1, created_at: new Date().toISOString(), post_id: null }), dmDemoBump(b.c);
+        }, 2600);
+      }
+      return Object.assign({}, m);
+    }
+  }
+  return null;
+}
+const DMI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L10.2 13.8M21.5 3.5l-6.6 17.2-4.7-6.9-7.2-3.9z"/></svg>';
 document.addEventListener("input", (e) => {
   const fe = e.target && e.target.dataset && e.target.dataset.fe;
   if (fe && _fs.ed) {
@@ -3849,6 +4531,17 @@ function cloudCards() {
  ${cf ? `<div class="clcf" role="alertdialog" aria-label="${clT("Deux sauvegardes différentes", "Two different backups")}"><b>${cf.other ? clT("Une sauvegarde plus récente existe en ligne", "A newer backup exists online") : clT("Deux sauvegardes différentes", "Two different backups")}</b><p class="mu" style="margin:6px 0 10px;font-size:13px">${clT("Laquelle veux-tu garder ? L’autre sera remplacée.", "Which one do you want to keep? The other will be replaced.")}</p><div class="clcf2"><button data-a="sbkeep"><small>${clT("Ce téléphone", "This phone")}</small><b>${cf.l.n} ${clT("séances", "sessions")}</b><span>${clT("Niveau", "Level")} ${xpLv(xpTot()).L}</span></button><button data-a="sbtake"><small>${clT("En ligne", "Online")}</small><b>${cf.c.n} ${clT("séances", "sessions")}</b><span>${clT("Niveau", "Level")} ${cf.lv || "?"}</span></button></div></div>` : ""}
  <div class="bar" style="padding:0;margin:12px 0 0"><button class="b g" data-a="sbnow"${CLU.st == "sync" || cf ? " disabled" : ""}>${clT("Sauvegarder", "Back up now")}</button><button class="b g" data-a="sbout">${clT("Déconnexion", "Log out")}</button></div></div>`;
   return h;
+}
+const FRAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c2 .6 3.3 2.4 3.6 5.4"/></svg>', FRK = [["xp", "XP"], ["wk", "Séances (7 j)"], ["st", "Série"]];
+function frPage() {
+  const fr2 = CLU.fr || [], ac = fr2.filter((f) => f.st == "accepted"), inc = fr2.filter((f) => f.st != "accepted" && !f.out), outg = fr2.filter((f) => f.st != "accepted" && f.out), me = Object.assign({ pseudo: CL.ps || "Moi", me: 1 }, clStats()), K = { xp: ["xp", "XP"], wk: ["week_sessions", "séances"], st: ["streak", "série"] }[CLU.rk] || ["xp", "XP"], rows = [me].concat(ac.map((f) => Object.assign({ id: f.id }, f.p))).sort((a, b) => (b[K[0]] || 0) - (a[K[0]] || 0) || (b.xp || 0) - (a.xp || 0)), myR = rows.findIndex((p) => p.me);
+  const row = (p, i) => `<li class="frr${p.me ? " me" : ""}"${p.me ? "" : ` data-a="sbduel" data-v="${p.id}" role="button" tabindex="0" aria-label="Duel avec ${esc(p.pseudo)}"`}><span class="frrn${i < 3 ? " t" + i : ""}">${i + 1}</span><span class="clav">${avIn(p, p.me)}</span><span class="frrt"><b>${esc(p.pseudo)}${p.me ? " <small>(toi)</small>" : ""}</b><small>Niv. ${p.level || 1}${p.title ? " · " + esc(p.title) : ""}</small></span><span class="frrv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></svg><b>${(p[K[0]] || 0).toLocaleString("fr-FR")}</b></span>${p.me ? "" : `<button class="clx" data-a="sbrm" data-v="${p.id}" aria-label="Options pour ${esc(p.pseudo)}">⋯</button>`}</li>${CLU.rm && CLU.rm == p.id ? `<li class="clrm"><span>Retirer ${esc(p.pseudo)} de tes amis ?</span><button class="b g" data-a="sbrm" data-v="${p.id}">Annuler</button><button class="b p" data-a="sbno" data-v="${p.id}">Retirer</button></li>` : ""}`;
+  return `<div class="frpg"><div class="frph"><button class="pfmn" data-a="frp" aria-label="Retour">‹</button><h2>Amis</h2><button class="frso" data-a="frsort" aria-label="Trier : ${FRK.find((x) => x[0] == CLU.rk)[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4m-3.5 3.5L17 4l3.5 3.5"/></svg>${FRK.find((x) => x[0] == CLU.rk)[1]}</button><button class="pfmn" data-a="sbref" aria-label="Actualiser"${CLU.lf ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
+<div class="frpn"><ol class="frl2">${row(me, myR)}</ol><div class="frdv"><span>Classement</span></div><ol class="frl2">${rows.map(row).join("")}</ol>
+${CLU.fr == null ? '<p class="mu frpm">Chargement…</p>' : ac.length ? '<p class="mu frpm">Touche un ami pour lancer un duel ⚔️</p>' : '<p class="mu frpm">Pas encore d’amis. Ajoute-en un pour vous comparer.</p>'}
+${inc.length ? `<div class="frdv"><span>Demandes reçues</span></div>${inc.map((f) => `<div class="clrq frr"><span class="clav">${avIn(f.p)}</span><span class="clnm"><b>${esc(f.p.pseudo)}</b><small>Niv. ${f.p.level || 1}</small></span><button class="b g" data-a="sbno" data-v="${f.id}">Refuser</button><button class="b p" data-a="sbok" data-v="${f.id}">Accepter</button></div>`).join("")}` : ""}
+${outg.length ? `<div class="frdv"><span>En attente</span></div>${outg.map((f) => `<div class="clrq frr"><span class="clav">${avIn(f.p)}</span><span class="clnm"><b>${esc(f.p.pseudo)}</b><small>Demande envoyée</small></span><button class="b g" data-a="sbno" data-v="${f.id}">Annuler</button></div>`).join("")}` : ""}</div>
+<div class="frbar">${CLU.fa ? `<div class="cladd"><input class="clin" id="sbq" placeholder="Son pseudo" autocapitalize="off" spellcheck="false" maxlength="20" value="${esc(CLU.fq)}"><button class="b p" data-a="sbadd"${CLU.busy == 2 ? " disabled" : ""}>Ajouter</button></div>${CLU.ferr ? `<p class="clerr" role="alert">${CLU.ferr}</p>` : ""}${CLU.fmsg ? `<p class="clok" role="status">${CLU.fmsg}</p>` : ""}` : ""}<div class="frbt"><button class="frad" data-a="fradd"><b>+</b>Ajouter un ami</button><button class="frqr" data-a="sbscan" aria-label="Scanner le QR code d’un ami"${canScan() ? "" : " hidden"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button><button class="frqr" data-a="sbqr" aria-label="Mon QR code">${QRIC}</button></div></div></div>`;
 }
 function friendsCard() {
   if (!CL || CL.lost || CLU.need) return "";
@@ -5225,13 +5918,21 @@ const nk = () => S.nday || (S.nday = dkey()), eaten = () => {
   const k = S.cur ? S.cur.s.filter((l) => l.length && l.every((x) => x.d)).length : 0;
   return k + " exercice" + (k > 1 ? "s" : "") + " validé" + (k > 1 ? "s" : "");
 };
+function scpH() {
+  return `<button class="hcr" data-a="cwo" data-v="shop" aria-label="Scoops : ouvrir la boutique">${SCP(20)}<b>${crCred()}</b></button>`;
+}
 function home() {
+  const h = homeIn();
+  return /^(prog|suivi|nutri)$/.test(S.tab) ? `<div class="tscp">${scpH()}</div>` + h : h;
+}
+function homeIn() {
   let h = "";
   const ses = S.cur ? `<div class="card"><div class="row"><div><h3>Séance en cours</h3><span class="mu">${esc(S.cur.w)} · ${exTxt()}</span></div><button class="sm" data-a="resume">Reprendre</button></div>` + (S.qc ? '<div style="margin-top:12px"><span class="mu">Abandonner cette séance ? Les séries saisies seront perdues.</span><div style="display:flex;gap:8px;margin-top:8px"><button class="chip" style="flex:1" data-a="noqc">Annuler</button><button class="chip on" style="flex:1" data-a="abandon">Abandonner</button></div></div>' : '<button class="add" style="height:36px" data-a="qc">Abandonner la séance</button>') + "</div>" : "", pend = S.pend && S.cur ? `<div class="card" role="alert"><p style="margin:0">Une séance « ${esc(S.cur.w)} » est en cours. L’abandonner pour ouvrir « ${esc(S.pend)} » ?</p><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" style="flex:1" data-a="pendno">Garder</button><button class="chip on" style="flex:1" data-a="pendok">Abandonner et ouvrir</button></div></div>` : "", td = (/* @__PURE__ */ new Date()).toLocaleDateString("fr-FR"), today = S.hist.filter((x) => x.d == td);
   if (S.tab == "accueil") {
     const names = Object.keys(WK), last = S.hist.length ? S.hist[S.hist.length - 1].w : null, next = names[(names.indexOf(last) + 1) % names.length], vol = today.reduce((a, x) => a + x.vol, 0), sets = today.reduce((a, x) => a + x.n, 0), wk = S.hist.filter((x) => x.t > Date.now() - 6048e5).length, t = target(), e = eaten();
-    h = `${grtH()}${hmHi()}${hmXp()}${instBanH()}${socBarH()}${frH()}
-  ${friendsCard()}<div class="hmg hmg1">${shopH()}</div>
+    CL && !CL.lost && CL.ps && CLU.fr == null && !CLU.lf && !window._frL && (window._frL = 1, setTimeout(() => clFriends().then(() => S.step == "home" && S.tab == "accueil" && render()).catch(() => {
+    }), 0));
+    h = CLU.fp && CL && !CL.lost && !CLU.need ? frPage() : `${grtH()}${hmHi()}${instBanH()}${socBarH()}
   ${factH()}`;
   }
   if (S.tab == "prog" && (h = '<h2>Programme</h2><p class="mu">Choisis une séance à lancer. Double-clique sur un titre pour le renommer.</p>' + Object.keys(WK).map((w) => {
@@ -5252,8 +5953,8 @@ function home() {
   <div class="card"><div class="row"><h3>Calories</h3><span class="mu">${fr(e.k)} / ${fr(t.kcal)} kcal</span></div>${bar(e.k, t.kcal)}${e.b ? `<div class="nbr3"><span><small>Mangé</small><b>${fr(e.ki)}</b></span><span><small>Brûlé (cardio)</small><b class="nbm">−${fr(e.b)}</b></span><span><small>Net</small><b>${e.ki < e.b ? "−" + fr(e.b - e.ki) : fr(e.ki - e.b)} kcal</b></span></div>` : ""}<div class="row dfr"><span class="mu">Dépense estimée : ${fr(t.kcal - t.d)} kcal</span><span class="dfp ${t.d < 0 ? "ddf" : t.d > 0 ? "dsp" : ""}">${t.d < 0 ? "Déficit" : t.d > 0 ? "Surplus" : "Maintien"} cible : ${t.d > 0 ? "+" : t.d < 0 ? "−" : "±"}${Math.abs(t.d)} kcal</span></div><div class="row"><h3 style="font-size:16px">Protéines</h3><span class="mu">${fr(e.p)} / ${t.prot} g</span></div>${bar(e.p, t.prot)}<div class="row"><h3 style="font-size:16px">Glucides</h3><span class="mu">${fr(e.g)} / ${t.gluc} g</span></div>${bar(e.g, t.gluc)}<div class="row"><h3 style="font-size:16px">Lipides</h3><span class="mu">${fr(e.l2)} / ${t.lip} g</span></div>${bar(e.l2, t.lip)}${(e.l.length || e.B.length) && !_nrc ? '<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="chip rg" data-a="nrst">Réinitialiser la journée</button></div>' : ""}${_nrc ? '<div class="nrc"><p style="margin:12px 0 10px">Remettre à zéro les calories, les macros et la liste du jour ?</p><div class="bar" style="padding:0"><button class="b g" data-a="nrno">Annuler</button><button class="b p" data-a="nrok">Réinitialiser</button></div></div>' : ""}</div>
   ${eauH()}
   <div class="card supc">${supH(t)}</div>
-  <div class="card"><h3>Ajouter un aliment</h3><button class="b g fsb" data-a="fscan" ${_fs.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_fs.st == "busy" ? "Analyse en cours…" : "Analyser une photo du plat"}</span></button><input type="file" id="fimg" accept="image/*" hidden>${_fs.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Donne une estimation des calories et macros, pas une valeur exacte.</p>'}${fsH()}<div class="meal" style="margin-top:12px"><input id="mn" placeholder="Repas" aria-label="Nom du repas"><input id="mk" inputmode="numeric" placeholder="kcal" aria-label="Calories"><input id="mp" inputmode="numeric" placeholder="prot. g" aria-label="Protéines en grammes"></div><div class="meal" style="grid-template-columns:1fr 1fr;margin-top:8px"><input id="mg" inputmode="numeric" placeholder="gluc. g" aria-label="Glucides en grammes"><input id="ml" inputmode="numeric" placeholder="lip. g" aria-label="Lipides en grammes"></div><button class="b p" style="width:100%;margin-top:14px;height:46px" data-a="addmeal">Ajouter</button></div>
-  <div class="card"><div class="row"><h3>Aujourd’hui</h3></div>` + (e.B.length ? `<p class="nbh"><span>Cardio</span><span>−${fr(e.b)} kcal</span></p>` + e.B.map((x, i) => `<div class="li nbli"><div><b>🔥 ${esc(x.n)}</b>${x.v ? `<span class="nbv">${CSI}${x.app ? esc(x.app) : "Vérifié"}</span>` : x.e ? '<span class="nbv nbe">Estimé</span>' : ""}<br><span class="mu">${x.min} min${x.km ? " · " + nf(x.km) + " km" : ""}</span></div><span class="nbk">−${fr(x.k)} kcal</span><button data-a="delburn" data-v="${i}" aria-label="Retirer ${esc(x.n)} des calories brûlées">✕</button></div>`).join("") + (e.l.length ? '<p class="nbh"><span>Repas</span><span>' + fr(e.ki) + " kcal</span></p>" : "") : "") + (e.l.length || e.B.length ? e.l.map((m, i) => `<div class="li"><div><b>${esc(m.n)}</b><br><span class="mu">${fr(m.k)} kcal · ${fr(m.p)} g prot.${m.g ? " · " + fr(m.g) + " g gluc." : ""}${m.l ? " · " + fr(m.l) + " g lip." : ""}</span></div><button data-a="delmeal" data-v="${i}" aria-label="Supprimer ${esc(m.n)}">✕</button></div>`).join("") : '<p class="mu" style="margin:10px 0 0">Rien d’ajouté pour l’instant.</p>') + "</div>" + calcH();
+  <div class="card"><h3>Ajouter un repas</h3><button class="b g fsb" data-a="fscan" ${_fs.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_fs.st == "busy" ? "Analyse en cours…" : "Analyser une photo du plat"}</span></button><input type="file" id="fimg" accept="image/*" hidden>${_fs.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Donne une estimation des calories et macros, pas une valeur exacte.</p>'}${fsH()}<div class="meal" style="margin-top:12px"><input id="mn" placeholder="Repas" aria-label="Nom du repas"><input id="mk" inputmode="numeric" placeholder="kcal" aria-label="Calories"><input id="mp" inputmode="numeric" placeholder="prot. g" aria-label="Protéines en grammes"></div><div class="meal" style="grid-template-columns:1fr 1fr;margin-top:8px"><input id="mg" inputmode="numeric" placeholder="gluc. g" aria-label="Glucides en grammes"><input id="ml" inputmode="numeric" placeholder="lip. g" aria-label="Lipides en grammes"></div><div class="mfbt"><button class="b g" data-a="savemeal">☆ Enregistrer</button><button class="b p" data-a="addmeal">Ajouter</button></div>${_mfm ? `<p class="clok mfmsg" role="status">${_mfm}</p>` : ""}${mfavH()}</div>
+  <div class="card"><div class="row"><h3>Aujourd’hui</h3></div>` + (e.B.length ? `<p class="nbh"><span>Cardio</span><span>−${fr(e.b)} kcal</span></p>` + e.B.map((x, i) => `<div class="li nbli"><div><b>🔥 ${esc(x.n)}</b>${x.v ? `<span class="nbv">${CSI}${x.app ? esc(x.app) : "Vérifié"}</span>` : x.e ? '<span class="nbv nbe">Estimé</span>' : ""}<br><span class="mu">${x.min} min${x.km ? " · " + nf(x.km) + " km" : ""}</span></div><span class="nbk">−${fr(x.k)} kcal</span><button data-a="delburn" data-v="${i}" aria-label="Retirer ${esc(x.n)} des calories brûlées">✕</button></div>`).join("") + (e.l.length ? '<p class="nbh"><span>Repas</span><span>' + fr(e.ki) + " kcal</span></p>" : "") : "") + (e.l.length || e.B.length ? e.l.map((m, i) => `<div class="li"><div><b>${esc(m.n)}</b><br><span class="mu">${fr(m.k)} kcal · ${fr(m.p)} g prot.${m.g ? " · " + fr(m.g) + " g gluc." : ""}${m.l ? " · " + fr(m.l) + " g lip." : ""}</span></div>${mfHas(m) ? "" : `<button class="mfst" data-a="favmeal" data-v="${i}" aria-label="Enregistrer ${esc(m.n)} dans mes repas">☆</button>`}<button data-a="delmeal" data-v="${i}" aria-label="Supprimer ${esc(m.n)}">✕</button></div>`).join("") : '<p class="mu" style="margin:10px 0 0">Rien d’ajouté pour l’instant.</p>') + "</div>" + calcH() + `<div class="hmg hmg1">${shopH()}</div>`;
   }
   return S.tab == "profil" && (h = !S.pm ? pfMain() : `<div class="pftop"><button class="pfbk" data-a="pmenu" aria-label="Retour au profil">←</button><b>${S.pm == "set" ? "Réglages" : S.pm == "acc" ? "Mon compte" : S.pm == "cre" ? "Créateur" : "Menu"}</b><span></span></div>${S.pm == "cre" ? crH() : ""}${(S.pm == 1 || S.pm == "set") ? `
   ${instEnv().sa ? "" : `<button class="qrib" data-a="inst"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Installer Evo sur mon téléphone</span><b>Guide ›</b></button>`}<button class="qrib" data-a="sbinv">${QRIC}<span>${clT("Inviter des potes sur Evo", "Invite friends to Evo")}</span><b>QR code ›</b></button>` : ""}${(S.pm == 1 || S.pm == "set") ? `
@@ -6322,10 +7023,15 @@ function pfMain() {
     const f = frameH(xpLv(xpTot()).L), m = f.match(/^<div class="avw" style="width:([\d.]+)px;height:([\d.]+)px"/);
     return m ? ptPh("frame", "pfavp", `width:136px;height:136px;position:relative;${Math.max(+m[1], +m[2]) > 200 ? "left:-28px;top:-72px" : "left:-8px;top:-32px"}`, f.replace('style="', `style="--pfs:${Math.min(1.05, 210 / Math.max(+m[1], +m[2])).toFixed(3)};`)) : f;
   })()}</div><div class="pfrc"><b class="pfps">${esc(so ? CL.ps : S.nm || "Moi")}</b><div class="pfsts">${st(nS, "séances")}${st(bS, "meilleure série")}${st(tT, "soulevées")}</div></div></div>
-  <p class="pfnm"><span class="tg">Niv. ${v.L} · ${esc(xpTitle(v.L))}</span></p>${P && P.bio ? `<p class="pfbio">${esc(P.bio)}</p>` : ""}
+  ${pfXpH(v)}${P && P.bio ? `<p class="pfbio">${esc(P.bio)}</p>` : ""}
   <div class="pfbt"><button class="b g" data-a="qrme">Partager mon profil</button><button class="b g" data-a="sbinv">Inviter sur l’appli</button><button class="b g pfad" data-a="frgo" aria-label="Ajouter un ami">${PFI.add}</button></div>
   <div class="pftb" role="tablist">${[["posts", "Publications"], ["obj", "Objets"], ["info", "Infos"]].map(([k, l]) => `<button role="tab" class="${tab == k ? "on" : ""}" data-a="ptab" data-v="${k}" aria-selected="${tab == k}" aria-label="${l}">${k == "obj" ? PFI.posts : k == "posts" ? PFI.pics : PFI[k]}</button>`).join("")}</div>
   <div class="pfbd">${body}</div>`;
+}
+function pfXpH(v) {
+  const p = Math.min(100, Math.max(0, (v.t - v.a) / (v.b - v.a) * 100)), sn = stkN(), sp = sn ? stkP() : 0, cb = chBoost(), m = Math.round((1 + sp / 100) * (cb ? 1.5 : 1) * 100) / 100, on = m > 1, F = (x) => x.toLocaleString("fr-FR");
+  const chips = on ? `<div class="pxbo">${sp ? `<span class="pxbc fl">🔥 Série de ${sn} séance${sn > 1 ? "s" : ""} · +${sp} %</span>` : ""}${cb ? `<span class="pxbc dl">⚔️ Victoire en duel · ×1,5 · encore ${cb} h</span>` : ""}</div>` : "";
+  return `<div class="pxd${on ? " bst f4 gb" : ""}" role="progressbar" aria-label="Niveau ${v.L}, ${fr(v.t - v.a)} sur ${fr(v.b - v.a)} XP${on ? ", boost d’XP ×" + F(m) + " actif" : ""}" aria-valuenow="${v.t - v.a}" aria-valuemax="${v.b - v.a}"><span class="pxdl">${v.L}</span><div class="pxdb"><i style="width:${p.toFixed(1)}%">${on ? `<span class="pxcf" aria-hidden="true"><b class="o"></b><b class="m"></b><b class="c"></b></span>` : ""}${on ? `<span class="pxfl" aria-hidden="true">${Array.from({ length: Math.max(3, Math.round(p / 9)) }, (_, k) => `<b style="left:${(k + 0.5) / Math.max(3, Math.round(p / 9)) * 100}%;animation-delay:-${(k * 0.37 % 1).toFixed(2)}s;--h:${12 + k * 7 % 9}px"></b>`).join("")}${Array.from({ length: 6 }, (_, k) => `<s style="left:${(k * 17 + 8) % 100}%;animation-delay:-${(k * 0.29).toFixed(2)}s"></s>`).join("")}</span>` : ""}</i>${on ? `<em class="pxbm">⚡ ×${F(m)}</em>` : ""}</div><span class="pxdl nx">${v.L + 1}</span></div><p class="pxdt">${on ? `<b class="pxbx">Boost d’XP ×${F(m)}</b> sur ta prochaine séance · ` : ""}Plus que <b>${fr(v.b - v.t)} XP</b> avant le niveau ${v.L + 1}</p>${chips}`;
 }
 function pfInv() {
   crI();
@@ -6600,6 +7306,17 @@ function calcKey(k) {
   }
   calcShow();
 }
+let _mfm = "", _mfe = 0;
+const MF = () => Array.isArray(S.mfav) ? S.mfav : S.mfav = [];
+const mfHas = (m) => MF().some((f) => f.n.toLowerCase() == m.n.toLowerCase() && f.k == m.k && f.p == m.p && (f.g || 0) == (m.g || 0) && (f.l || 0) == (m.l || 0));
+function mfSave(m) {
+  if (mfHas(m)) return _mfm = "« " + m.n + " » est déjà dans tes repas.", 0;
+  return MF().unshift({ n: m.n, k: m.k, p: m.p || 0, g: m.g || 0, l: m.l || 0 }), MF().length > 60 && (MF().length = 60), _mfm = "« " + m.n + " » est enregistré dans Mes repas.", 1;
+}
+function mfavH() {
+  const L = MF();
+  return `<div class="mfav"><div class="row mfhd"><b>Mes repas</b>${L.length ? `<button class="chip" data-a="mfedit" aria-pressed="${!!_mfe}">${_mfe ? "Terminé" : "Gérer"}</button>` : ""}</div>${L.length ? `<p class="mu" style="margin:2px 0 4px;font-size:13px">${_mfe ? "Touche ✕ pour retirer un repas enregistré." : "Touche + pour l’ajouter à aujourd’hui."}</p>` + L.map((m, i) => `<div class="li mfli"><div><b>${esc(m.n)}</b><br><span class="mu">${fr(m.k)} kcal · ${fr(m.p)} g prot.${m.g ? " · " + fr(m.g) + " g gluc." : ""}${m.l ? " · " + fr(m.l) + " g lip." : ""}</span></div>${_mfe ? `<button data-a="mfdel" data-v="${i}" aria-label="Retirer ${esc(m.n)} de mes repas">✕</button>` : `<button class="mfadd" data-a="mfuse" data-v="${i}" aria-label="Ajouter ${esc(m.n)} à aujourd’hui">+</button>`}</div>`).join("") : '<p class="mu" style="margin:6px 0 0;font-size:13px">Enregistre les repas que tu manges souvent pour les ajouter en une touche. Remplis le formulaire ci-dessous puis touche « ☆ Enregistrer », ou touche ☆ sur un repas du jour.</p>'}</div>`;
+}
 function calcH() {
   const K = [["C", "C", "f"], ["B", "⌫", "f"], ["%", "%", "f"], ["/", "÷", "o"], ["7", "7"], ["8", "8"], ["9", "9"], ["*", "×", "o"], ["4", "4"], ["5", "5"], ["6", "6"], ["-", "−", "o"], ["1", "1"], ["2", "2"], ["3", "3"], ["+", "+", "o"], ["0", "0"], [".", ",", ""], ["=", "=", "e"]];
   return `<div class="card calc"><h3>Calculatrice</h3><div class="cdsp"><span class="cr" id="cr">${_cr}</span><b id="cd">${_ce ? calcFmt(_ce) : "0"}</b></div><button class="c2k" data-a="c2k"><span aria-hidden="true">↳</span> Ajouter le résultat dans kcal</button><div class="ckg">${K.map((x) => `<button class="ckb ${x[2] || ""}${x[0] == "0" ? " z" : ""}" data-a="ck" data-v="${x[0]}" aria-label="${x[1]}">${x[1]}</button>`).join("")}</div></div>`;
@@ -6636,8 +7353,8 @@ function crSk(str, id) {
 const TOUR = [
   ["accueil", null, "Bienvenue sur Evo", "Salut, moi c’est Axo, ton coach. En deux minutes, je te fais le tour de l’appli. Touche Suivant pour avancer.", "Welcome to Evo", "Hi, I’m Axo, your coach. In two minutes I’ll show you around. Tap Next to continue.", "content"],
   ["accueil", ".socbar,.card:has([data-a=frgo])", "Evo Social", "Avec ton compte Evo, la rangée Evo Social en haut de l’Accueil montre les stories de tes abonnements : elles durent 24 h. Touche Fil pour partager tes séances et tes photos, liker et visiter les profils publics. Ton profil public est aussi dans Profil, et tu peux le passer en privé.", "Evo Social", "With your Evo account, the Evo Social row at the top of Home shows stories from people you follow: they last 24 h. Tap Feed to share your sessions and photos, like posts and visit public profiles. Your public profile is also in Profile, and you can make it private.", "amoureux", "accueil"],
-  ["accueil", "#frcard,.card:has([data-a=frgo])", "Tes amis", "Le classement entre amis. Crée ton compte Evo dans Profil pour ajouter tes potes et vous comparer.", "Your friends", "The friends leaderboard. Create your Evo account in Profile to add friends and compare.", "cool", "accueil"],
-  ["accueil", ".cwsc", "Boutique et Collection", "Tes scoops ouvrent des pots dans la Boutique. Dans Collection, tu m’habilles et tu équipes tes fonds animés.", "Shop and Collection", "Your credits open jars in the Shop. In Collection, dress me up and equip your animated backgrounds.", "amoureux", "accueil"],
+  ["accueil", "[data-a=frp]", "Tes amis", "Tes amis et leur classement. Crée ton compte Evo dans Profil pour ajouter tes potes et vous comparer.", "Your friends", "Your friends and their leaderboard. Create your Evo account in Profile to add friends and compare.", "cool", "accueil"],
+  ["nutri", ".cwsc", "Boutique et Collection", "Tes scoops ouvrent des pots dans la Boutique. Dans Collection, tu m’habilles et tu équipes tes fonds animés.", "Shop and Collection", "Your credits open jars in the Shop. In Collection, dress me up and equip your animated backgrounds.", "amoureux", "accueil"],
   ["prog", "[data-a=tab][data-v=prog]", "Programme", "Tes séances : Commencer, puis note tes charges et tes répétitions, le chrono gère tes repos. Pour le cardio, choisis Sur machine ou Sans machine, ajoute du fractionné et prends en photo l’écran de la machine ou ta capture Strava : je calcule les calories.", "Program", "Your sessions: tap Start, log weights and reps, the timer handles rest. For cardio, pick machine or no machine, add intervals and snap the machine screen or your Strava screenshot: I work out the calories.", "motive", "prog"],
   ["prog", "[data-a=pscan]", "Importer en photo", "Un programme sur une feuille ou une capture d’écran ? Prends-le en photo, je crée les exercices pour toi. La bibliothèque d’exercices est juste en dessous.", "Import from a photo", "A program on paper or in a screenshot? Snap it and I create the exercises for you. The exercise library is right below.", "reflechit", "prog"],
   ["suivi", "[data-a=tab][data-v=suivi]", "Suivi", "Tes progrès : calendrier par mois ou sur l’année en deux semestres, poids, courbe de charges par exercice, équilibre musculaire et historique de tes séances.", "Tracking", "Your progress: monthly calendar or a full year in two halves, weight, weight curve per exercise, muscle balance and session history.", "cool", "suivi"],
@@ -7280,7 +7997,7 @@ function act(a, v) {
         return;
       }
       const d = nk();
-      (S.meals[d] = S.meals[d] || []).push({ n, k, p, g: parseInt($("#mg").value) || 0, l: parseInt($("#ml").value) || 0 }), _fs = { st: "" }, save(), render();
+      (S.meals[d] = S.meals[d] || []).push({ n, k, p, g: parseInt($("#mg").value) || 0, l: parseInt($("#ml").value) || 0 }), _fs = { st: "" }, _mfm = "", save(), render();
     } else if (a == "wat") {
       const w = S.water = S.water || {}, d = nk();
       w[d] = Math.max(0, (w[d] || 0) + +v), save(), render();
@@ -7345,6 +8062,27 @@ function act(a, v) {
       S.nday = dkey() + "-" + Date.now(), _nrc = !1, _ce = "", _cr = "", save(), render();
     else if (a == "delmeal")
       (S.meals[nk()] || []).splice(+v, 1), save(), render();
+    else if (a == "savemeal") {
+      const k = parseInt($("#mk").value), n = $("#mn").value.trim();
+      if (!n) {
+        $("#mn").focus();
+        return;
+      }
+      if (!(k > 0)) {
+        $("#mk").focus();
+        return;
+      }
+      mfSave({ n, k, p: parseInt($("#mp").value) || 0, g: parseInt($("#mg").value) || 0, l: parseInt($("#ml").value) || 0 }), save(), render();
+    } else if (a == "favmeal") {
+      const m = (S.meals[nk()] || [])[+v];
+      m && (mfSave(m), save(), render());
+    } else if (a == "mfuse") {
+      const m = MF()[+v], d = nk();
+      m && ((S.meals[d] = S.meals[d] || []).push({ n: m.n, k: m.k, p: m.p, g: m.g, l: m.l }), MF().splice(+v, 1), MF().unshift(m), _mfm = "", save(), render());
+    } else if (a == "mfdel")
+      MF().splice(+v, 1), MF().length || (_mfe = 0), save(), render();
+    else if (a == "mfedit")
+      _mfe = _mfe ? 0 : 1, render();
     else if (a == "exv") {
       const xv = exVar(S.ex);
       if (xv) {
@@ -7522,8 +8260,8 @@ function act(a, v) {
     else if (a == "ngp")
       ngpOpen();
     else if (a == "frgo")
-      S.tab = CL && !CL.lost && !CLU.need ? "accueil" : "profil", S.tab == "profil" && (S.pm = 1), save(), render(), setTimeout(() => {
-        const c = document.querySelector(S.tab == "accueil" ? "#frcard" : ".clc");
+      S.tab = CL && !CL.lost && !CLU.need ? "accueil" : "profil", S.tab == "profil" ? S.pm = 1 : (CLU.fp = 1, CLU.fa = 0), save(), render(), setTimeout(() => {
+        const c = S.tab == "profil" && document.querySelector(".clc");
         c && c.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 60);
     else if (a == "lockt")
@@ -7540,6 +8278,12 @@ function act(a, v) {
       avOpen();
     else if (a == "sbfx")
       CLU.fx = !CLU.fx, render();
+    else if (a == "frp")
+      CL && !CL.lost && !CLU.need ? (CLU.fp = !CLU.fp, CLU.fa = 0, render(), scrollTo(0, 0)) : act("frgo");
+    else if (a == "frsort")
+      CLU.rk = { xp: "wk", wk: "st", st: "xp" }[CLU.rk] || "xp", render();
+    else if (a == "fradd")
+      CLU.fa = !CLU.fa, render(), CLU.fa && setTimeout(() => { const i = document.getElementById("sbq"); i && i.focus(); }, 50);
     else if (a == "addset")
       S.cur.s[+v].push({ kg: "", r: "", d: 0 }), save(), render();
     else if (a == "done") {
@@ -8277,13 +9021,13 @@ html.lt body::after{background:var(--ac)}
 .qrc>.qrx~.dlk,.qrc>.qrx+.dlk+p,.qrc>.qrx+h2{padding-left:36px;padding-right:36px}.qrc>.dlk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qrc>.qrx+.dlk{padding-left:32px;padding-right:32px;letter-spacing:1px}@media (max-width:340px){.qrc>.dlk{letter-spacing:.4px;font-size:11px}}
 .altb{margin-left:6px}
 .pftop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:0 0 8px}.pftop b{font-size:20px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pftop>span:not(.pfic){width:40px}
-.pfic{display:flex;gap:8px}.psfs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.psfs .crp{height:auto;min-width:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:16px}.psfs small{font-size:10px;color:var(--mu,#8a84a6);font-weight:700}.pse{display:flex;gap:6px;align-items:center}.pse input{width:130px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:0 9px;font:inherit;font-size:14px;font-weight:700}.pvc h3{margin:0 0 10px}.pvch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pisum{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:4px 0 12px}.pisum b{font-size:20px;font-weight:800}.pit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card2);border:1.5px solid color-mix(in srgb,var(--rc) 45%,transparent);border-radius:16px;padding:8px 4px 8px;color:var(--tx);min-width:0;text-align:center}.pit.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 6px 18px rgba(var(--acr),.25)}.pit>b{font-size:12px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pir{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--rc)}.pit em{position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}.piv{width:64px;height:64px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 22%,transparent),transparent)}.piv .cfv{width:100%;height:100%}.piv .cfth{width:52px;height:52px}.pimiss{border-style:dashed;--rc:var(--ac2)}.pimiss .piv b{font-size:26px;color:var(--mu,#8a84a6)}.pich{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 12px;padding:0 4px}.pich::-webkit-scrollbar{display:none}.pich button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--card2);color:var(--tx);font-weight:700;font-size:13px;border:1px solid var(--line)}.pich button small{font-size:11px;color:var(--mu,#8a84a6);font-weight:700}.pich .on{background:var(--ac);border-color:var(--ac);color:#fff}.pich .on small{color:#fff;opacity:.8}.pig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pivt{width:100%;text-align:left;color:var(--tx);display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:12px!important}.piax{width:110px;height:110px;border-radius:20px;background:radial-gradient(closest-side,rgba(var(--acr),.35),transparent);display:grid;place-items:center}.piax svg{width:100%;height:100%}.pivh{display:flex;justify-content:space-between;align-items:center}.pivh b{font-size:12.5px;color:var(--ac2);font-weight:800}.pivr{display:block;min-width:0}.pieqs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.pieq{display:flex;flex-direction:column;align-items:center;gap:3px}.pieq .piv{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--rc);background:var(--card2)}.pieq .piv b{color:var(--mu,#8a84a6)}.pieq .piv .cfth{width:30px!important;height:30px!important;padding-bottom:5px;gap:2px}.pieq .piv .cfth i{width:5px;height:5px}.pism .piv .cfth{width:80%;height:80%}.pieq small{font-size:9px;color:var(--mu,#8a84a6);font-weight:700}.pish{margin-top:16px}.pishh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.pishh b{display:flex;align-items:center;gap:8px;font-size:15px}.pishh b i{width:8px;height:8px;border-radius:50%}.pirow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}.pirow::-webkit-scrollbar{display:none}.pisq{flex:none;width:96px;scroll-snap-align:start}.piac{padding:0!important;overflow:hidden;margin-top:10px}.piah{display:grid;grid-template-columns:44px 1fr auto 18px;align-items:center;gap:12px;width:100%;padding:10px 14px;background:none;color:var(--tx);text-align:left}.pipot{width:44px;height:44px;display:grid;place-items:center}.pipot .chs{width:44px;height:41px}.piat{display:flex;flex-direction:column;gap:7px;min-width:0}.piat b{font-size:14.5px}.piat .cwp{height:6px}.pian{font-weight:800;font-size:17px}.pian small{font-size:12px;color:var(--mu,#8a84a6);font-weight:700}.pichv{font-style:normal;color:var(--mu,#8a84a6);font-size:20px;transition:transform .2s}.piac.op .pichv{transform:rotate(90deg)}.pig4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 12px 14px}.pism{padding:6px 2px}.pism .piv{width:100%;height:auto;aspect-ratio:1}.pism>b{font-size:10.5px}.pism .pir{display:none}.pism em{width:15px;height:15px;font-size:9px;top:4px;right:4px}.pilk{opacity:.45;border-style:dashed;--rc:var(--line)}.pilk .piv b{font-size:20px;color:var(--mu,#8a84a6)}.pfcr{color:var(--ac2)!important;background:rgba(var(--acr),.16)!important}.hmhi{margin:12px 2px 16px;text-align:left}.hmhi small{display:block;color:var(--mu);font-size:13px}.hmhi small::first-letter{text-transform:uppercase}.hmhi h1{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em;text-align:left}.hmsb{margin:0 0 18px}.hmmore{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:12px 4px 0;border-top:1px solid var(--line);background:none;color:var(--ac2);font-weight:700;font-size:14px}.hmmore span{flex:1;text-align:left}.hmmore i{font-style:normal;font-size:18px}.hmbdg{background:var(--ac);color:#fff;border-radius:10px;padding:2px 8px;font-size:11.5px}.hmg{margin:14px 0}.hmg1{grid-template-columns:1fr}.hmxp{padding:14px 16px 12px;margin:0 0 18px}.hmxt{display:flex;align-items:center;gap:8px;font-size:14px}.hmxt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hmxt .mu{font-size:12.5px}.hmxl{background:var(--ac);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}.hmxb{position:relative;height:10px;border-radius:6px;background:var(--card2);margin:14px 6px 10px}.hmxb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--acg,var(--ac))}.hmxb u{position:absolute;top:-3px;width:2px;height:16px;margin-left:-1px;border-radius:2px;background:var(--line)}.hmxb u.on{background:rgba(255,255,255,.55)}.hmxb em{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-style:normal;z-index:2}.hmxb u{text-decoration:none}
+.pfic{display:flex;gap:8px}.psfs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.psfs .crp{height:auto;min-width:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:16px}.psfs small{font-size:10px;color:var(--mu,#8a84a6);font-weight:700}.pse{display:flex;gap:6px;align-items:center}.pse input{width:130px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:0 9px;font:inherit;font-size:14px;font-weight:700}.pvc h3{margin:0 0 10px}.pvch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pisum{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:4px 0 12px}.pisum b{font-size:20px;font-weight:800}.pit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card2);border:1.5px solid color-mix(in srgb,var(--rc) 45%,transparent);border-radius:16px;padding:8px 4px 8px;color:var(--tx);min-width:0;text-align:center}.pit.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 6px 18px rgba(var(--acr),.25)}.pit>b{font-size:12px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pir{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--rc)}.pit em{position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}.piv{width:64px;height:64px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 22%,transparent),transparent)}.piv .cfv{width:100%;height:100%}.piv .cfth{width:52px;height:52px}.pimiss{border-style:dashed;--rc:var(--ac2)}.pimiss .piv b{font-size:26px;color:var(--mu,#8a84a6)}.pich{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 12px;padding:0 4px}.pich::-webkit-scrollbar{display:none}.pich button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--card2);color:var(--tx);font-weight:700;font-size:13px;border:1px solid var(--line)}.pich button small{font-size:11px;color:var(--mu,#8a84a6);font-weight:700}.pich .on{background:var(--ac);border-color:var(--ac);color:#fff}.pich .on small{color:#fff;opacity:.8}.pig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pivt{width:100%;text-align:left;color:var(--tx);display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:12px!important}.piax{width:110px;height:110px;border-radius:20px;background:radial-gradient(closest-side,rgba(var(--acr),.35),transparent);display:grid;place-items:center}.piax svg{width:100%;height:100%}.pivh{display:flex;justify-content:space-between;align-items:center}.pivh b{font-size:12.5px;color:var(--ac2);font-weight:800}.pivr{display:block;min-width:0}.pieqs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.pieq{display:flex;flex-direction:column;align-items:center;gap:3px}.pieq .piv{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--rc);background:var(--card2)}.pieq .piv b{color:var(--mu,#8a84a6)}.pieq .piv .cfth{width:30px!important;height:30px!important;padding-bottom:5px;gap:2px}.pieq .piv .cfth i{width:5px;height:5px}.pism .piv .cfth{width:80%;height:80%}.pieq small{font-size:9px;color:var(--mu,#8a84a6);font-weight:700}.pish{margin-top:16px}.pishh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.pishh b{display:flex;align-items:center;gap:8px;font-size:15px}.pishh b i{width:8px;height:8px;border-radius:50%}.pirow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}.pirow::-webkit-scrollbar{display:none}.pisq{flex:none;width:96px;scroll-snap-align:start}.piac{padding:0!important;overflow:hidden;margin-top:10px}.piah{display:grid;grid-template-columns:44px 1fr auto 18px;align-items:center;gap:12px;width:100%;padding:10px 14px;background:none;color:var(--tx);text-align:left}.pipot{width:44px;height:44px;display:grid;place-items:center}.pipot .chs{width:44px;height:41px}.piat{display:flex;flex-direction:column;gap:7px;min-width:0}.piat b{font-size:14.5px}.piat .cwp{height:6px}.pian{font-weight:800;font-size:17px}.pian small{font-size:12px;color:var(--mu,#8a84a6);font-weight:700}.pichv{font-style:normal;color:var(--mu,#8a84a6);font-size:20px;transition:transform .2s}.piac.op .pichv{transform:rotate(90deg)}.pig4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 12px 14px}.pism{padding:6px 2px}.pism .piv{width:100%;height:auto;aspect-ratio:1}.pism>b{font-size:10.5px}.pism .pir{display:none}.pism em{width:15px;height:15px;font-size:9px;top:4px;right:4px}.pilk{opacity:.45;border-style:dashed;--rc:var(--line)}.pilk .piv b{font-size:20px;color:var(--mu,#8a84a6)}.pfcr{color:var(--ac2)!important;background:rgba(var(--acr),.16)!important}.hmhi{margin:12px 2px 16px;text-align:left}.hmic{display:flex;gap:8px}.hmic .pfmn{position:relative}.hmdot{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-style:normal;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}.pfmn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.frpg{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}.frph{display:flex;align-items:center;gap:8px;margin-top:8px}.frph h2{flex:1;margin:0;font-size:26px;font-weight:800}.frph .pfmn{font-size:24px;line-height:1}.frph svg{width:19px;height:19px}.frso{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--tx);font-weight:700;font-size:13px}.frso svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.frpn{background:linear-gradient(180deg,rgba(var(--acr),.22),rgba(var(--acr),.08));border:1px solid rgba(var(--acr),.35);border-radius:22px;padding:12px}.frl2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.frr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:16px;padding:9px 10px}.frr.me{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}.frrn{width:22px;text-align:center;font-weight:800;color:var(--mu);font-size:14px}.frrn.t0{color:#f5c542}.frrn.t1{color:#c0c7d4}.frrn.t2{color:#d08a4e}.frrt{flex:1;min-width:0;display:flex;flex-direction:column}.frrt b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frrt b small{color:var(--mu);font-weight:600}.frrt>small{color:var(--mu);font-size:12px}.frrv{display:flex;align-items:center;gap:5px;background:var(--card2);border-radius:12px;padding:5px 10px 5px 7px}.frrv svg{width:20px;height:20px;fill:none;stroke:#f5c542;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.frrv b{font-size:15px;font-variant-numeric:tabular-nums}.frdv{display:flex;align-items:center;gap:10px;margin:14px 4px 10px;color:var(--ac2);font-weight:800;font-size:14px}.frdv::before,.frdv::after{content:"";flex:1;height:2px;border-radius:2px;background:rgba(var(--acr),.3)}.frpm{font-size:12.5px;text-align:center;margin:10px 0 0}.frpn .clrq{margin-top:8px}.frbar{position:sticky;bottom:calc(var(--sab,0px) + 96px);margin:14px 0 0;width:auto;z-index:30;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.frbar .cladd{margin:0}.frbt{display:flex;gap:8px}.frad{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:#22c55e;color:#fff;font-weight:800;font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}.frad b{font-size:24px;line-height:1}.frqr{width:56px;height:48px;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--tx);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}.frqr[hidden]{display:none}.frqr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.frmq{display:flex;align-items:center;justify-content:center;gap:6px;background:none;color:var(--ac2);font-weight:700;font-size:13px}.frmq svg{width:16px;height:16px}.hmhi small{display:block;color:var(--mu);font-size:13px}.hmhi small::first-letter{text-transform:uppercase}.hmhi h1{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em;text-align:left}.hmsb{margin:0 0 18px}.hmmore{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:12px 4px 0;border-top:1px solid var(--line);background:none;color:var(--ac2);font-weight:700;font-size:14px}.hmmore span{flex:1;text-align:left}.hmmore i{font-style:normal;font-size:18px}.hmbdg{background:var(--ac);color:#fff;border-radius:10px;padding:2px 8px;font-size:11.5px}.hmg{margin:14px 0}.hmg1{grid-template-columns:1fr}.hmxp{padding:14px 16px 12px;margin:0 0 18px}.hmxt{display:flex;align-items:center;gap:8px;font-size:14px}.hmxt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hmxt .mu{font-size:12.5px}.hmxl{background:var(--ac);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}.hmxb{position:relative;height:10px;border-radius:6px;background:var(--card2);margin:14px 6px 10px}.hmxb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--acg,var(--ac))}.hmxb u{position:absolute;top:-3px;width:2px;height:16px;margin-left:-1px;border-radius:2px;background:var(--line)}.hmxb u.on{background:rgba(255,255,255,.55)}.hmxb em{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-style:normal;z-index:2}.hmxb u{text-decoration:none}
 .hmcA{width:34px;height:22px;border-radius:8px;background:#fff;box-shadow:0 0 0 4px rgba(139,107,255,.3),0 3px 10px rgba(0,0,0,.45)}.hmcA svg{width:24px;height:12px;fill:var(--ac)}u.hmkA{top:-2px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--line)}u.hmkA.on{background:#fff;opacity:.7}
 .hmcB{width:26px;height:34px;margin-top:-8px;filter:drop-shadow(0 0 6px rgba(183,162,255,.9));animation:hmfl 1.6s ease-in-out infinite alternate}.hmcB svg{width:26px;height:34px}@keyframes hmfl{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.08,1.14)}}u.hmkB{top:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--line)}u.hmkB.on{background:#e4dcff;box-shadow:0 0 6px #b7a2ff}
 .hmxb:has(.hmcC){margin-top:36px}.hmcC{width:30px;height:30px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);overflow:visible}.hmcC img{width:100%;height:100%;border-radius:50%;object-fit:cover}.hmcC b{color:#fff;font-size:13px}.hmcC small{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ac);font-weight:800;font-size:10.5px;padding:2px 6px;border-radius:8px}u.hmkC{top:50%;transform:translate(-50%,-50%);color:var(--line);font-size:13px;line-height:1;width:auto;height:auto;background:none}u.hmkC.on{background:none;color:#ffd76a;text-shadow:0 0 6px rgba(255,215,106,.7)}.hmxf{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mu)}.hmxf .mu{font-weight:500}.pfmn,.pfbk{width:40px;height:40px;border-radius:12px;background:var(--card2);color:var(--tx);display:grid;place-items:center;padding:0;flex:none;font-size:20px}.pfmn svg,.pfad svg,.pftb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .pfhd{display:flex;align-items:center;gap:14px}.pfav{width:136px;height:136px;flex:none;position:relative;margin:-6px -4px -6px -8px}.pfrc{flex:1;min-width:0;position:relative;top:10px}.pfps{display:block;font-size:17px;font-weight:800;margin:0 0 6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfsts{display:flex;justify-content:space-between;min-width:0}
 .pfst{display:flex;flex-direction:column;align-items:center;background:none;border:0;color:var(--tx);padding:4px 2px;min-width:0}.pfst b{font-size:19px;font-weight:800}.pfst small{font-size:12.5px;color:var(--mu)}
-.pfnm{margin:10px 0 0;display:flex;flex-direction:column;gap:2px}.pfnm b{font-size:16px}.pfnm .tg{font-size:13px;color:var(--ac2);font-weight:700}.pfbio{margin:6px 0 0;font-size:14px;white-space:pre-line}
+.pfnm{margin:10px 0 0;display:flex;flex-direction:column;gap:2px}.pxd.bst .pxdb i{background:linear-gradient(90deg,#E5484D,#FF8A3D 45%,#FFB21E 80%,#ffe08a);background-size:200% 100%;animation:pxbf 1.4s ease-in-out infinite alternate;box-shadow:0 0 10px #FF8A3D,0 0 22px rgba(229,72,77,.55)}.pxd.bst .pxdb i:after{background:#fff6d0;box-shadow:0 0 10px #FFB21E,0 0 22px #FF8A3D;animation:pxbp 1s ease-in-out infinite}.pxd.bst .pxdl:not(.nx){background:linear-gradient(160deg,#FFB21E,#E5484D);animation:pxbg 1.3s ease-in-out infinite}.pxd.bst{--g1:#E5484D;--g2:#FF8A3D;--g3:#FFB21E;--g4:#ffe08a;--fa:#fff3b0;--fb:#FFB21E;--fc:#FF6A1E;--fo:229,72,77;--kn:#fff6d0}.pxd.bst.f2{--g1:#5A3BE0;--g2:#7B5CFF;--g3:#A08BFF;--g4:#f3d9ff;--fa:#ffffff;--fb:#d8c8ff;--fc:#9b5cff;--fo:123,92,255;--kn:#fff}.pxd.bst.f3{--g1:#c97a00;--g2:#F2B50F;--g3:#ffd76a;--g4:#fff4c2;--fa:#ffffff;--fb:#ffe27a;--fc:#F2B50F;--fo:242,181,15;--kn:#fff}.pxd.bst.f4{--g1:#5A3BE0;--g2:#7B5CFF;--g3:#A08BFF;--g4:#c9b8ff;--fa:#f3e8ff;--fb:#A08BFF;--fc:#7B5CFF;--fo:123,92,255;--kn:#fff}.pxd.bst .pxdb i{background:linear-gradient(90deg,var(--g1),var(--g2) 45%,var(--g3) 80%,var(--g4))!important;background-size:200% 100%!important;box-shadow:0 0 10px var(--g2),0 0 22px rgba(var(--fo),.55)!important}.pxd.bst .pxdb i:after{background:var(--kn)!important;box-shadow:0 0 10px var(--g3),0 0 22px var(--g2)!important}.pxd.bst .pxdl:not(.nx){background:linear-gradient(160deg,var(--g3),var(--g1))!important}.pxd.bst .pxfl b{background:radial-gradient(ellipse at 50% 80%,var(--fa) 0,var(--fb) 35%,var(--fc) 65%,rgba(var(--fo),0) 100%)!important}.pxd.bst .pxbm{background:linear-gradient(135deg,var(--g1),var(--g3))!important}.pxfl s{display:none;position:absolute;bottom:2px;width:3px;height:3px;border-radius:50%;background:var(--fa);box-shadow:0 0 4px var(--fb);animation:pxsp 1.6s linear infinite}.pxd.f3 .pxfl s,.pxd.f4 .pxfl s{display:block}@keyframes pxsp{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(6px,-26px);opacity:0}}.pxd.f4 .pxfl b{display:none}.pxd.f4 .pxfl b:last-of-type{display:block;left:auto!important;right:-8px;width:16px;margin:0;--h:26px!important;bottom:-2px}.pxd.f4 .pxfl b{display:none!important}.pxcf{position:absolute;right:-10px;bottom:2px;width:20px;height:34px;pointer-events:none;z-index:2;transform-origin:50% 100%}.pxcf b{position:absolute;left:50%;bottom:0;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;transform-origin:50% 100%;animation:pxcfk .7s ease-in-out infinite alternate}.pxcf .o{width:20px;height:34px;margin-left:-10px;background:radial-gradient(ellipse at 50% 85%,var(--c2) 0,var(--c1) 55%,rgba(0,0,0,0) 72%);filter:blur(1px);animation-duration:.9s}.pxcf .m{width:13px;height:24px;margin-left:-6.5px;background:radial-gradient(ellipse at 50% 85%,var(--c3) 0,var(--c2) 60%,rgba(0,0,0,0) 75%);animation-delay:-.3s}.pxcf .c{width:7px;height:13px;margin-left:-3.5px;background:radial-gradient(ellipse at 50% 80%,#fff 0,var(--c3) 70%,rgba(0,0,0,0) 85%);animation-duration:.5s}@keyframes pxcfk{0%{transform:scaleY(.85) scaleX(1.05) rotate(-3deg)}100%{transform:scaleY(1.12) scaleX(.9) rotate(4deg)}}.pxd.f4.ga{--c1:#FF6FA5;--c2:#FF8A3D;--c3:#ffe08a}.pxd.f4.gb{--c1:#7B5CFF;--c2:#A08BFF;--c3:#f3e8ff}.pxd.f4.gb .pxfl s{background:#f3e8ff;box-shadow:0 0 5px #A08BFF}.pxd.f4.gb .pxdb i:after{box-shadow:0 0 12px #A08BFF,0 0 24px #7B5CFF!important}.pxd.f4.gb .pxcf{transform:rotate(-90deg);right:-10px;bottom:4px;height:44px}.pxd.f4.gb .pxcf .o{height:44px}.pxd.f4.gb .pxdb i:before{content:"";position:absolute;right:0;top:-2px;bottom:-2px;width:min(70px,100%);border-radius:6px;background:linear-gradient(90deg,rgba(123,92,255,0),#7B5CFF 55%,#c9b8ff);filter:blur(1.5px);animation:pxtl .6s ease-in-out infinite alternate}@keyframes pxtl{to{opacity:.65;transform:scaleY(1.4)}}.pxd.f4.gc{--c1:#7B5CFF;--c2:#A08BFF;--c3:#f3e8ff}.pxd.f4.gc .pxfl s{background:#f3e8ff;box-shadow:0 0 5px #A08BFF}.pxd.f4.gc .pxdb i:after{box-shadow:0 0 12px #A08BFF,0 0 24px #7B5CFF!important}.pxd.f4.gd{--c1:#E5484D;--c2:#FF8A3D;--c3:#ffe08a}.pxd.f4.gd .pxdb i{background:linear-gradient(90deg,#5A3BE0,#7B5CFF 55%,#FF6FA5 82%,#FF8A3D)!important;animation:pxem 1s ease-in-out infinite alternate}@keyframes pxem{to{box-shadow:0 0 14px #FF8A3D,0 0 30px rgba(229,72,77,.6)}}.pxd.f4.gd .pxfl s{width:4px;height:4px;animation-duration:1.2s}@media (prefers-reduced-motion:reduce){.pxcf b,.pxd.f4 .pxdb i:before{animation:none!important}}.pxfl{position:absolute;left:0;right:6px;bottom:4px;height:0;pointer-events:none}.pxfl b{position:absolute;bottom:0;width:9px;height:var(--h,14px);margin-left:-4.5px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 80%,#fff3b0 0,#FFB21E 35%,#FF6A1E 65%,rgba(229,72,77,0) 100%);transform-origin:50% 100%;filter:blur(.3px);animation:pxfk .9s ease-in-out infinite alternate;opacity:.95}@keyframes pxfk{0%{transform:scaleY(.6) scaleX(1.1) translateY(1px);opacity:.75}50%{transform:scaleY(1.15) scaleX(.85) rotate(-4deg)}100%{transform:scaleY(.85) scaleX(1) rotate(4deg) translateY(-2px);opacity:1}}@keyframes pxbf{to{background-position:100% 0}}@keyframes pxbs{to{background-position:28px 0,0 0}}@keyframes pxbp{50%{transform:scale(1.35);box-shadow:0 0 18px #ffe08a,0 0 30px #FF6A1E}}@keyframes pxbg{50%{box-shadow:0 0 22px #A08BFF,0 0 4px #fff}}.pxbm{position:absolute;right:0;bottom:16px;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E5484D,#FF8A3D);border-radius:9px;padding:2px 7px;box-shadow:0 2px 8px rgba(0,0,0,.35)}.pxbx{color:var(--ac2)!important}.pxbo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0}.pxbc{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}.pxbc.fl{color:#FF9A3D;border-color:rgba(255,154,61,.4)}.pxbc.dl{color:var(--ac2);border-color:rgba(var(--acr),.45)}@media (prefers-reduced-motion:reduce){.pxd.bst .pxdb i,.pxd.bst .pxdb i:after,.pxd.bst .pxdl,.pxfl b,.pxfl s{animation:none!important}.pxfl s{display:none!important}}.pxd{display:flex;align-items:center;gap:8px;margin:12px 0 0}.pxdl{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--ac);color:#fff;font-weight:900;font-size:13px;box-shadow:0 0 12px rgba(var(--acr),.6)}.pxdl.nx{background:var(--card2);color:var(--mu);box-shadow:none;border:1.5px dashed var(--line)}.pxdb{position:relative;flex:1;height:8px;border-radius:4px;background:var(--card2)}.pxdb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;min-width:6px;background:linear-gradient(90deg,var(--acd),var(--ac2))}.pxdb i:after{content:"";position:absolute;right:-6px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--ac2)}.pxdt{margin:6px 0 0;text-align:center;font-size:12px;color:var(--mu)}.pxdt b{color:var(--tx)}.pfxp{display:flex;align-items:center;gap:10px;margin:12px 0 0}.pfxp .hmxl{flex:none}.pfxb{position:relative;flex:1;height:10px;border-radius:6px;background:var(--card2);overflow:hidden}.pfxb i{position:absolute;left:0;top:0;bottom:0;min-width:4px;border-radius:6px;background:var(--acg,var(--ac))}.pfxp small{flex:none;font-size:12px;font-weight:700;color:var(--mu)}.pfnm b{font-size:16px}.pfnm .tg{font-size:13px;color:var(--ac2);font-weight:700}.pfbio{margin:6px 0 0;font-size:14px;white-space:pre-line}
 .pfbt{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;margin:14px 0 4px}.pfbt .b{height:40px;font-size:14px;border-radius:12px}.pfad{display:grid;place-items:center;padding:0}
 .pftb{display:grid;grid-template-columns:repeat(3,1fr);margin:12px -4px 0;border-bottom:1px solid var(--line)}.pftb button{height:46px;background:none;color:var(--mu);display:grid;place-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}.pftb button.on{color:var(--tx);border-bottom-color:var(--tx)}
 .pfbd{padding-top:12px}.pfg{margin:0 -4px}.pfem{text-align:center;padding:26px 10px}.pfem b{display:block;font-size:17px;margin-bottom:6px}.pfem .b{width:auto;padding:0 28px;margin-top:10px}
