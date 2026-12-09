@@ -3,7 +3,7 @@
 // Elle lit la file avec la clé serveur, envoie chaque notification à tous les téléphones abonnés du destinataire
 // (Web Push, clés VAPID), supprime les abonnements expirés et vide la file.
 // Secrets à créer dans Supabase > Edge Functions > Secrets : VAPID_PUBLIC, VAPID_PRIVATE (et VAPID_SUBJECT, facultatif).
-// À déployer SANS « Verify JWT » (la base l'appelle avec la clé publique, comme l'appli pour food-scan).
+// À déployer SANS « Verify JWT » (la base l’appelle sans clé).
 import webpush from "npm:web-push@3.6.7";
 
 const SB_URL = Deno.env.get("SUPABASE_URL");

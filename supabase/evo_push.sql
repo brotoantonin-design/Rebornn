@@ -97,7 +97,7 @@ begin
   perform net.http_post(
     url := 'https://qxwraieqxequuqhujqdi.supabase.co/functions/v1/push',
     body := '{}'::jsonb,
-    headers := '{"Content-Type":"application/json","apikey":"sb_publishable_zr_xVAfZRzGPGHWY-dydDA_xJMvZwr4"}'::jsonb);
+    headers := '{"Content-Type":"application/json"}'::jsonb);  -- fonction déployée sans « Verify JWT »
 exception when others then null;  -- une notification ratée ne doit jamais bloquer l'action de l'utilisateur
 end;
 $$;
