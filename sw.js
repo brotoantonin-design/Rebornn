@@ -19,6 +19,15 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(C).then((c) => c.match(r).then((m) => m || fetch(r).then((res) => (res.ok && c.put(r, res.clone()), res)))));
     return;
   }
+  // Corps 3D (gros fichiers) : copie en cache tout de suite, mise à jour en arrière-plan.
+  if (u.pathname.includes("/3d/")) {
+    e.respondWith(caches.open(C).then(async (c) => {
+      const m = await c.match(r), f = fetch(r).then((res) => (res.ok && c.put(r, res.clone()), res));
+      if (m) { e.waitUntil(f.catch(() => {})); return m; }
+      return f;
+    }));
+    return;
+  }
   const nav = r.mode === "navigate" || u.pathname.endsWith("/index.html") || u.pathname.endsWith("/");
   const key = nav ? "./" : r;
   e.respondWith((async () => {
