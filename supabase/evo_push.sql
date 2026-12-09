@@ -43,6 +43,7 @@ create table if not exists public.push_queue (
 alter table public.push_subs  enable row level security;
 alter table public.push_prefs enable row level security;
 alter table public.push_queue enable row level security;  -- aucun accès direct : seule la fonction (clé serveur) la lit
+grant select, insert, update, delete on public.push_queue, public.push_subs, public.push_prefs to service_role;  -- la fonction push les lit avec la clé serveur
 
 drop policy if exists push_subs_own on public.push_subs;
 create policy push_subs_own on public.push_subs for all to authenticated
