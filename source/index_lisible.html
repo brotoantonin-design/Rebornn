@@ -7881,7 +7881,7 @@ try {
 } catch {
 }
 // Mode sombre un peu plus lumineux : chaque fond (thèmes compris) est éclairci d'un léger pourcentage vers le blanc.
-const DKL = { "--out": 0.045, "--bg": 0.07, "--card": 0.08, "--card2": 0.085, "--line": 0.1, "--mu": 0.12 }, dkLift = (h, f) => {
+const DKL = { "--out": 0.02, "--bg": 0.03, "--card": 0.035, "--card2": 0.04, "--line": 0.05, "--mu": 0.07 }, dkLift = (h, f) => {
   const m = /^#([0-9a-f]{6})$/i.exec(String(h).trim());
   if (!m) return h;
   const n = parseInt(m[1], 16);
@@ -7898,6 +7898,7 @@ function applyTheme() {
     r.setProperty("--acg", g ? `linear-gradient(135deg,${g.join(",")})` : "var(--ac)"), document.documentElement.classList.toggle("grd", !!g);
   }
   document.documentElement.classList.toggle("lt", light);
+  b3Tint();
   const m = document.querySelector('meta[name="theme-color"]');
   m && (m.content = light ? "#F3F0FC" : ((CTH[_t] || CTH.violet)[6] || {})["--bg"] || "#0B0A13");
 }
@@ -10497,6 +10498,13 @@ function b3Lost() {
     on = 0;
   }, { passive: !0 }));
 })();
+// Le corps 3D prend la couleur du thème choisi dans la Collection.
+function b3Tint() {
+  try {
+    B3.v && B3.v.tint && B3.v.tint(getComputedStyle(document.documentElement).getPropertyValue("--ac"));
+  } catch {
+  }
+}
 function b3Unfocus() {
   B3.pk = null;
   try {
@@ -10538,7 +10546,7 @@ function b3Sync() {
       const i = document.getElementById("b3mu"), sc = document.querySelector(".b3h");
       sc && sc.classList.toggle("b3z", !!p);
       i && (i.outerHTML = b3I());
-    } });
+    } }), b3Tint();
     } catch (e) {
       B3.lite = 1;
       try {
