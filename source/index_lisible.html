@@ -1839,7 +1839,7 @@ const GDI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5
   ["🔥", "S’échauffer", "5 minutes de cardio léger (vélo, rameur, marche rapide), puis 1 à 2 séries légères du premier exercice. Ton corps se réchauffe, tes articulations aussi : tu soulèves mieux et tu te blesses moins."],
   ["🏋️", "Choisir sa charge", "Vise 8 à 12 répétitions par série. La bonne charge : à la fin de la série, il te reste encore 2 répétitions possibles en gardant une technique propre. Si tu en fais plus de 12 facilement, monte un peu la charge."],
   ["📈", "Progresser", "Chaque semaine, essaie de faire un peu mieux : une répétition de plus ou 1 à 2,5 kg de plus. Note tout dans Evo : ta courbe dans Suivi te montre si tu avances. Une semaine plus légère de temps en temps, c’est normal."],
-  ["⏱️", "Le repos entre les séries", "1 min 30 à 2 min sur les gros exercices (presse, squat, développé), environ 1 min sur les petits. Règle-le dans Programme avec « Au choix » : le chrono te prévient quand repartir."],
+  ["⏱️", "Le repos entre les séries", "Repos conseillé : 2 à 3 min entre les séries, pour récupérer ta force et bien réussir la série suivante. Règle-le dans Programme avec « Au choix » (2:30 par défaut) : le chrono te prévient quand repartir."],
   ["✅", "Technique et sécurité", "Mouvement contrôlé, dos neutre, pas d’à-coups. En cas de doute, regarde la fiche de l’exercice (l’œil dans la bibliothèque). Une douleur vive ou articulaire : arrête l’exercice. Les courbatures, elles, sont normales les premières semaines."],
   ["😴", "Récupérer", "Le muscle se construit au repos : vise 7 à 9 h de sommeil et laisse environ 48 h avant de retravailler le même muscle. Courbatures fortes ? Une marche ou du vélo doux aident à récupérer."],
   ["🥗", "Bien manger", "Des protéines à chaque repas (viande, poisson, œufs, laitages, légumineuses), environ 1,6 g par kilo de poids de corps par jour. Bois régulièrement : l’objectif d’eau dans Nutrition s’adapte à tes séances."]
@@ -2775,7 +2775,7 @@ const CPQ = {
   },
   robot: {
     accueil: [["cool", "Systèmes en ligne. Bonjour, humain."], ["reflechit", "Je compte tes jours de repos. Il y en a trop."], ["content", "Détection de motivation… en cours… trouvée !"], ["surpris", "BIP BOUP. Tu es là ? Statistiquement rare."]],
-    prog: [["cool", "Charge optimale calculée. Exécution : maintenant."], ["reflechit", "Série idéale : 8 à 12 répétitions. Sinon, redémarrage."], ["content", "Algorithme de progression validé."], ["cool", "Repos : 90 secondes. Pas de négociation binaire."]],
+    prog: [["cool", "Charge optimale calculée. Exécution : maintenant."], ["reflechit", "Série idéale : 8 à 12 répétitions. Sinon, redémarrage."], ["content", "Algorithme de progression validé."], ["cool", "Repos : 2 à 3 minutes. Pas de négociation binaire."]],
     suivi: [["reflechit", "Données reçues. Tendance : positive. Satisfaisant."], ["cool", "Je traite tes records. Mon processeur chauffe."], ["blasé", "Courbe plate. Mise à jour du coach requise : c’est toi."], ["content", "Progression enregistrée. +1 pour l’humanité."]],
     nutri: [["cool", "Apport calorique : analyse en cours. Mange."], ["reflechit", "Protéines détectées : insuffisantes. Recharge requise."], ["content", "Hydratation : un verre de plus, performance en hausse."], ["surpris", "BIP. Repas non enregistré détecté."], ["motive", "Carburant de qualité, moteur de qualité."]],
     profil: [["cool", "Paramètres utilisateur : modifiables."], ["reflechit", "Mise à jour du profil recommandée."], ["content", "Personnalisation acceptée. Bip joyeux."], ["clin", "Moi, je n’ai pas de profil. Juste un numéro de série."]],
@@ -8195,7 +8195,7 @@ function startRest() {
 const RS = { done: 0, ac: null };
 // Temps de repos, sous le titre Programme : « Libre » (chrono sans limite) ou « Au choix » (décompte réglable de 15 s en 15 s).
 function rsdH() {
-  const v = +S.rsd || 0, c = v || +S.rsdv || 90;
+  const v = +S.rsd || 0, c = v || +S.rsdv || 150;
   return `<div class="rsdl" role="group" aria-label="Temps de repos"><span class="rsdlb">${CLK}Repos</span><button class="${v ? "" : "on"}" data-a="rsd" data-v="0" aria-pressed="${!v}">Libre</button><button class="${v ? "on" : ""}" data-a="rsd" data-v="${c}" aria-pressed="${!!v}">Au choix</button>${v ? `<span class="rsds"><button data-a="rsd" data-v="${Math.max(15, v - 15)}" aria-label="Moins 15 secondes">−</button><b aria-live="polite">${fmt(v)}</b><button data-a="rsd" data-v="${Math.min(600, v + 15)}" aria-label="Plus 15 secondes">+</button></span>` : ""}</div>`;
 }
 // Met à jour sur place le réglage du Programme et le chrono en haut, sans tout redessiner (pas de clignotement).
