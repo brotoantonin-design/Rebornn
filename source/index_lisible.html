@@ -10546,7 +10546,7 @@ function b3Sync() {
       const i = document.getElementById("b3mu"), sc = document.querySelector(".b3h");
       sc && sc.classList.toggle("b3z", !!p);
       i && (i.outerHTML = b3I());
-    } }), b3Tint();
+    } }), b3Tint(), setTimeout(() => B3.v && B3.v.warm && !b3Lite() && B3.v.warm(), 4e3);
     } catch (e) {
       B3.lite = 1;
       try {
