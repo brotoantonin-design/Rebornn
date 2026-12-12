@@ -1050,6 +1050,93 @@ html.lt body::after{height:var(--sat);background:var(--ac)}
 .m2fsc{flex-wrap:wrap;justify-content:center;row-gap:8px}
 
 .eaun{color:var(--tx);font-weight:400}.eauc>.row>.mu{font-weight:400}.eaun.ok{color:#3DD19C}.eaub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.eaub .crp{min-width:0;height:36px;padding:0 14px;flex:none}.eaub .crp:disabled{opacity:.45}.eaub .mu{font-size:12px;text-align:center;white-space:nowrap}.eaum{display:flex;gap:8px;margin-top:14px}.eaum input{flex:1;min-width:0;height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px}.eaum input:focus{outline:none;border-color:var(--ac)}.eaum .crp{flex:none;padding:0 14px}.eaue{margin:8px 0 0;font-size:12.5px;color:#ff6b6b}.eaud{font-size:12.5px;line-height:1.45;margin:10px 0 0}.eauc .prog i{background:linear-gradient(90deg,#5CC8FF,#3B82F6)}
+
+.pgtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}.pgtop .pgg{margin:0}
+.pgngb{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(var(--acr),.45);background:rgba(var(--acr),.1);color:var(--ac2);font:inherit;font-size:14px;font-weight:800}
+.pgdef{margin-top:18px}
+
+.dmc.dmrc{flex-wrap:nowrap;align-items:center;gap:10px;padding:5px!important}
+.dmrcb{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,91,91,.12);color:#ff6b6b}
+.dmrc .dmrdot{flex:none;width:10px;height:10px}
+.dmrc b{flex:none;font-size:15px;min-width:36px}
+.dmrw{flex:1;min-width:0;height:26px;display:flex;align-items:center;justify-content:space-between;gap:2px;overflow:hidden}
+.dmrw s{flex:1;max-width:4px;height:30%;border-radius:2px;background:var(--ac2);animation:dmrw 1.1s ease-in-out infinite}
+.dmrw s:nth-child(3n){animation-delay:-.35s}.dmrw s:nth-child(3n+1){animation-delay:-.7s}.dmrw s:nth-child(4n){animation-duration:.8s}.dmrw s:nth-child(5n){animation-duration:1.4s}
+@keyframes dmrw{0%,100%{height:22%}50%{height:95%}}
+.dmrs{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;box-shadow:0 4px 14px rgba(var(--acr),.4)}
+.dmvo{min-width:200px;gap:10px}
+.dmvb{flex:1;height:28px;display:flex;align-items:center;gap:2px;background:none;border-radius:0;overflow:visible}
+.dmvb s{flex:1;max-width:3px;min-height:3px;border-radius:2px;background:currentColor;opacity:.38;transition:opacity .15s}
+.dmvb s.on{opacity:1}
+.dmvp{width:36px;height:36px}
+@media (prefers-reduced-motion:reduce){.dmrw s{animation:none;height:50%}}
+
+/* Éditeur de story façon Instagram */
+.igx{position:fixed;inset:0;z-index:9500;background:#000;color:#fff;font-family:Urbanist,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+.igx{--igw:min(100vw,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 84px) * 9 / 16))}
+.igst{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 4px);bottom:calc(env(safe-area-inset-bottom,0px) + 80px);display:flex;align-items:center;justify-content:center}
+.igfr{position:relative;width:var(--igw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111}
+.igfr canvas,.igfr #svcv{display:block;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#111;touch-action:none}
+.igst canvas.drag{cursor:grabbing}
+.igempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none}
+.igempty>*{pointer-events:auto}
+.igempty>button{border:0;background:none;color:rgba(255,255,255,.92);font:800 26px Urbanist,system-ui,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.igempty>div{display:flex;gap:12px}
+.igbig{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:15px;backdrop-filter:none}
+.igtop{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:space-between;align-items:flex-start;padding:0 12px;pointer-events:none}
+.igtop>*{pointer-events:auto}
+.igcol{display:flex;flex-direction:column;align-items:center;gap:12px}
+.igic{width:42px;height:42px;flex:none;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38);color:#fff}
+.igic:active{background:rgba(0,0,0,.6)}
+.igaa{font:800 18px Urbanist,system-ui,sans-serif;letter-spacing:-.5px}
+.igbgd{display:block;width:24px;height:24px;border-radius:50%;border:2.5px solid #fff}
+.igbot{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(100vw,max(var(--igw),340px));transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px;box-sizing:border-box}
+.igpub{min-width:0;height:50px;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:0;border-radius:25px;white-space:nowrap;background:#fff;color:#111;font:800 15px Urbanist,system-ui,sans-serif}
+.igpub .sav{width:28px;height:28px;padding:0;margin:0;box-sizing:border-box;font-size:13px;line-height:1;flex:none;box-shadow:none}
+.igpub span:not(.sav){line-height:1;display:block}
+.igpub .sav,.igpub span:not(.sav){transform:translateY(0)}
+.igpub.igcf{background:#2c2c30;color:#fff}.igpub.igcf i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#22c55e;color:#fff;font-style:normal;font-size:14px}
+.igpub[disabled]{opacity:.45}
+.igov{position:absolute;inset:0}
+.igtxt{background:rgba(0,0,0,.62);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.igbar{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);width:min(100vw,var(--igw));transform:translateX(-50%);display:grid;grid-template-columns:72px 1fr 72px;align-items:center;justify-items:center;padding:0 12px;box-sizing:border-box}
+.igbar>:first-child{justify-self:start}.igbar>:last-child{justify-self:end}
+.igok{height:40px;padding:0 6px;border:0;border-radius:20px;background:none;color:#fff;font:800 17px Urbanist,system-ui,sans-serif}
+.igch{width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.igch[disabled]{opacity:.4}
+.igch.on{background:#fff;color:#111}
+.igbx{display:grid;place-items:center;width:22px;height:22px;border:2px solid currentColor;border-radius:6px;font-weight:900;font-size:13px}
+.igfont{height:36px;padding:0 16px;border-radius:18px;border:1.5px solid #fff;background:none;color:#fff;font:800 14px Urbanist,system-ui,sans-serif}
+.igtxt textarea{width:min(78vw,calc(var(--igw) - 80px));margin-left:24px;max-height:45vh;border:0;background:none;outline:none;resize:none;text-align:center;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.35);-webkit-user-select:text;user-select:text}
+.igtxt textarea::placeholder{color:rgba(255,255,255,.6)}
+.igsz{position:absolute;left:calc(50% - var(--igw) / 2 + 22px);top:50%;width:180px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#fff}
+.igdots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;justify-content:center;align-items:center;gap:14px;padding:0 14px;pointer-events:auto}
+.igdot{width:30px;height:30px;padding:0;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.igdot.on{transform:scale(1.22)}
+.igdraw{pointer-events:none}.igdraw .igbar,.igdraw .igdots{pointer-events:auto}
+.igws{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:22px;background:rgba(0,0,0,.4)}
+.igw{width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:#fff}
+.igw i{display:block;border-radius:50%;background:currentColor}.igw.on{background:rgba(255,255,255,.2)}
+.igdim{background:rgba(0,0,0,.45)}
+.igsh{position:absolute;left:50%;bottom:0;width:min(100vw,520px);transform:translateX(-50%);box-sizing:border-box;max-height:72vh;overflow-y:auto;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 20px);border-radius:22px 22px 0 0;background:#1c1b22;animation:igup .22s ease-out both}
+@keyframes igup{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+.ighd{display:block;width:40px;height:5px;margin:0 auto 14px;border-radius:3px;background:rgba(255,255,255,.3)}
+.iggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.iggrid.ig3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.igsk{min-height:50px;padding:8px 10px;border:0;border-radius:14px;font:800 14px/1.2 Urbanist,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.igsk.on{outline:3px solid #fff;outline-offset:2px}
+.igsk.igia{background:#fff;color:#111}
+.igl{margin:20px 2px 10px;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.iglist{display:flex;flex-direction:column;gap:6px}
+.igrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font:inherit;text-align:left;box-sizing:border-box}
+.igrow b{font-size:15px}.igrow small{width:100%;font-size:12.5px;color:rgba(255,255,255,.6)}
+.igrow svg{flex:none}
+.igrow.igc{justify-content:center;flex:1}.igrow.igp{background:#7B5CFF}
+.igmu{margin:12px 0;font-size:13px;color:rgba(255,255,255,.6);text-align:center}
+.iginp{display:block;width:100%;height:48px;margin-top:8px;padding:0 14px;border-radius:14px;border:0;background:#fff;color:#111;font:700 16px Urbanist,system-ui,sans-serif;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+.igio{display:flex;gap:8px}.igio .iginp{flex:1;min-width:0}
+.igems{display:flex;justify-content:center;gap:8px;margin-top:10px}.igems button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);font-size:24px;padding:0}.igems button.on{background:rgba(255,255,255,.25)}
+.igerr{position:absolute;left:50%;width:min(calc(100vw - 28px),360px);transform:translateX(-50%);box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);margin:0;padding:10px 14px;border-radius:14px;background:#3a1418;color:#ffb4b4;font-size:13.5px;text-align:center}
 </style>
 </head>
 <body><div id="app"></div>
@@ -4085,6 +4172,10 @@ async function socClick(e) {
     case "svia":
     case "svie":
     case "svrmv":
+    case "svtool":
+    case "svtfn":
+    case "svbgn":
+    case "svpub":
     case "svclose": return svClick(a, v);
     case "clt": return socCloseT(v);
     case "hl": return socHlOpen(v);
@@ -4102,14 +4193,14 @@ async function socChange(e) {
   const t = e.target;
   if ((t.id == "svvid" || t.id == "svvidc") && t.files && t.files[0] && SOC.nw) {
     try {
-      SOC.err = "", await svVid(t.files[0]);
+      SOC.err = "", await svVid(t.files[0]), SOC.nw.tool = "";
     } catch (er) {
       SOC.err = typeof er == "string" ? er : "Cette vidéo ne peut pas être lue. Essaie une autre.";
     }
     return t.value = "", socR();
   }
   if (t.id != "socfile" || !t.files || !t.files[0] || !SOC.nw) return;
-  SOC.nw.k == "story" && svVidOff(SOC.nw);
+  SOC.nw.k == "story" && (svVidOff(SOC.nw), SOC.nw.tool = "");
   try {
     const b = await socImg(t.files[0], SOC.nw.k == "story" ? 1280 : 1080);
     SOC.nw.prev && URL.revokeObjectURL(SOC.nw.prev), SOC.nw.f = b, SOC.nw.prev = URL.createObjectURL(b), SOC.err = "";
@@ -4239,7 +4330,7 @@ function svDraw(cv, n, o) {
     for (let i = 2; i < p.length; i += 2) x.lineTo(p[i] * SVW, p[i + 1] * SVH);
     p.length == 2 && x.lineTo(p[0] * SVW + 0.1, p[1] * SVH), x.stroke(), x.restore();
   });
-  const t = (n.txt || "").trim();
+  const t = n.tool == "txt" ? "" : (n.txt || "").trim();
   if (t) {
     const fs = n.fs || SVTS[n.ts == null ? 1 : n.ts], col = SVTC[n.tc || 0];
     x.font = svFont(n.tf, fs), x.textAlign = "center", x.textBaseline = "middle";
@@ -4356,26 +4447,20 @@ function svPaint() {
   cv.addEventListener("pointerup", up), cv.addEventListener("pointercancel", up);
 }
 function svEdH(n) {
-  const H = (S.hist || []).filter((h) => h.n > 0 && !h.demo).slice(-12).reverse(), ts = n.ts == null ? 1 : n.ts, pv = (SOC.P[CL.uid] || {}).private;
-  return `<div class="sved"><div class="svstage"><canvas id="svcv" role="img" aria-label="Aperçu de ta story"></canvas><p class="svhint">${n.dm ? "Dessine directement sur l’aperçu avec ton doigt." : n.txt.trim() || n.stk.length || n.ia ? "Fais glisser pour placer, pince à deux doigts pour agrandir." : "Ajoute une photo, une vidéo, un texte, un dessin ou des stickers."}</p></div>
- <div class="socfm"><textarea id="soctxt" maxlength="200" rows="2" placeholder="Ton texte">${esc(n.txt)}</textarea>
- <p class="svl">Texte</p><div class="svrow svfo">${SVF.map(([f, l], i) => `<button class="svch${(n.tf || 0) == i ? " on" : ""}" data-s="svtf" data-v="${i}" aria-pressed="${(n.tf || 0) == i}" style="font:${f.replace("{s}", 15)}">${l}</button>`).join("")}</div>
- <div class="svrow svszr"><span aria-hidden="true">A</span><input type="range" id="svfs" min="28" max="160" step="1" value="${Math.round(n.fs || SVTS[ts])}" aria-label="Taille du texte"><span aria-hidden="true" style="font-size:22px">A</span></div><div class="svrow"><button class="svch${n.tb ? " on" : ""}" data-s="svtb" aria-pressed="${!!n.tb}">Fond</button><span class="svsep"></span>${SVTC.map((c, i) => `<button class="svsw${(n.tc || 0) == i ? " on" : ""}" data-s="svtc" data-v="${i}" style="background:${c}" aria-pressed="${(n.tc || 0) == i}" aria-label="Couleur du texte ${i + 1}"></button>`).join("")}</div>
- ${n.prev || n.vel ? "" : `<p class="svl">Fond</p><div class="snbg" role="radiogroup" aria-label="Couleur de fond">${SVBG.map((g, i) => `<button style="background:${g}" class="${n.bg == i ? "on" : ""}" data-s="bg" data-v="${i}" role="radio" aria-checked="${n.bg == i}" aria-label="Fond ${i + 1}"></button>`).join("")}</div>`}
- <p class="svl">Dessin</p><div class="svrow"><button class="svch${n.dm ? " on" : ""}" data-s="svdm" aria-pressed="${!!n.dm}">✏️ ${n.dm ? "Dessin activé" : "Dessiner au doigt"}</button>${n.dm ? SVDW.map((w, i) => `<button class="svch svdwb${(n.dw == null ? 1 : n.dw) == i ? " on" : ""}" data-s="svdw" data-v="${i}" aria-label="Trait ${["fin", "moyen", "épais"][i]}"><i style="width:${4 + i * 5}px;height:${4 + i * 5}px"></i></button>`).join("") : ""}${(n.dr || []).length ? '<button class="svch" data-s="svdu">↩︎ Annuler</button><button class="svch" data-s="svdx">Effacer</button>' : ""}</div>
- ${n.dm ? `<div class="svrow" style="margin-top:8px">${SVTC.map((c, i) => `<button class="svsw${(n.dc || 0) == i ? " on" : ""}" data-s="svdc" data-v="${i}" style="background:${c}" aria-pressed="${(n.dc || 0) == i}" aria-label="Couleur du trait ${i + 1}"></button>`).join("")}</div>` : ""}
- <p class="svl">Stickers</p><div class="svrow">${SVK.map(([k]) => {
+  const H = (S.hist || []).filter((h) => h.n > 0 && !h.demo).slice(-12).reverse(), t = n.tool || "", has = svHas(n), med = !!(n.prev || n.vel), I = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 24}" height="${w || 24}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, fnt = (SVF[n.tf || 0] || SVF[0]), dots = (k, cur) => SVTC.map((c, i) => `<button class="igdot${cur == i ? " on" : ""}" data-s="${k}" data-v="${i}" style="background:${c}" aria-pressed="${cur == i}" aria-label="Couleur ${i + 1}"></button>`).join("");
+  let ov = "";
+  if (t == "txt") ov = `<div class="igov igtxt"><div class="igbar"><button class="igch${n.tb ? " on" : ""}" data-s="svtb" aria-pressed="${!!n.tb}" aria-label="Fond derrière le texte"><span class="igbx">A</span></button><button class="igfont" data-s="svtfn">${fnt[1]}</button><button class="igok" data-s="svtool" data-v="">OK</button></div><input type="range" id="svfs" class="igsz" min="28" max="160" step="1" value="${Math.round(n.fs || SVTS[n.ts == null ? 1 : n.ts])}" aria-label="Taille du texte"><textarea id="soctxt" maxlength="200" rows="3" placeholder="Écris quelque chose…" style="font:${fnt[0].replace("{s}", Math.round((n.fs || SVTS[n.ts == null ? 1 : n.ts]) * 0.5))};color:${SVTC[n.tc || 0]}">${esc(n.txt)}</textarea><div class="igdots">${dots("svtc", n.tc || 0)}</div></div>`;
+  else if (t == "draw") ov = `<div class="igov igdraw"><div class="igbar"><button class="igch" data-s="svdu" aria-label="Annuler le dernier trait"${(n.dr || []).length ? "" : " disabled"}>${I("M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3")}</button><span class="igws">${SVDW.map((w, i) => `<button class="igw${(n.dw == null ? 1 : n.dw) == i ? " on" : ""}" data-s="svdw" data-v="${i}" aria-label="Trait ${["fin", "moyen", "épais"][i]}"><i style="width:${5 + i * 6}px;height:${5 + i * 6}px"></i></button>`).join("")}</span><button class="igok" data-s="svtool" data-v="">OK</button></div><div class="igdots">${dots("svdc", n.dc || 0)}</div></div>`;
+  else if (t == "stk") ov = `<div class="igov igdim" data-s="svtool" data-v=""></div><div class="igsh" role="dialog" aria-label="Stickers"><i class="ighd" aria-hidden="true"></i><div class="iggrid">${SVK.map(([k]) => {
     const d = svStk(k);
-    if (!d) return "";
-    const on = n.stk.some((s) => s.k == k);
-    return `<button class="svsk${on ? " on" : ""}" data-s="svstk" data-v="${k}" aria-pressed="${on}">${esc(d.l)}</button>`;
-  }).join("")}</div>
- <p class="svl">Sticker interactif</p><div class="svrow">${Object.keys(SVIA).map((k) => `<button class="svch${n.ia && n.ia.t == k ? " on" : ""}" data-s="svia" data-v="${k}" aria-pressed="${!!(n.ia && n.ia.t == k)}">${SVIA[k][0]}</button>`).join("")}${n.ia ? '<button class="svch" data-s="svia" data-v="">Retirer</button>' : ""}</div>
- ${n.ia ? `<input class="svinp" id="sviq" maxlength="80" placeholder="${esc(SVIA[n.ia.t][1])}" value="${esc(n.ia.q || "")}" aria-label="Question du sticker">${n.ia.t == "poll" ? `<div class="svio"><input class="svinp" id="svio0" maxlength="24" placeholder="Oui" value="${esc(n.ia.o[0] || "")}" aria-label="Choix 1"><input class="svinp" id="svio1" maxlength="24" placeholder="Non" value="${esc(n.ia.o[1] || "")}" aria-label="Choix 2"></div>` : n.ia.t == "sl" ? `<div class="svrow" style="margin-top:8px">${SVIE.map((e) => `<button class="svch${n.ia.e == e ? " on" : ""}" data-s="svie" data-v="${e}" aria-pressed="${n.ia.e == e}">${e}</button>`).join("")}</div>` : ""}<p class="socmu2">Tes amis répondent directement sur ta story ; toi seul vois qui a répondu quoi.</p>` : ""}
- <p class="svl">Photo, vidéo et séance</p><div class="snpk"><label class="b g">${socIc.cam}<span>${n.prev ? "Changer la photo" : "Photo"}</span><input type="file" accept="image/*" id="socfile" hidden></label>${n.prev ? '<button class="b g" data-s="rmimg">Retirer la photo</button>' : ""}<label class="b g"><span aria-hidden="true">🎥</span><span>${n.vel ? "Autre vidéo" : "Vidéo (15 s)"}</span><input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" id="svvid" hidden></label><label class="b g"><span aria-hidden="true">⏺</span><span>Filmer</span><input type="file" accept="video/*" capture="environment" id="svvidc" hidden></label>${n.vel ? `<button class="b g" data-s="svrmv">Retirer la vidéo (${Math.round(n.vd || 0)} s)</button>` : ""}<button class="b g${n.pk && !n.wkT ? " on" : ""}" data-s="svwk">${socIc.dumb}<span>${n.wkT ? "Retirer la séance" : "Une séance"}</span></button></div>
- ${n.pk && !n.wkT ? H.length ? `<div class="snwl">${H.map((h) => `<button data-s="svwkp" data-v="${h.t}"><b>${esc(h.w)}</b><small>${esc(h.d)} · ${h.n} séries · ${socN(Math.round(h.vol || 0))} kg</small></button>`).join("")}</div>` : '<p class="socmu2">Termine une séance pour pouvoir la partager.</p>' : ""}
- <p class="svl">Qui peut la voir ?</p><div class="svrow"><button class="svch${n.close ? "" : " on"}" data-s="svaud" data-v="0" aria-pressed="${!n.close}">${pv ? "Mes abonnés" : "Tout le monde"}</button><button class="svch svcfb${n.close ? " on" : ""}" data-s="svaud" data-v="1" aria-pressed="${!!n.close}">★ Amis proches</button><button class="cllk" data-s="svclose">Gérer ma liste</button></div>
- ${SOC.err ? `<p class="socerr">${esc(SOC.err)}</p>` : ""}<button class="b p snpub" data-s="publish"${SOC.busy || !svHas(n) ? " disabled" : ""}>${SOC.busy ? "Publication…" : "Partager ma story"}</button><p class="socmu2">${n.close ? "Visible 24 h seulement par tes amis proches." : `Visible 24 h par ${pv ? "tes abonnés" : "tes abonnés et les visiteurs de ton profil"}.`} Tu pourras la garder « À la une » sur ton profil.</p></div></div>`;
+    return d ? `<button class="igsk${n.stk.some((z) => z.k == k) ? " on" : ""}" data-s="svstk" data-v="${k}" style="background:${d.bg};color:${d.fg}">${esc(d.l)}</button>` : "";
+  }).join("")}</div><p class="igl">Interactifs</p><div class="iggrid ig3">${Object.keys(SVIA).map((k) => `<button class="igsk igia${n.ia && n.ia.t == k ? " on" : ""}" data-s="svia" data-v="${k}">${SVIA[k][0]}</button>`).join("")}</div><p class="igl">Ma séance</p>${n.wkT ? '<button class="igrow" data-s="svwk">Retirer la séance de la story</button>' : H.length ? `<div class="iglist">${H.map((h) => `<button class="igrow" data-s="svwkp" data-v="${h.t}"><b>${esc(h.w)}</b><small>${esc(h.d)} · ${h.n} séries · ${socN(Math.round(h.vol || 0))} kg</small></button>`).join("")}</div>` : '<p class="igmu">Termine une séance pour pouvoir la partager.</p>'}</div>`;
+  else if (t == "ia" && n.ia) ov = `<div class="igov igdim" data-s="svtool" data-v=""></div><div class="igsh" role="dialog" aria-label="Sticker interactif"><i class="ighd" aria-hidden="true"></i><p class="igl" style="margin-top:4px">${SVIA[n.ia.t][0]}</p><input class="iginp" id="sviq" maxlength="80" placeholder="${esc(SVIA[n.ia.t][1])}" value="${esc(n.ia.q || "")}" aria-label="Question du sticker">${n.ia.t == "poll" ? `<div class="igio"><input class="iginp" id="svio0" maxlength="24" placeholder="Oui" value="${esc(n.ia.o[0] || "")}" aria-label="Choix 1"><input class="iginp" id="svio1" maxlength="24" placeholder="Non" value="${esc(n.ia.o[1] || "")}" aria-label="Choix 2"></div>` : n.ia.t == "sl" ? `<div class="igems">${SVIE.map((e) => `<button class="${n.ia.e == e ? "on" : ""}" data-s="svie" data-v="${e}" aria-pressed="${n.ia.e == e}">${e}</button>`).join("")}</div>` : ""}<p class="igmu">Tes amis répondent sur ta story ; toi seul vois qui a répondu quoi.</p><div class="igio"><button class="igrow igc" data-s="svia" data-v="">Retirer</button><button class="igrow igc igp" data-s="svtool" data-v="">OK</button></div></div>`;
+  else if (t == "med") ov = `<div class="igov igdim" data-s="svtool" data-v=""></div><div class="igsh" role="dialog" aria-label="Photo ou vidéo"><i class="ighd" aria-hidden="true"></i><div class="iglist"><label class="igrow">${I("M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", 20)}<b>${n.prev ? "Changer la photo" : "Photo"}</b><input type="file" accept="image/*" id="socfile" hidden></label><label class="igrow">${I("M4 6h11v12H4zM15 10l5-3v10l-5-3", 20)}<b>${n.vel ? "Autre vidéo" : "Vidéo de la galerie"}</b><small>15 s maximum</small><input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" id="svvid" hidden></label><label class="igrow">${I("M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", 20)}<b>Filmer</b><input type="file" accept="video/*" capture="environment" id="svvidc" hidden></label>${n.prev ? '<button class="igrow" data-s="rmimg"><b>Retirer la photo</b></button>' : ""}${n.vel ? `<button class="igrow" data-s="svrmv"><b>Retirer la vidéo</b><small>${Math.round(n.vd || 0)} s</small></button>` : ""}<button class="igrow" data-s="svclose"><b>★ Gérer mes amis proches</b></button></div></div>`;
+  const busy = !!SOC.busy;
+  return `<div class="igx${t ? " ig-" + t : ""}"><div class="igst"><div class="igfr"><canvas id="svcv" role="img" aria-label="Aperçu de ta story"></canvas>${!has && !t ? `<div class="igempty"><button data-s="svtool" data-v="txt">Touche pour écrire</button><div><label class="igbig">${I("M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", 22)}<span>Photo</span><input type="file" accept="image/*" id="socfile" hidden></label><label class="igbig">${I("M4 6h11v12H4zM15 10l5-3v10l-5-3", 22)}<span>Vidéo</span><input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" id="svvid" hidden></label></div></div>` : ""}${t ? "" : `<div class="igtop"><button class="igic" data-s="back" aria-label="Fermer">${I("M6 6l12 12M18 6L6 18", 26)}</button><div class="igcol"><button class="igic" data-s="svtool" data-v="txt" aria-label="Texte"><b class="igaa">Aa</b></button><button class="igic" data-s="svtool" data-v="stk" aria-label="Stickers">${I("M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h7l7-7V7a4 4 0 0 0-4-4zM14 21v-4a3 3 0 0 1 3-3h4M8.5 10h.01M14.5 10h.01M8.5 14.5c1.5 1.3 4 1.3 5.5 0")}</button><button class="igic" data-s="svtool" data-v="draw" aria-label="Dessiner">${I("M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16zM14 7l3 3")}</button><button class="igic" data-s="svtool" data-v="med" aria-label="Photo ou vidéo">${I("M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01")}</button>${med ? "" : `<button class="igic" data-s="svbgn" aria-label="Changer le fond"><i class="igbgd" style="background:${SVBG[n.bg || 0]}"></i></button>`}</div></div>`}</div></div>
+ ${ov}${SOC.err ? `<p class="igerr" role="alert">${esc(SOC.err)}</p>` : ""}
+ ${t ? "" : `<div class="igbot"><button class="igpub" data-s="svpub" data-v="0"${busy || !has ? " disabled" : ""}>${socAv({ id: CL.uid, pseudo: CL.ps }, "sm")}<span>${busy && !n.close ? "Publication…" : "Ta story"}</span></button><button class="igpub igcf" data-s="svpub" data-v="1"${busy || !has ? " disabled" : ""}><i aria-hidden="true">★</i><span>${busy && n.close ? "Publication…" : "Amis proches"}</span></button></div>`}</div>`;
 }
 async function svBlob(n) {
   const cv = document.createElement("canvas");
@@ -4431,7 +4516,11 @@ async function svVid(f) {
 function svIn(t) {
   const n = SOC.nw;
   if (!n || n.k != "story") return 0;
-  if (t.id == "svfs") n.fs = +t.value;
+  if (t.id == "svfs") {
+    n.fs = +t.value;
+    const ta = document.getElementById("soctxt");
+    ta && (ta.style.fontSize = Math.round(n.fs * 0.5) + "px");
+  }
   else if (t.id == "sviq" && n.ia) n.ia.q = t.value;
   else if (/^svio[01]$/.test(t.id) && n.ia) n.ia.o[+t.id[4]] = t.value;
   else return 0;
@@ -4450,8 +4539,9 @@ function svClick(a, v) {
       const used = n.stk.map((s) => s.y), Y = [0.82, 0.72, 0.9, 0.62, 0.2, 0.3, 0.12].find((y) => !used.some((u) => Math.abs(u - y) < 0.04)) || 0.5;
       n.stk.push({ k: v, x: n.stk.length % 2 ? 0.62 : 0.4, y: Y });
     }
-  } else if (a == "svwk") n.wkT ? n.wkT = null : n.pk = !n.pk;
-  else if (a == "svwkp") n.wkT = +v, n.pk = 0, n.txt.trim() && Math.abs(n.ty - 0.5) < 0.05 && (n.ty = 0.1);
+    n.tool == "stk" && (n.tool = "");
+  } else if (a == "svwk") n.wkT ? (n.wkT = null, n.tool = "") : n.pk = !n.pk;
+  else if (a == "svwkp") n.wkT = +v, n.pk = 0, n.tool = "", n.txt.trim() && Math.abs(n.ty - 0.5) < 0.05 && (n.ty = 0.1);
   else if (a == "svaud") n.close = v == "1";
   else if (a == "svtf") n.tf = +v;
   else if (a == "svdm") n.dm = n.dm ? 0 : 1;
@@ -4459,9 +4549,17 @@ function svClick(a, v) {
   else if (a == "svdc") n.dc = +v;
   else if (a == "svdu") n.dr.pop();
   else if (a == "svdx") n.dr = [];
-  else if (a == "svia") n.ia = v ? Object.assign({ q: "", o: ["", ""], e: "🔥", x: 0.5, y: 0.68, sc: 1 }, n.ia || {}, { t: v }) : null;
+  else if (a == "svia") n.ia = v ? Object.assign({ q: "", o: ["", ""], e: "🔥", x: 0.5, y: 0.68, sc: 1 }, n.ia || {}, { t: v }) : null, n.tool = v ? "ia" : "";
   else if (a == "svie") n.ia && (n.ia.e = v);
-  else if (a == "svrmv") svVidOff(n);
+  else if (a == "svrmv") svVidOff(n), n.tool = "";
+  else if (a == "svtool") {
+    if (n.tool = v || "", n.dm = v == "draw" ? 1 : 0, v == "txt") setTimeout(() => {
+      const t = document.getElementById("soctxt");
+      t && (t.focus(), t.setSelectionRange(t.value.length, t.value.length));
+    }, 60);
+  } else if (a == "svtfn") n.tf = ((n.tf || 0) + 1) % SVF.length;
+  else if (a == "svbgn") n.bg = ((n.bg || 0) + 1) % SVBG.length;
+  else if (a == "svpub") return n.close = v == "1", socPublish();
   else if (a == "svclose") return SOC.cl = null, socOpen({ v: "close" });
   socR();
 }
@@ -4959,11 +5057,20 @@ async function dmPlay(id, path) {
   DMA = { id, a }, a.addEventListener("timeupdate", () => dmVoR(id, a.currentTime, a.duration, !a.paused)), a.addEventListener("play", () => dmVoR(id, a.currentTime, a.duration, 1)), a.addEventListener("pause", () => dmVoR(id, a.currentTime, a.duration, 0)), a.addEventListener("ended", () => (dmVoR(id, 0, 0, 0), DMA = null)), a.play().catch(() => {
   });
 }
+/* forme d'onde décorative, toujours la même pour un vocal donné */
+function dmWave(id) {
+  let h = 0;
+  for (const c of String(id)) h = h * 31 + c.charCodeAt(0) >>> 0;
+  let o = "";
+  for (let i = 0; i < 26; i++) h = h * 1103515245 + 12345 >>> 0, o += `<s style="height:${Math.round(22 + (h >>> 16) % 78 * (0.55 + 0.45 * Math.sin(i / 26 * Math.PI)))}%"></s>`;
+  return o;
+}
 function dmVoR(id, t, d, on) {
   const el = document.querySelector(`.dmvo[data-id="${CSS.escape(id)}"]`);
   if (!el) return;
   const k = d && isFinite(d) ? Math.min(1, t / d) : 0;
-  el.querySelector(".dmvb i").style.width = k * 100 + "%", el.querySelector(".dmvp").textContent = on ? "❚❚" : "▶", on && (el.querySelector(".dmvt").textContent = dmMt(t));
+  const B = el.querySelectorAll(".dmvb s");
+  B.forEach((b, j) => b.classList.toggle("on", (j + 0.5) / B.length <= k)), el.querySelector(".dmvp").textContent = on ? "❚❚" : "▶", on && (el.querySelector(".dmvt").textContent = dmMt(t));
 }
 // Enregistrement d'un vocal (2 minutes au plus)
 let DMREC = null;
@@ -5350,7 +5457,7 @@ function dmChatH(t) {
     G && !mine && first && (h += `<p class="dmsn"><button data-s="prof" data-v="${esc(av.id || "")}">${esc(av.pseudo || m.sp || "")}</button></p>`);
     const rq = m.reply || m.reply_to && L.find((x) => x.id == m.reply_to), md = dmMedia(m.body), Rx = Array.isArray(m.reacts) ? m.reacts : [], rg = {};
     Rx.forEach((x) => rg[x.e] = (rg[x.e] || 0) + 1);
-    const inner = (rq ? `<button class="dmq" data-s="dmjump" data-v="${esc(rq.id || "")}"><b>${esc(rq.sp || (rq.sender == me ? "Toi" : u.pseudo || ""))}</b><span>${esc(dmKPrev(rq.kind, rq.body)).slice(0, 140)}</span></button>` : "") + (m.kind == "heart" ? '<span class="dmhe">❤️</span>' : m.kind == "img" ? `<button class="dmim" data-s="dmimg" data-v="${esc(md.p)}"><img data-dp="${esc(md.p)}" alt="Photo"></button>` : m.kind == "voice" ? `<span class="dmvo" data-id="${esc(m.id)}"><button class="dmvp" data-s="dmplay" data-v="${esc(m.id)}" aria-label="Écouter le vocal">▶</button><span class="dmvb"><i></i></span><span class="dmvt">${dmMt(md.d)}</span></span>` : m.kind == "post" ? dmPostH(m) + (m.body ? `<span class="dmtx">${esc(m.body)}</span>` : "") : `<span class="dmtx">${esc(m.body).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}</span>`);
+    const inner = (rq ? `<button class="dmq" data-s="dmjump" data-v="${esc(rq.id || "")}"><b>${esc(rq.sp || (rq.sender == me ? "Toi" : u.pseudo || ""))}</b><span>${esc(dmKPrev(rq.kind, rq.body)).slice(0, 140)}</span></button>` : "") + (m.kind == "heart" ? '<span class="dmhe">❤️</span>' : m.kind == "img" ? `<button class="dmim" data-s="dmimg" data-v="${esc(md.p)}"><img data-dp="${esc(md.p)}" alt="Photo"></button>` : m.kind == "voice" ? `<span class="dmvo" data-id="${esc(m.id)}"><button class="dmvp" data-s="dmplay" data-v="${esc(m.id)}" aria-label="Écouter le vocal">▶</button><span class="dmvb" aria-hidden="true">${dmWave(m.id)}</span><span class="dmvt">${dmMt(md.d)}</span></span>` : m.kind == "post" ? dmPostH(m) + (m.body ? `<span class="dmtx">${esc(m.body)}</span>` : "") : `<span class="dmtx">${esc(m.body).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')}</span>`);
     h += `<div class="dmm${mine ? " me" : ""}${first ? " dmf" : ""}${last ? " dml" : ""}${m.tmp ? " dmtmp" : ""}${m.fail ? " dmfail" : ""}${m.kind != "txt" ? " dmk" + m.kind : ""}">${mine ? "" : last ? `<button class="dmavb" data-s="prof" data-v="${esc(av.id || "")}" aria-label="Voir le profil de ${esc(av.pseudo || "")}">${socAv(av, "dmxs")}</button>` : '<span class="sav dmxs dmnil"></span>'}<div class="dmbw"><div class="dmbu" id="dmm-${esc(m.id)}" data-s="dmtap" data-v="${esc(m.id)}">${inner}${m.liked && !Rx.length ? '<i class="dmlk" aria-label="Aimé">❤️</i>' : ""}</div>${Rx.length ? `<button class="dmrx${Rx.some((x) => x.u == me) ? " on" : ""}" data-s="dmtap" data-v="${esc(m.id)}" aria-label="Réactions">${Object.entries(rg).map(([e2, n2]) => e2 + (n2 > 1 ? `<small>${n2}</small>` : "")).join("")}</button>` : ""}</div></div>`;
     m.fail && (h += `<button class="dmfl" data-s="dmretry" data-v="${esc(m.id)}">Échec de l’envoi. Toucher pour réessayer</button>`);
     i == lastMine && i == L.length - 1 - L.slice(i + 1).filter((z) => z.tmp).length && (h += `<p class="dmvu">${G ? dmGSeen(G, m) : C.ost == "request" ? "Demande envoyée" : C.oread && new Date(C.oread) >= new Date(m.created_at) ? "Vu" : "Envoyé"}</p>`);
@@ -5364,7 +5471,7 @@ function dmComposer(t) {
   if (C.st == "request" && u.grp) return `<div class="dmrq"><p>On t’a ajouté au groupe <b>${esc(u.pseudo || "")}</b>. Accepter ? Les membres pourront t’écrire et sauront que tu as vu leurs messages.</p><div><button class="b g sm" data-s="dmdecline">Quitter</button><button class="b p sm" data-s="dmaccept">Accepter</button></div></div>`;
   if (C.st == "request") return `<div class="dmrq"><p><b>${esc(u.pseudo || "")}</b> veut t’envoyer un message. Accepter ? Cette personne pourra t’écrire et saura que tu as vu ses messages.</p><div><button class="b g sm red" data-s="dmblock">Bloquer</button><button class="b g sm" data-s="dmdecline">Supprimer</button><button class="b p sm" data-s="dmaccept">Accepter</button></div></div>`;
   const d = DM.dr[t.c] || "", rp = DM.rp && DM.rp[t.c];
-  if (DMREC && DMREC.t.c == t.c) return `<div class="dmc dmrc"><span class="dmrdot" aria-hidden="true"></span><b id="dmrect">${dmMt((Date.now() - DMREC.t0) / 1e3)}</b><span class="dmrl">Enregistrement…</span><button class="b g sm" data-s="dmrcx">Annuler</button><button class="b p sm" data-s="dmrok">Envoyer</button></div>`;
+  if (DMREC && DMREC.t.c == t.c) return `<div class="dmc dmrc"><button class="dmrcb" data-s="dmrcx" aria-label="Annuler le vocal"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="dmrdot" aria-hidden="true"></span><b id="dmrect">${dmMt((Date.now() - DMREC.t0) / 1e3)}</b><span class="dmrw" aria-label="Enregistrement en cours">${"<s></s>".repeat(18)}</span><button class="dmrs" data-s="dmrok" aria-label="Envoyer le vocal"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
   return `<div class="dmc">${rp ? `<div class="dmrp"><span><b>Réponse à ${esc(rp.sp || "")}</b><small>${esc(dmKPrev(rp.kind, rp.body)).slice(0, 90)}</small></span><button data-s="dmrpx" aria-label="Annuler la réponse">✕</button></div>` : ""}${DM.emo ? `<div class="dmep">${DME.map((e2) => `<button data-s="dmemi" data-v="${e2}">${e2}</button>`).join("")}</div>` : ""}<div class="dmrow"><button class="dmib${DM.emo ? " on" : ""}" data-s="dmemo" aria-label="Émojis">😊</button><button class="dmib" data-s="dmpho" aria-label="Envoyer une photo"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><textarea id="dmtxt" rows="1" maxlength="1000" placeholder="Message…" aria-label="Message">${esc(d)}</textarea><button class="dmib" data-s="dmmic" aria-label="Enregistrer un vocal"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="dmsd${d.trim() ? " on" : ""}" data-s="dmsend" aria-label="${d.trim() ? "Envoyer" : "Envoyer un cœur"}">${d.trim() ? "Envoyer" : "❤️"}</button></div>${DM.pho ? `<div class="dmpo"><button class="b g sm" data-s="dmcam">Prendre en photo</button><button class="b g sm" data-s="dmgal">Galerie</button></div>` : ""}<input type="file" id="dmcamf" accept="image/*" capture="environment" hidden><input type="file" id="dmgalf" accept="image/*" hidden></div>`;
 }
 /* rafraîchit seulement la zone des messages (évite de fermer le clavier pendant la saisie) */
@@ -7599,11 +7706,11 @@ function homeIn() {
     // Séance libre en haut, puis les groupes de l'utilisateur, ses programmes, et les programmes fournis avec l'appli dans « Programmes par défaut » (fermé au départ).
     const K = Object.keys(WK).filter((w) => w != FREE), G = pgGr(), inG = new Set(G.flatMap((g) => g.l)), mine = K.filter((w) => !DEF.includes(w) && !inG.has(w)), base = K.filter((w) => DEF.includes(w) && !inG.has(w)), op = !!S.pdo, fc = S.cur && S.cur.w == FREE;
     const grH = (id, nm, n, on, ren) => S.pgrn == id ? `<div class="pggh pggr"><input id="pgrn" value="${esc(nm)}" maxlength="30" aria-label="Nom du groupe"><button class="pgri ok" data-a="pgrnok" aria-label="Valider le nom">✓</button><button class="pgri del" data-a="pgdel" data-v="${id}" aria-label="Supprimer le groupe">✕</button></div>` : `<div class="pggh${on ? " on" : ""}"><button class="pggt" data-a="${id == "def" ? "pdo" : "pggo"}" data-v="${id}" aria-expanded="${on}"><span><b>${esc(nm)}</b><small>${n} programme${n > 1 ? "s" : ""}${id == "def" ? ` prêt${n > 1 ? "s" : ""} à l’emploi` : ""}</small></span>${CHEV0}</button>${ren ? `<button class="pgri" data-a="pgren" data-v="${id}" aria-label="Renommer le groupe ${esc(nm)}">${PEN0}</button>` : ""}</div>`;
-    return `<div class="card pgfree"><div class="row"><div><h3>Séance libre</h3><span class="mu">Sans programme : ajoute tes exercices au fur et à mesure.${fc ? `<span style="display:block;color:var(--ac2);font-size:13px;font-weight:700;margin-top:4px">● En cours · ${exTxt()}</span>` : ""}</span></div><button class="sm pgst" data-a="freego">${fc ? "Reprendre" : "Commencer"}</button></div></div>` + G.map((g) => {
+    return `<div class="card pgfree"><div class="row"><div><h3>Séance libre</h3><span class="mu">Sans programme : ajoute tes exercices au fur et à mesure.${fc ? `<span style="display:block;color:var(--ac2);font-size:13px;font-weight:700;margin-top:4px">● En cours · ${exTxt()}</span>` : ""}</span></div><button class="sm pgst" data-a="freego">${fc ? "Reprendre" : "Commencer"}</button></div></div><div class="pgtop"><h3 class="pgg">Mes programmes</h3><button class="pgngb" data-a="pgnew">+ Groupe</button></div>` + G.map((g) => {
       const L = g.l.filter((w) => WK[w] && w != FREE), on = !!(S.pgo || {})[g.id];
       return grH(g.id, g.n, L.length, on, 1) + (on && S.pgrn != g.id ? `<div class="pggb">${L.length ? L.map(pgCard).join("") : '<p class="mu" style="margin:0 0 12px;text-align:center;font-size:13px">Groupe vide : range un programme ici avec l’icône dossier.</p>'}</div>` : "");
-    }).join("") + (mine.length ? `<h3 class="pgg">Mes programmes</h3>` + mine.map(pgCard).join("") : "") + (base.length ? grH("def", "Programmes par défaut", base.length, op, 0) + (op ? `<div class="pggb">${base.map(pgCard).join("")}</div>` : "") : "");
-  })() + (Object.keys(WK).length ? "" : '<p class="mu" style="text-align:center;margin:18px 0 6px">Aucun programme pour l’instant. Crée le tien ci-dessous.</p>') + `<button class="add" style="height:52px;border-color:var(--ac);color:var(--ac2)" data-a="newprog">+ Créer mon programme</button><button class="add" style="height:46px" data-a="pgnew">+ Nouveau groupe de programmes</button>${DEF.some((k) => !WK[k]) ? `<button class="cllk" data-a="restdef">Remettre les programmes de base (${DEF.filter((k) => !WK[k]).join(", ")})</button>` : ""}<button class="b g fsb" style="width:100%;margin-top:10px" data-a="pscan" ${_ps.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_ps.st == "busy" ? "Lecture en cours…" : "Importer un programme en photo"}</span></button><input type="file" id="pimg" accept="image/*" hidden>${_ps.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Photo d’une feuille, d’un carnet ou d’une capture d’écran : les exercices sont ajoutés pour toi.</p>'}${psH()}<button class="libh" data-a="lib" aria-expanded="${S.lo ? "true" : "false"}"><span><b>Bibliothèque d’exercices</b><span class="mu">${libCount()} exercices · ${EX.length} variantes</span></span><span class="chev">›</span></button>` + (S.lo ? `<div class="libb"><input id="lbq" type="search" autocomplete="off" placeholder="Rechercher un exercice…" aria-label="Rechercher un exercice">${ptF(S.ft, "ftyp")}${S.ft == "c" ? "" : chipsH(S.f, S.f2, "f", "f2", GR.filter((g) => g == "Tous" || EX.some((e) => e[1] == g && ptOk(S.ft, e))))}<div class="libl${S.f == "Tous" ? " all" : ""}" id="lbl">${libL("")}</div></div>` : "")), S.tab == "suivi") {
+    }).join("") + mine.map(pgCard).join("");
+  })() + (Object.keys(WK).length ? "" : '<p class="mu" style="text-align:center;margin:18px 0 6px">Aucun programme pour l’instant. Crée le tien ci-dessous.</p>') + `<button class="add" style="height:52px;border-color:var(--ac);color:var(--ac2)" data-a="newprog">+ Créer mon programme</button>${DEF.some((k) => !WK[k]) ? `<button class="cllk" data-a="restdef">Remettre les programmes de base (${DEF.filter((k) => !WK[k]).join(", ")})</button>` : ""}<button class="b g fsb" style="width:100%;margin-top:10px" data-a="pscan" ${_ps.st == "busy" ? "disabled" : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${_ps.st == "busy" ? "Lecture en cours…" : "Importer un programme en photo"}</span></button><input type="file" id="pimg" accept="image/*" hidden>${_ps.st ? "" : '<p class="mu fsm" style="text-align:center;font-size:12px">Photo d’une feuille, d’un carnet ou d’une capture d’écran : les exercices sont ajoutés pour toi.</p>'}${psH()}${(() => { const G = pgGr(), inG = new Set(G.flatMap((g) => g.l)), base = Object.keys(WK).filter((w) => w != FREE && DEF.includes(w) && !inG.has(w)), op = !!S.pdo; return base.length ? `<div class="pgdef">` + `<div class="pggh${op ? " on" : ""}"><button class="pggt" data-a="pdo" data-v="def" aria-expanded="${op}"><span><b>Programmes par défaut</b><small>${base.length} programme${base.length > 1 ? "s" : ""} prêt${base.length > 1 ? "s" : ""} à l’emploi</small></span>${CHEV0}</button></div>` + (op ? `<div class="pggb">${base.map(pgCard).join("")}</div>` : "") + "</div>" : ""; })()}<button class="libh" data-a="lib" aria-expanded="${S.lo ? "true" : "false"}"><span><b>Bibliothèque d’exercices</b><span class="mu">${libCount()} exercices · ${EX.length} variantes</span></span><span class="chev">›</span></button>` + (S.lo ? `<div class="libb"><input id="lbq" type="search" autocomplete="off" placeholder="Rechercher un exercice…" aria-label="Rechercher un exercice">${ptF(S.ft, "ftyp")}${S.ft == "c" ? "" : chipsH(S.f, S.f2, "f", "f2", GR.filter((g) => g == "Tous" || EX.some((e) => e[1] == g && ptOk(S.ft, e))))}<div class="libl${S.f == "Tous" ? " all" : ""}" id="lbl">${libL("")}</div></div>` : "")), S.tab == "suivi") {
     const v = S.hist.reduce((a, x) => a + x.vol, 0);
     h = `<h2>Suivi</h2><p class="mu">Ta progression séance après séance.</p>${dmOn() ? `<div class="dmb"><span><b>Données de test affichées</b>${DEMO.h.length} séance${DEMO.h.length > 1 ? "s" : ""} · ${DEMO.w.length} pesée${DEMO.w.length > 1 ? "s" : ""}, non sauvegardées</span><button class="crp" data-a="dmx">Effacer</button></div>` : ""}<!--ns:st--><div class="st"><div><b>${S.hist.length}</b>séances</div><div><b>${fr(v)}</b>kg soulevés</div></div>` + "<!--ns:cal-->" + calH() + "<!--ns:poids-->" + dataH() + "<!--ns:pr-->" + prH() + "<!--ns:hist-->" + histH() + "<!--ns:radar-->" + radarH() + "<!--ns:prio-->" + prioH(), h = nOrd(h);
   }
