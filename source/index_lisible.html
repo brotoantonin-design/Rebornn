@@ -2327,7 +2327,7 @@ const evLog = (k, o) => {
     })() }, o || {})), localStorage.setItem("evo_log", JSON.stringify(L.slice(-40)));
   } catch {
   }
-}, evPf = (o) => o ? [o.g, o.age, o.weight, o.height, o.lvl, (o.goals || [])[0], (o.hist || []).length, (o.hist || []).filter((h) => !(h.n > 0)).length].join(" · ") : "—";
+}, hSig = (h) => h ? [h.w, h.d, Math.round(+h.vol || 0), h.n].join("|") : "", hGone = (o, h) => !!h && ((o.hdel || []).includes(h.t) || (o.hdsig || []).includes(hSig(h))), evPf = (o) => o ? [o.g, o.age, o.weight, o.height, o.lvl, (o.goals || [])[0], (o.hist || []).length, (o.hist || []).filter((h) => !(h.n > 0)).length].join(" · ") : "—";
 (() => {
   const rd = (k) => {
     try {
@@ -2341,8 +2341,9 @@ const evLog = (k, o) => {
   const bak = rd("gofit_bak"), wiped = localStorage.getItem("gofit_wipe") == "1";
   // Ce qui a été supprimé sur ce téléphone ne doit pas revenir depuis la copie de secours.
   if (bak && cur) {
-    const hd = new Set([...cur.hdel || [], ...bak.hdel || []]), wd = new Set([...cur.wdel || [], ...bak.wdel || []]);
-    Array.isArray(bak.hist) && (bak.hist = bak.hist.filter((h) => !(h && hd.has(h.t)))), Array.isArray(bak.wh) && (bak.wh = bak.wh.filter((w) => !(w && wd.has(w.t)))), bak.hdel = [...hd].slice(-300), bak.wdel = [...wd].slice(-300);
+    const hd = new Set([...cur.hdel || [], ...bak.hdel || []]), wd = new Set([...cur.wdel || [], ...bak.wdel || []]), hs = new Set([...cur.hdsig || [], ...bak.hdsig || []]);
+    bak.hdsig = cur.hdsig = [...hs].slice(-300);
+    Array.isArray(bak.hist) && (bak.hist = bak.hist.filter((h) => !(h && (hd.has(h.t) || hs.has(hSig(h)))))), Array.isArray(bak.wh) && (bak.wh = bak.wh.filter((w) => !(w && wd.has(w.t)))), bak.hdel = [...hd].slice(-300), bak.wdel = [...wd].slice(-300);
     try {
       localStorage.setItem("gofit_bak", JSON.stringify(bak));
     } catch {
@@ -2387,6 +2388,11 @@ S = Object.assign(def(), S && typeof S == "object" ? S : {});
   ["hist", "goals", "hid"].forEach(A), S.wh != null && !Array.isArray(S.wh) && (S.wh = []), ["meals", "custom"].forEach(O), S.pr1 != null && (typeof S.pr1 != "object" || Array.isArray(S.pr1)) && (S.pr1 = {}), S.eml != null && typeof S.eml != "object" && (S.eml = {});
   const n = S.hist.length;
   S.hist = S.hist.filter((h) => h && typeof h == "object"), S.wh && (S.wh = S.wh.filter((w) => w && typeof w == "object")), n != S.hist.length && (window._fixN = n - S.hist.length);
+})();
+// Les séances supprimées ne doivent jamais réapparaître, d'où qu'elles reviennent (cloud, copie de secours, ancienne version).
+(() => {
+  const n = (S.hist || []).length;
+  S.hist = (S.hist || []).filter((h) => !hGone(S, h)), n != S.hist.length && evLog("retire", { n: n - S.hist.length });
 })();
 // Nettoyage : les séances enregistrées sans aucune série sont retirées (et notées comme supprimées pour ne pas revenir du cloud).
 (() => {
@@ -3180,13 +3186,13 @@ var _clq = 0, _clp = 0;
 function clMerge(L, R) {
   if (!R || typeof R != "object") return 0;
   let ch = 0;
-  const del = new Set([...L.hdel || [], ...R.hdel || []]), byT = (a, b) => {
+  const del = new Set([...L.hdel || [], ...R.hdel || []]), dsg = new Set([...L.hdsig || [], ...R.hdsig || []]), byT = (a, b) => {
     const m = new Map();
     (Array.isArray(a) ? a : []).forEach((x) => x && x.t != null && m.set(x.t, x)), (Array.isArray(b) ? b : []).forEach((x) => x && x.t != null && !m.has(x.t) && (m.set(x.t, x), ch++));
-    return [...m.values()].filter((x) => !del.has(x.t)).sort((x, y) => x.t - y.t);
+    return [...m.values()].filter((x) => !del.has(x.t) && !(x.w != null && dsg.has(hSig(x)))).sort((x, y) => x.t - y.t);
   };
   const n0 = (L.hist || []).length, p0 = evPf(L);
-  L.hist = byT(L.hist, (Array.isArray(R.hist) ? R.hist : []).filter((h) => h && (h.n > 0 || h.det && h.det.length || h.ex && h.ex.length))), L.hdel = [...del].slice(-300), L.hist.length != n0 && ch++;
+  L.hist = byT(L.hist, (Array.isArray(R.hist) ? R.hist : []).filter((h) => h && (h.n > 0 || h.det && h.det.length || h.ex && h.ex.length))), L.hdel = [...del].slice(-300), L.hdsig = [...dsg].slice(-300), L.hist.length != n0 && ch++;
   setTimeout(() => evLog("merge", { avant: p0, cloud: evPf(R), apres: evPf(L) }), 0);
   if (Array.isArray(R.wh)) {
     // Les pesées supprimées sur un appareil ne doivent pas revenir depuis la sauvegarde en ligne.
@@ -3291,8 +3297,8 @@ function clApply(d, su) {
   d && typeof d == "object" && ["g", "age", "weight", "height", "lvl", "goals", "tseen", "nm"].forEach((k) => d[k] === void 0 && S && S[k] !== void 0 && (d[k] = S[k]));
   // Les séances et pesées supprimées sur ce téléphone ne reviennent pas avec la sauvegarde en ligne.
   if (d && typeof d == "object" && S) {
-    const hd = new Set([...S.hdel || [], ...d.hdel || []]), wd = new Set([...S.wdel || [], ...d.wdel || []]);
-    Array.isArray(d.hist) && (d.hist = d.hist.filter((h) => !(h && hd.has(h.t)))), Array.isArray(d.wh) && (d.wh = d.wh.filter((w) => !(w && wd.has(w.t)))), d.hdel = [...hd].slice(-300), d.wdel = [...wd].slice(-300);
+    const hd = new Set([...S.hdel || [], ...d.hdel || []]), wd = new Set([...S.wdel || [], ...d.wdel || []]), hs = new Set([...S.hdsig || [], ...d.hdsig || []]);
+    d.hdsig = [...hs].slice(-300), Array.isArray(d.hist) && (d.hist = d.hist.filter((h) => !(h && (hd.has(h.t) || hs.has(hSig(h)))))), Array.isArray(d.wh) && (d.wh = d.wh.filter((w) => !(w && wd.has(w.t)))), d.hdel = [...hd].slice(-300), d.wdel = [...wd].slice(-300);
   }
   evLog("cloud-apply", { local: evPf(S), cloud: evPf(d) });
   try {
@@ -3305,7 +3311,7 @@ async function clAfterLogin(fromStart) {
   const sv = await clLoadSave().catch(() => null);
   if (sv && sv.data && typeof sv.data == "object" && Array.isArray(sv.data.hist)) {
     const c = clSum(sv.data), l = clSum(S);
-    if (!fromStart && !l.n && ((S.hdel || []).length || (S.wdel || []).length)) {
+    if (!fromStart && !l.n && ((S.hdel || []).length || (S.hdsig || []).length || (S.wdel || []).length)) {
       // Rien d'enregistré ici parce que tout a été supprimé : on fusionne (les suppressions gagnent) au lieu de tout remplacer.
       return clMerge(S, sv.data) && save(), clPush(), 0;
     }
@@ -10276,7 +10282,10 @@ function act(a, v) {
     else if (a == "nosd")
       S.sd = 0, save(), render();
     else if (a == "sdok")
-      (S.hdel = (S.hdel || []).concat(S.sv).slice(-300)), S.hist = S.hist.filter((h) => h.t != S.sv), S.sd = 0, S.ep = null, S.pe = null, act("exoback");
+      (() => {
+        const x = S.hist.find((h) => h.t == S.sv), g = hSig(x);
+        S.hdel = (S.hdel || []).concat(S.sv).slice(-300), g && (S.hdsig = (S.hdsig || []).concat(g).slice(-300)), S.hist = S.hist.filter((h) => h.t != S.sv && !(g && hSig(h) == g)), evLog("suppr", { t: S.sv, sig: g });
+      })(), S.sd = 0, S.ep = null, S.pe = null, act("exoback");
     else if (a == "exoback") {
       const b = S.back || { step: "home", y: 0 };
       S.step = b.step, save(), render(), window.scrollTo(0, b.y);
